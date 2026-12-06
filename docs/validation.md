@@ -8,7 +8,7 @@
 |---|---|
 | dependencies.py | `fc69fe42108d647ef58aca29d8b0e6cb7ba1edfe174be31fb2529500c3f3926c` |
 | test_dependencies.py | `b6fcc2792f00e88f95a69e5172bd4d7382d71c3eccb9c6309e8a4e56a8ac46a5` |
-| registry.lock.json | `b9bae95d16afb32355eb6d3d1b68bc1a67fc44d99973f6eab9e1661c95e5d343` |
+| registry.lock.json | `485093806d8e28ab87cf89221c6971c1d32bd93095555abeb399fc3656ed9d76` |
 
 ## 安装器自动化测试
 
@@ -46,6 +46,14 @@ python skills/product-delivery/scripts/dependencies.py check --stage all --platf
 - `install-self --dest .local/self-smoke --apply`：第一次 `installed`，第二次 `verified`，退出码均为 0。
 - Codex skill-creator 的 `quick_validate.py`：`Skill is valid!`。它只验证格式，不代表行为或产品交付成功。
 - 源代码、注册表和文档使用 UTF-8；本机已有同名旧版主技能未覆盖。
+- 从公开 GitHub 地址重新 clone 后，执行主技能安装与重复安装，分别返回 `installed` 和 `verified`，退出码均为 0。
+- 仓库内 Markdown 文件链接检查通过；待公开文件的个人路径和常见密钥模式扫描通过。模式扫描不能证明不存在任何形式的敏感内容，发布前同时人工检查了文件清单。
+
+## 公开仓库核对
+
+已匿名读取仓库及 README、完整方案、SKILL.md、注册表和安装器，内容与本地发布文件一致。注册表按仓库 `.gitattributes` 统一 LF 换行，以上 SHA256 对应统一后的公开文件。
+
+仓库为 public，默认分支 main；协作者列表只包含所有者 TDxhfeng，待接受邀请为 0，自动合并关闭。没有授予其他用户写入权限；账号已有授权应用的权限不属于本次协作者列表审计范围。
 
 ## 独立审查与修复
 
