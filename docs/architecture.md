@@ -1,6 +1,6 @@
 # 架构、调用与失败去向
 
-总入口管理工作上下文和决策，八个入口聚焦当前任务；专业 Skills 提供方法，工具执行动作，MCP 提供工具连接，其中 AOCI 是编码前置，其他连接按需选择。图中的箭头是 Agent 应遵循的路由规则，不是已经实现的自动调度 API。
+总入口管理工作上下文和决策，八个独立阶段 Skill 聚焦当前任务；专业 Skills 提供方法，工具执行动作，MCP 提供工具连接，其中 AOCI 是编码前置，其他连接按需选择。图中的箭头是 Agent 应遵循的路由规则，不是已经实现的自动调度 API。
 
 [横向流程图](assets/architecture-horizontal.svg) · [Mermaid 源文件](assets/architecture.mmd) · [详细入口卡片](assets/architecture.svg) · [完整流程](process.md)
 
@@ -10,7 +10,7 @@
 
 每条流程从左向右读：A 规划与设计 → B 实现与交付 → C 上线后。D 是所有阶段写代码时都必须经过的 AOCI 路径，不是只有开发入口才使用的工具。各行通过“接 B / 接 C”续接，避免跨图长线遮住内容。
 
-实线表示推进，虚线表示阻塞或返工。图内只保留动作与判断，Skills 和工具名称放在下表，跨阶段返工见“评审失败回哪里”。单步或组合可以从已有依据支持的节点开始；图上的顺序不要求每次完整执行。
+实线表示推进，虚线表示阻塞或返工。图内列出独立入口名、动作与判断，专业依赖和工具名称放在下表，跨阶段返工见“评审失败回哪里”。单步或组合可以从已有依据支持的节点开始；图上的顺序不要求每次完整执行。
 
 GitHub 内嵌图会按页面宽度缩放；查看细节可打开上方横向 SVG 链接，再放大。原来的竖版入口卡片保留作详细查阅，不再作为默认流程图。
 
@@ -44,24 +44,24 @@ flowchart LR
 
   subgraph RUN["C · 上线后｜承接 B；运营与运维并行，不等于自动启动子 Agent"]
     direction LR
-    DEP["发布与交接<br/>按批准预案执行"] --> O["运营<br/>数据与使用效果<br/>支持与行动"]
-    DEP --> OPS["运维<br/>监控、诊断、恢复"]
+    DEP["发布与交接<br/>按批准预案执行"] --> O["运营<br/>product-operations<br/>数据与使用效果<br/>支持与行动"]
+    DEP --> OPS["运维<br/>product-release<br/>监控、诊断、恢复"]
     DEP -. "发布失败：按预案止损" .-> OPS
     O --> G7{"G7<br/>运行与效果"}
     OPS --> G7
     G7 -- "证据充分" --> NEXT{"下一步"}
     NEXT --> KEEP["持续运营 / 运维<br/>补数据、消除风险"]
-    NEXT --> ITER["迭代<br/>只重开受影响项<br/>返回 A / B / C"]
+    NEXT --> ITER["迭代<br/>product-operations<br/>只重开受影响项<br/>返回 A / B / C"]
     NEXT --> EXIT["迁移 / 下线<br/>计划与授权<br/>验证与回退窗口"]
     G7 -. "证据或风险未清" .-> KEEP
   end
 
   subgraph BUILD["B · 实现与交付｜承接 A；每个编码增量都执行下方 D"]
     direction LR
-    C["开发<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
-    G4 -- "通过" --> T["测试<br/>功能与风险<br/>收集验收证据"]
+    C["开发<br/>product-development<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
+    G4 -- "通过" --> T["测试<br/>product-testing<br/>功能与风险<br/>收集验收证据"]
     T --> G5{"G5<br/>测试验收"}
-    G5 -- "通过" --> L["发布准备<br/>制品与迁移<br/>恢复演练"]
+    G5 -- "通过" --> L["发布准备<br/>product-release<br/>制品与迁移<br/>恢复演练"]
     L --> G6{"G6<br/>就绪并获授权？"}
     G6 -- "是" --> TOC["接 C · 发布与交接"]
     G4 -. "列返工项" .-> C
@@ -71,10 +71,10 @@ flowchart LR
 
   subgraph PLAN["A · 规划与设计｜从左向右；评审通过才进入下一项"]
     direction LR
-    N["需求<br/>问题与范围<br/>形成 PRD"] --> G1{"G1<br/>需求评审"}
-    G1 -- "通过" --> P["产品设计<br/>业务设计<br/>分端体验"]
+    N["需求<br/>product-requirements<br/>问题与范围<br/>形成 PRD"] --> G1{"G1<br/>需求评审"}
+    G1 -- "通过" --> P["产品设计<br/>product-design<br/>业务设计<br/>分端体验"]
     P --> G2{"G2<br/>设计评审"}
-    G2 -- "通过" --> A["架构<br/>选型与契约<br/>风险验证"]
+    G2 -- "通过" --> A["架构<br/>product-architecture<br/>选型与契约<br/>风险验证"]
     A --> G3{"G3<br/>架构评审"}
     G3 -- "通过" --> TOB["接 B · 开发"]
     G1 -. "未通过" .-> N
@@ -82,12 +82,13 @@ flowchart LR
     G3 -. "方案不足" .-> A
   end
 
-  subgraph ENTRY["入口｜单步、组合、指定检查均可；不必从需求重新开始"]
+  subgraph ENTRY["入口｜1 个总入口 + 8 个独立阶段 Skill；按任务选择，不必从需求重新开始"]
     direction LR
-    U["用户目标<br/>或已有材料"] --> R["总入口<br/>核对范围与版本<br/>确认操作授权"]
+    U["用户目标<br/>或已有材料"] --> R["总入口<br/>product-delivery<br/>范围、版本与授权"]
     R --> E["检查资料与能力<br/>技能、工具和连接"]
     E --> D{"是否就绪？"}
-    D -- "是" --> ROUTE["进入所选工作<br/>可直达任一节点"]
+    D -- "是" --> ROUTE["读取独立 Skill<br/>可直达任一阶段"]
+    ROUTE -. "只评审" .-> RV["分阶段评审<br/>product-review<br/>按对象选择 G1–G7"]
     D -- "否" --> WAIT["列缺项，保留结果<br/>补齐后重新检查"]
   end
 
@@ -97,7 +98,7 @@ flowchart LR
   classDef hold fill:#fff0ed,stroke:#ba6c59,color:#602b21
   class N,P,A,C,T,L,O,OPS,ITER,EXIT stage
   class D,G1,G2,G3,G4,G5,G6,G7,NEXT gate
-  class U,R,E,ROUTE,TOB,TOC,DEP,KEEP,AC,CTX,IMPL,MAINT,VERIFY,DONE shared
+  class U,R,E,ROUTE,RV,TOB,TOC,DEP,KEEP,AC,CTX,IMPL,MAINT,VERIFY,DONE shared
   class WAIT,STOP hold
   style ENTRY fill:#f7f9fc,stroke:#c8d2df
   style PLAN fill:#f7f9fc,stroke:#c8d2df
@@ -149,23 +150,23 @@ AOCI CLI 用于安装、初始化与校验，不能替代宿主通过 MCP 读取
 
 任何入口开始代码写入前都经过 AOCI 就绪检查，结束时维护和核验索引；它不是图中只有“开发”节点才调用的装饰步骤。[模式规则](../skills/product-delivery/references/usage-modes.md) · [AOCI 接入](../skills/product-delivery/references/aoci.md)
 
-## 入口与参数
+## 独立入口与依赖参数
 
-对话入口如 `$product-delivery 架构：……` 由宿主 Agent 理解；终端脚本的 `--stage` 只筛选安装依赖，不执行该阶段。不能把两者混为一个“自动开发命令”。
+九个入口分别由宿主发现，例如 `$product-architecture`；阶段入口直接读取共同规则，不递归调用总入口。终端脚本的 `--stage` 只筛选安装依赖，不执行该阶段。不能把两者混为一个“自动开发命令”。
 
-| 对话入口 | 依赖选择参数 | 工作规则与预期交付 |
+| 独立 Skill / 辅助操作 | 依赖选择参数 | 工作规则与预期交付 |
 |---|---|---|
-| 总入口：描述目标 | 根据当前任务确定 | 识别阶段、读依据、确认范围、继续最小可执行工作 |
-| 需求 | requirements | 研究/规划/PRD，完成 G1 |
-| 产品设计 / 设计 | design | 共同业务设计 + 本期分形态体验，完成 G2 |
-| 架构 | architecture | 选型、ADR、契约、数据、风险与 PoC，完成 G3 |
-| 开发 | develop | 计划、环境、纵向增量和测试，逐增量 G4 |
-| 评审 | review | 按对象选专业能力，输出带基线的 G1–G7 结论 |
-| 测试 | test | 真实测试、缺陷、业务验收，完成 G5 |
-| 发布 / 发布与运维 | release | 发布准备 G6、授权执行、验证和交接 |
-| 运维 | ops（release 别名） | 运行维护或事故处理；不默认部署 |
-| 运营 / 运营与迭代 | operate（iterate 别名） | 数据、使用效果、支持与实验；不默认开发下一版 |
-| 迭代 | iterate | G7 后排下一版，分析受影响范围 |
+| `$product-delivery`：描述目标 | 根据当前任务确定 | 识别阶段、读依据、确认范围、继续最小可执行工作 |
+| `$product-requirements`（需求） | requirements | 研究/规划/PRD，完成 G1 |
+| `$product-design`（产品设计 / 设计） | design | 共同业务设计 + 本期分形态体验，完成 G2 |
+| `$product-architecture`（架构） | architecture | 选型、ADR、契约、数据、风险与 PoC，完成 G3 |
+| `$product-development`（开发） | develop | 计划、环境、纵向增量和测试，逐增量 G4 |
+| `$product-review`（评审） | review | 按对象选专业能力，输出带基线的 G1–G7 结论 |
+| `$product-testing`（测试） | test | 真实测试、缺陷、业务验收，完成 G5 |
+| `$product-release`（发布 / 发布与运维） | release | 发布准备 G6、授权执行、验证和交接 |
+| `$product-release`（运维） | ops（release 别名） | 运行维护或事故处理；不默认部署 |
+| `$product-operations`（运营 / 运营与迭代） | operate（iterate 别名） | 数据、使用效果、支持与实验；不默认开发下一版 |
+| `$product-operations`（迭代） | iterate | G7 后排下一版，分析受影响范围 |
 | 检查环境 | check + 当前 stage | 只读检查技能、工具与连接，不自动安装 |
 | 继续 | 读取已保存状态后选 stage | 核对文件/版本/证据，不盲信旧总结 |
 | 导出文档 | 不新增 stage | 已确认内容 → humanizer-zh → 可用导出工具 → 打开检查 |
@@ -195,7 +196,7 @@ AOCI CLI 用于安装、初始化与校验，不能替代宿主通过 MCP 读取
 
 ## 图如何维护
 
-横向图源为 `assets/architecture.mmd`，本页嵌入的 Mermaid 与它保持一致。预渲染结果为 `assets/architecture-horizontal.svg`，节点保持短标题与动作，专业技能和跨阶段失败条件写在表格中。不要把长英文技能名重新塞进节点。
+横向图源为 `assets/architecture.mmd`，本页嵌入的 Mermaid 与它保持一致。预渲染结果为 `assets/architecture-horizontal.svg`，节点保留独立入口名、短标题与动作，专业技能和跨阶段失败条件写在表格中。不要把长英文技能名重新塞进节点。
 
 用 Mermaid CLI 12.2.0 生成横向图：
 
@@ -205,4 +206,4 @@ npx --yes --package @mermaid-js/mermaid-cli@12.2.0 mmdc -i docs/assets/architect
 
 命令需要 Node/npm 与渲染器浏览器环境，仅用于文档构建。生成后检查主流程从左向右、文字不裁切、箭头与标签不重叠，并核对本页嵌入图源。
 
-原有详细入口卡片 `assets/architecture.svg` 仍由 `scripts/render_architecture.py` 生成，作为补充资料保留；本次不改其生成逻辑。普通用户安装 Skill 不需要运行图表构建命令。图表不证明模型行为或实际平台测试通过。
+原有详细入口卡片 `assets/architecture.svg` 仍由 `scripts/render_architecture.py` 生成，作为补充资料保留；卡片中的入口名随九入口版本同步，生成逻辑不变。普通用户安装 Skill 不需要运行图表构建命令。图表不证明模型行为或实际平台测试通过。

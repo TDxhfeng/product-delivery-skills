@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Release · 发布运维"
+  short_description: "准备发布与恢复方案，或按授权分析运行故障、核验恢复结果"
+  default_prompt: "用 $product-release 只检查这个版本的发布、迁移和回滚条件，不部署、不修改生产数据。"

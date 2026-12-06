@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skills": [
+    "product-delivery",
+    "product-requirements",
+    "product-design",
+    "product-architecture",
+    "product-development",
+    "product-review",
+    "product-testing",
+    "product-release",
+    "product-operations"
+  ]
+}

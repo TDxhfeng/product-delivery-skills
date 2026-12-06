@@ -1,14 +1,24 @@
 # Skills 与工具使用清单
 
-日常从 `$product-delivery` 进入即可。主 Skill 负责目标、范围、交接、评审与证据；专业依赖负责局部方法，不要求用户手动串起全部名称。
+已知任务直接调用对应阶段 Skill；不知道下一步、要组合或续接时用 `$product-delivery`。专业依赖负责局部方法，不要求用户手动串起全部名称。
 
-当前是 **1 个主 Skill + 31 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 8 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
+当前是 **1 个总入口 + 8 个独立阶段 Skill + 31 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 8 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
 
-## 主入口
+## 本项目的九个入口
 
-| 名称 | 用途 | 用法 |
+| Skill | 职责 | 典型用法 |
 |---|---|---|
-| product-delivery | 单步、组合、检查或完整产品工作 | `$product-delivery 单步：只检查这份架构的权限模型。` |
+| product-delivery | 总入口、组合与续接 | `$product-delivery 组合：需求、需求评审、设计，只做到设计。` |
+| product-requirements | 需求规划 | `$product-requirements 整理第一版范围和验收条件。` |
+| product-design | 产品设计 | `$product-design 设计本期业务流程与各端体验。` |
+| product-architecture | 技术架构 | `$product-architecture 比较选型、契约和风险。` |
+| product-development | 开发实现 | `$product-development 实现这一增量，每步使用 AOCI。` |
+| product-review | 分阶段评审 | `$product-review 只评审权限模型，不改文件。` |
+| product-testing | 测试验收 | `$product-testing 只运行已有回归，不修复。` |
+| product-release | 发布运维 | `$product-release 运维：只读分析故障，不重启。` |
+| product-operations | 运营迭代 | `$product-operations 分析反馈并排下一版，不发消息。` |
+
+九个入口由 `install-pack` 安装并用 `check-pack` 核验。阶段入口依赖同包核心的共同规则，不必先调用总入口；也不会因独立调用而跳过文档、AOCI 或权限约束。
 
 ## 专业 Skill 依赖
 
@@ -61,7 +71,7 @@
 通常描述问题即可；有明确偏好时通过主入口指定，保留文档和证据规则：
 
 ```text
-$product-delivery 架构：使用 senior-architect 和 senior-security 检查这份接口与数据方案，只评审不改代码。
+$product-architecture 使用 senior-architect 和 senior-security 检查这份接口与数据方案，只评审不改代码。
 ```
 
 ```text

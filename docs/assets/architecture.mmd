@@ -24,24 +24,24 @@ flowchart LR
 
   subgraph RUN["C · 上线后｜承接 B；运营与运维并行，不等于自动启动子 Agent"]
     direction LR
-    DEP["发布与交接<br/>按批准预案执行"] --> O["运营<br/>数据与使用效果<br/>支持与行动"]
-    DEP --> OPS["运维<br/>监控、诊断、恢复"]
+    DEP["发布与交接<br/>按批准预案执行"] --> O["运营<br/>product-operations<br/>数据与使用效果<br/>支持与行动"]
+    DEP --> OPS["运维<br/>product-release<br/>监控、诊断、恢复"]
     DEP -. "发布失败：按预案止损" .-> OPS
     O --> G7{"G7<br/>运行与效果"}
     OPS --> G7
     G7 -- "证据充分" --> NEXT{"下一步"}
     NEXT --> KEEP["持续运营 / 运维<br/>补数据、消除风险"]
-    NEXT --> ITER["迭代<br/>只重开受影响项<br/>返回 A / B / C"]
+    NEXT --> ITER["迭代<br/>product-operations<br/>只重开受影响项<br/>返回 A / B / C"]
     NEXT --> EXIT["迁移 / 下线<br/>计划与授权<br/>验证与回退窗口"]
     G7 -. "证据或风险未清" .-> KEEP
   end
 
   subgraph BUILD["B · 实现与交付｜承接 A；每个编码增量都执行下方 D"]
     direction LR
-    C["开发<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
-    G4 -- "通过" --> T["测试<br/>功能与风险<br/>收集验收证据"]
+    C["开发<br/>product-development<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
+    G4 -- "通过" --> T["测试<br/>product-testing<br/>功能与风险<br/>收集验收证据"]
     T --> G5{"G5<br/>测试验收"}
-    G5 -- "通过" --> L["发布准备<br/>制品与迁移<br/>恢复演练"]
+    G5 -- "通过" --> L["发布准备<br/>product-release<br/>制品与迁移<br/>恢复演练"]
     L --> G6{"G6<br/>就绪并获授权？"}
     G6 -- "是" --> TOC["接 C · 发布与交接"]
     G4 -. "列返工项" .-> C
@@ -51,10 +51,10 @@ flowchart LR
 
   subgraph PLAN["A · 规划与设计｜从左向右；评审通过才进入下一项"]
     direction LR
-    N["需求<br/>问题与范围<br/>形成 PRD"] --> G1{"G1<br/>需求评审"}
-    G1 -- "通过" --> P["产品设计<br/>业务设计<br/>分端体验"]
+    N["需求<br/>product-requirements<br/>问题与范围<br/>形成 PRD"] --> G1{"G1<br/>需求评审"}
+    G1 -- "通过" --> P["产品设计<br/>product-design<br/>业务设计<br/>分端体验"]
     P --> G2{"G2<br/>设计评审"}
-    G2 -- "通过" --> A["架构<br/>选型与契约<br/>风险验证"]
+    G2 -- "通过" --> A["架构<br/>product-architecture<br/>选型与契约<br/>风险验证"]
     A --> G3{"G3<br/>架构评审"}
     G3 -- "通过" --> TOB["接 B · 开发"]
     G1 -. "未通过" .-> N
@@ -62,12 +62,13 @@ flowchart LR
     G3 -. "方案不足" .-> A
   end
 
-  subgraph ENTRY["入口｜单步、组合、指定检查均可；不必从需求重新开始"]
+  subgraph ENTRY["入口｜1 个总入口 + 8 个独立阶段 Skill；按任务选择，不必从需求重新开始"]
     direction LR
-    U["用户目标<br/>或已有材料"] --> R["总入口<br/>核对范围与版本<br/>确认操作授权"]
+    U["用户目标<br/>或已有材料"] --> R["总入口<br/>product-delivery<br/>范围、版本与授权"]
     R --> E["检查资料与能力<br/>技能、工具和连接"]
     E --> D{"是否就绪？"}
-    D -- "是" --> ROUTE["进入所选工作<br/>可直达任一节点"]
+    D -- "是" --> ROUTE["读取独立 Skill<br/>可直达任一阶段"]
+    ROUTE -. "只评审" .-> RV["分阶段评审<br/>product-review<br/>按对象选择 G1–G7"]
     D -- "否" --> WAIT["列缺项，保留结果<br/>补齐后重新检查"]
   end
 
@@ -77,7 +78,7 @@ flowchart LR
   classDef hold fill:#fff0ed,stroke:#ba6c59,color:#602b21
   class N,P,A,C,T,L,O,OPS,ITER,EXIT stage
   class D,G1,G2,G3,G4,G5,G6,G7,NEXT gate
-  class U,R,E,ROUTE,TOB,TOC,DEP,KEEP,AC,CTX,IMPL,MAINT,VERIFY,DONE shared
+  class U,R,E,ROUTE,RV,TOB,TOC,DEP,KEEP,AC,CTX,IMPL,MAINT,VERIFY,DONE shared
   class WAIT,STOP hold
   style ENTRY fill:#f7f9fc,stroke:#c8d2df
   style PLAN fill:#f7f9fc,stroke:#c8d2df

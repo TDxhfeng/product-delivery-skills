@@ -2,7 +2,7 @@
 
 **把一个想法，推进成可交付、可运营的产品。**
 
-Product Delivery 是面向 AI 编程助手的产品工作流 Skill。它帮助你梳理需求、设计产品、作出技术决策，完成开发、评审和验收，并继续处理上线后的运营、运维与迭代。
+Product Delivery 是面向 AI 编程助手的产品协作技能包。它帮助你梳理需求、设计产品、作出技术决策，完成开发、评审和验收，并继续处理上线后的运营、运维与迭代。
 
 你不必一开始就确定做网页、App 还是桌面客户端。先判断产品需要什么，再安排本期实现和未来方向。已有项目也可以从当前问题继续，不用重新走一遍流程。
 
@@ -25,17 +25,17 @@ Product Delivery 是面向 AI 编程助手的产品工作流 Skill。它帮助�
 
 ### 方式一：发给 Codex，让它完成安装
 
-复制下面整段，发送给 Codex。它会安装主 Skill 和注册表中的全部 Skill 依赖，包括专项依赖；已有且可复用的技能不重复安装。
+复制下面整段，发送给 Codex。它会安装总入口、八个独立阶段 Skill 和注册表中的全部专业 Skill 依赖，包括专项依赖；已有且可复用的技能不重复安装。
 
 ```text
 请帮我安装 Product Delivery：
 https://github.com/TDxhfeng/product-delivery-skills
 
 先阅读仓库的 README.md、docs/installation.md 和安装脚本，按“Codex 自动安装步骤”执行。
-我授权你在当前 Codex 的实际技能目录安装 product-delivery，以及 registry.lock.json 中全部已登记的 Skill 依赖，包括 humanizer-zh 和专项技能，不限阶段或平台。
+我授权你在当前 Codex 的实际技能目录安装 skills/product-delivery/entrypoints.json 列出的九个独立入口，以及 registry.lock.json 中全部已登记的 Skill 依赖，包括 humanizer-zh 和专项技能，不限阶段或平台。
 另按 skills/product-delivery/references/aoci.md 和 skills/product-delivery/integrations.lock.json 准备并校验编码必需的 AOCI-CODE 运行时；未给出产品项目目录及初始化授权时，只准备工具，不执行 init/scan 或修改 MCP。
 先检查已有技能：兼容的直接复用；同名内容、版本冲突和本地修改保留，不删除、不覆盖，不为重复安装而伪造收据。
-使用仓库安装器，先预览再安装；全部依赖选择 --stage all --platform all，实际写入需 --apply。若有可从其他位置复用的技能，只按 --skill 补装剩余缺项。
+使用仓库安装器，先预览再安装；九个入口使用 install-pack，完成后用 check-pack 核对；全部专业依赖选择 --stage all --platform all，实际写入需 --apply。若有可从其他位置复用的技能，只按 --skill 补装剩余缺项。
 不要只给安装教程，请实际执行并核验。受网络、权限或环境限制时说明具体缺项，不把部分成功写成全部完成。
 不修改全局 AGENTS.md，不安装无关 SDK 或 MCP，不搜集凭证，不登录账号、不购买服务。AOCI 的项目接入另按明确目录与授权执行。最后列出已安装、已复用、冲突和失败项，说明是否需要重载 Codex，并给出第一条使用示例。
 ```
@@ -46,7 +46,7 @@ https://github.com/TDxhfeng/product-delivery-skills
 
 ### 方式二：手动安装
 
-以下先安装主 Skill 和 humanizer-zh，专业依赖后续按需补齐。
+以下先安装九个入口和 humanizer-zh，专业依赖后续按需补齐。
 
 #### 1. 下载
 
@@ -55,32 +55,34 @@ git clone https://github.com/TDxhfeng/product-delivery-skills.git
 cd product-delivery-skills
 ```
 
-#### 2. 安装主技能与文档依赖
+#### 2. 安装九个入口与文档依赖
 
 **Codex**（默认用户技能目录）：
 
 ```sh
-python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.codex/skills" --apply
+python skills/product-delivery/scripts/dependencies.py install-pack --dest "$HOME/.codex/skills" --apply
 python skills/product-delivery/scripts/dependencies.py install --skill humanizer-zh --dest "$HOME/.codex/skills" --apply
 ```
 
 **Claude Code**：
 
 ```sh
-python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.claude/skills" --apply
+python skills/product-delivery/scripts/dependencies.py install-pack --dest "$HOME/.claude/skills" --apply
 python skills/product-delivery/scripts/dependencies.py install --skill humanizer-zh --dest "$HOME/.claude/skills" --apply
 ```
 
 命令可用于 PowerShell、macOS 和 Linux 常见 shell。Windows 没有 `python` 时可尝试 `py -3`。自定义 `CODEX_HOME` 或其他宿主，请把 `--dest` 改成实际技能目录；这些目录是安装示例，不代表已完成所有宿主的加载验证。
 
-不想运行主技能安装脚本？也可以把仓库里的 `skills/product-delivery` 整个目录复制到宿主的技能目录，保留 scripts、references、assets 和注册表，再安装 humanizer-zh。已有同名目录先检查，不直接覆盖。不要把整个仓库当成一个 Skill 复制进去。
+也可按 `skills/product-delivery/entrypoints.json` 将九个目录分别复制到宿主技能根目录，保持同级；每个目录保留 SKILL.md 和 agents，核心目录还须保留 references、scripts、assets 及清单。不要只复制总入口，也不要把整个仓库当成一个 Skill。已有同名冲突先保留并报告，不自动覆盖。
 
 #### 3. 确认生效
 
 重新加载技能或开启新会话，让 Agent 检查：
 
 ```text
-请确认能读取 product-delivery 和 humanizer-zh 的 SKILL.md。
+请确认能发现 product-delivery、product-requirements、product-design、product-architecture、
+product-development、product-review、product-testing、product-release、product-operations，
+并能读取各自的 SKILL.md、中文描述和共同规则；同时确认 humanizer-zh 可用。
 只检查是否可用，不创建产品文件、不安装其他依赖。
 ```
 
@@ -96,7 +98,9 @@ python skills/product-delivery/scripts/dependencies.py install --skill humanizer
 
 本页包含安装与完整使用手册。按当前任务选一个入口，复制示例并换成自己的材料即可；不需要先读 docs 里的实现文档。
 
-**日常只需要记住一个 Skill：`$product-delivery`。** 后面的“需求、产品设计、架构”等是工作入口，不是八个另外安装的技能。专业 Skills 由它按任务选择，你不必先背完名称。
+**总入口选路，阶段入口直接干当前这件事。** 不知道从哪里开始、要组合多步或继续项目时，用 `$product-delivery`；只做需求就用 `$product-requirements`，只评审就用 `$product-review`。八个阶段都有独立目录、名称、描述和触发条件，不是总入口后面的文字参数。
+
+在技能选择器输入 `$product-`，应能搜索这些入口；宿主可能同时列出其他已安装的产品技能。显示名带中文职责，实际调用使用下表中的名称。新装或更新后需重载技能或开启新会话，文件复制成功不等于当前会话已刷新。
 
 在 Codex 对话框输入下面的示例，不是在终端运行。其他宿主使用自己的调用方式，或说“使用 product-delivery”。示例里的方括号替换为实际信息，也可以直接附上文件；已有材料不用重复填写。
 
@@ -104,9 +108,9 @@ python skills/product-delivery/scripts/dependencies.py install --skill humanizer
 
 | 模式 | 适合什么情况 | 可以直接复制 |
 |---|---|---|
-| 单步 | 只需要解决当前一个问题 | `$product-delivery 单步：只评审这份接口设计，不重新规划产品、不改代码。` |
-| 组合 | 一次完成自己选定的几个环节 | `$product-delivery 组合：需求 → 需求评审 → 产品设计 → 设计评审。只做这些，前置不通过就停，不编码。` |
-| 指定检查/测试 | 已有对象和预期，直接验证 | `$product-delivery 检查：只验证这个接口的重复提交、未授权访问和超时恢复，输出证据，不改业务代码。` |
+| 单步 | 只需要解决当前一个问题 | `$product-review 只评审这份接口设计，不重新规划产品、不改代码。` |
+| 组合 | 一次完成自己选定的几个环节 | `$product-delivery 组合：$product-requirements → $product-review（需求）→ $product-design → $product-review（设计）。只做这些，前置不通过就停，不编码。` |
+| 指定检查/测试 | 已有对象和预期，直接验证 | `$product-testing 只验证这个接口的重复提交、未授权访问和超时恢复，输出证据，不改业务代码。` |
 
 也可以组合“代码评审 + 回归测试”或“架构评审 → 实施计划”。有依赖的步骤按顺序走，工作完成就停；不自动扩成全流程。检查发现问题默认只报告，只有明确授权修复才写代码。“组合”也不等于自动派子 Agent 或同时修改多个模块。
 
@@ -121,16 +125,18 @@ $product-delivery 我想做一个产品，思路是：[描述你的想法]。
 
 ### 八个工作入口
 
-| 你要做什么 | 输入的入口 | 主要交付 | 示例位置 |
+| 独立 Skill | 显示职责 | 用来做什么 | 示例 |
 |---|---|---|---|
-| 整理想法、范围与需求 | `需求` | 问题依据、第一版范围、PRD、验收条件 | [需求示例](#1-需求先明确做什么) |
-| 检查需求、设计、架构、代码或发布条件 | `评审` | 带证据的问题、结论与退回点 | [评审示例](#2-评审需求写完就开始) |
-| 设计业务与各端使用体验 | `产品设计` / `设计` | 产品流程、分形态原型、异常状态 | [设计示例](#3-产品设计先产品后各端) |
-| 决定技术方案与语言 | `架构` | 选型、ADR、接口、数据、风险验证 | [架构示例](#4-架构选择技术并验证风险) |
-| 实现可运行功能 | `开发` | 计划、代码、测试、代码评审 | [开发示例](#5-开发一次完成一个可验收增量) |
-| 验证功能和质量 | `测试` | 用例、实际结果、缺陷、未测项 | [测试示例](#6-测试按验收条件收集证据) |
-| 准备上线或维护服务 | `发布` / `发布与运维` / `运维` | 发布/恢复方案、运行手册、故障记录 | [发布与运维示例](#7-发布与运维上线和运行分开操作) |
-| 分析使用效果、安排下一版 | `运营` / `运营与迭代` / `迭代` | 数据分析、行动/实验、下一版范围 | [运营与迭代示例](#8-运营与迭代先看结果再决定做什么) |
+| `$product-requirements` | 需求规划 | 梳理问题、第一版范围、PRD 与验收条件 | [需求](#1-需求先明确做什么) |
+| `$product-review` | 分阶段评审 | 检查需求、设计、架构、代码或发布条件，默认只审不改 | [评审](#2-评审需求写完就开始) |
+| `$product-design` | 产品设计 | 先设计业务与用户任务，再设计本期各端体验 | [设计](#3-产品设计先产品后各端) |
+| `$product-architecture` | 技术架构 | 比较语言、框架、接口、数据与部署，验证风险 | [架构](#4-架构选择技术并验证风险) |
+| `$product-development` | 开发实现 | 实现增量，完成测试、代码评审和 AOCI 索引核验 | [开发](#5-开发一次完成一个可验收增量) |
+| `$product-testing` | 测试验收 | 执行指定用例或验收，记录结果、证据与未测项 | [测试](#6-测试按验收条件收集证据) |
+| `$product-release` | 发布运维 | 准备发布、回滚、交接，或诊断运行故障；不默认部署 | [发布与运维](#7-发布与运维上线和运行分开操作) |
+| `$product-operations` | 运营迭代 | 分析使用效果、支持与反馈，安排实验和下一版 | [运营与迭代](#8-运营与迭代先看结果再决定做什么) |
+
+总入口 `$product-delivery` 负责选择、组合和续接以上阶段。`product-release` 的“运维”管理服务运行；`product-operations` 的“运营”关注用户和产品效果，两者不混用。
 
 下面按实际工作顺序演示。评审是贯穿流程的入口，放在需求后介绍；后续设计、架构、代码和发布仍要分别评审。
 
@@ -139,7 +145,7 @@ $product-delivery 我想做一个产品，思路是：[描述你的想法]。
 **提供**：想法、目标用户、要解决的问题、时间/预算等已知约束。不知道的可以留空。
 
 ```text
-$product-delivery 需求：我的想法是 [想法]，面向 [用户]，想解决 [问题]。
+$product-requirements 我的想法是 [想法]，面向 [用户]，想解决 [问题]。
 梳理第一版范围、非目标、必要的产品形态和验收条件，形成需求文档。
 区分事实与待验证假设，完成需求评审；有阻塞项先列出来，不进入设计或编码。
 ```
@@ -152,7 +158,7 @@ $product-delivery 需求：我的想法是 [想法]，面向 [用户]，想解�
 **提供**：待审文件或变更、对应需求、明确的版本。指出“只审不改”还是允许修复。
 
 ```text
-$product-delivery 评审：检查 [需求文档] 的问题依据、业务规则、异常、权限和验收条件。
+$product-review 检查 [需求文档] 的问题依据、业务规则、异常、权限和验收条件。
 只给问题、证据、严重度和结论，不修改文件；不通过时指出该退回哪一步。
 ```
 
@@ -160,13 +166,13 @@ $product-delivery 评审：检查 [需求文档] 的问题依据、业务规则�
 
 | 时机 | 可复制的调用 | 主要 Skills |
 |---|---|---|
-| 需求完成后 G1 | `$product-delivery 评审：检查这份需求是否完整、可实现、可验收。` | product-manager-toolkit、product-discovery |
-| 产品设计完成后 G2 | `$product-delivery 评审：对照需求检查原型、分端交互、异常状态与无障碍。` | ux-researcher-designer、适用设计技能 |
-| 架构实施前 G3 | `$product-delivery 评审：对照需求检查技术方案、数据、安全、成本与恢复设计。` | senior-architect、senior-security、senior-devops |
-| 每个开发增量 G4 | `$product-delivery 评审：固定本次代码变更范围，检查正确性、迁移风险和测试。` | requesting-code-review、receiving-code-review、适用工程技能 |
-| 测试与验收 G5 | `$product-delivery 评审：检查测试证据是否对应候选版本，需求是否完成实际验收。` | 适用 senior-qa、verification-before-completion |
-| 发布前 G6 | `$product-delivery 评审：核对发布、回滚、备份、监控和权限，只检查不部署。` | senior-devops、适用 mobile-release |
-| 运行复盘 G7 | `$product-delivery 评审：对照目标复盘业务结果与运行问题，给下一步建议。` | product-analytics、product-strategist、senior-devops |
+| 需求完成后 G1 | `$product-review 检查这份需求是否完整、可实现、可验收。` | product-manager-toolkit、product-discovery |
+| 产品设计完成后 G2 | `$product-review 对照需求检查原型、分端交互、异常状态与无障碍。` | ux-researcher-designer、适用设计技能 |
+| 架构实施前 G3 | `$product-review 对照需求检查技术方案、数据、安全、成本与恢复设计。` | senior-architect、senior-security、senior-devops |
+| 每个开发增量 G4 | `$product-review 固定本次代码变更范围，检查正确性、迁移风险和测试。` | requesting-code-review、receiving-code-review、适用工程技能 |
+| 测试与验收 G5 | `$product-review 检查测试证据是否对应候选版本，需求是否完成实际验收。` | 适用 senior-qa、verification-before-completion |
+| 发布前 G6 | `$product-review 核对发布、回滚、备份、监控和权限，只检查不部署。` | senior-devops、适用 mobile-release |
+| 运行复盘 G7 | `$product-review 对照目标复盘业务结果与运行问题，给下一步建议。` | product-analytics、product-strategist、senior-devops |
 
 **拿到什么**：通过、有条件通过或不通过的结论及处理清单。自审会明确标注；评审通过不等于获得生产操作授权。
 
@@ -175,7 +181,7 @@ $product-delivery 评审：检查 [需求文档] 的问题依据、业务规则�
 **提供**：通过评审的需求、本期形态与未来候选、已有原型或设计约束。
 
 ```text
-$product-delivery 产品设计：根据 [需求文档] 设计业务流程、功能结构和对象状态。
+$product-design 根据 [需求文档] 设计业务流程、功能结构和对象状态。
 再为本期的 [形态] 设计交互、原型和异常状态；[未来形态] 只记录启动条件。
 完成产品设计评审，不直接进入开发。
 ```
@@ -188,7 +194,7 @@ $product-delivery 产品设计：根据 [需求文档] 设计业务流程、功�
 **提供**：需求与设计、团队熟悉的技术、部署条件、性能/离线/安全等约束。
 
 ```text
-$product-delivery 架构：基于 [需求与设计]，比较适合的语言、框架、存储和部署方案。
+$product-architecture 基于 [需求与设计]，比较适合的语言、框架、存储和部署方案。
 写明选型依据、接口、数据与恢复方案；先验证关键技术风险，再完成架构评审。
 不要默认微服务或跨端方案，也不要为未来候选预建工程。
 ```
@@ -201,7 +207,7 @@ $product-delivery 架构：基于 [需求与设计]，比较适合的语言、�
 **提供**：项目目录、已评审需求/设计/架构、本次范围。没有项目目录时先明确保存位置。
 
 ```text
-$product-delivery 开发：在 [项目目录] 按已确认方案实现 [本次用户任务]。
+$product-development 在 [项目目录] 按已确认方案实现 [本次用户任务]。
 先核对前置评审和 AOCI 上下文，再拆实施计划，完成失败测试、实现、联调和代码评审。
 每个编码增量结束后维护受影响索引并核验；AOCI 未就绪不静默跳过。
 只做本次范围，不部署；交付运行方式、实际测试结果和未完成项。
@@ -215,7 +221,7 @@ $product-delivery 开发：在 [项目目录] 按已确认方案实现 [本次�
 **提供**：候选版本、验收条件、测试环境与设备，明确可以使用的数据和账号范围。
 
 ```text
-$product-delivery 测试：对 [候选版本] 执行 [需求文档] 的验收场景。
+$product-testing 对 [候选版本] 执行 [需求文档] 的验收场景。
 核对权限、异常、兼容与恢复，按实际风险补充性能和安全测试。
 分别列通过、失败和未测项，记录命令与环境；缺设备不冒充真机通过。
 ```
@@ -228,7 +234,7 @@ $product-delivery 测试：对 [候选版本] 执行 [需求文档] 的验收场
 **发布准备**：提供候选版本、测试结果、目标环境和恢复要求。
 
 ```text
-$product-delivery 发布：为 [候选版本] 准备 [目标环境] 的发布方案。
+$product-release 发布：为 [候选版本] 准备 [目标环境] 的发布方案。
 核对测试、制品、迁移、备份、回滚、监控与运行责任，完成发布就绪评审。
 目前只做检查和准备，不部署、不提交商店。
 ```
@@ -236,7 +242,7 @@ $product-delivery 发布：为 [候选版本] 准备 [目标环境] 的发布方
 **运行排障**：提供故障现象、时间、影响范围与脱敏日志。
 
 ```text
-$product-delivery 运维：分析 [故障现象]，先只读检查日志、指标和最近变更。
+$product-release 运维：分析 [故障现象]，先只读检查日志、指标和最近变更。
 给出证据、假设、影响与处置选项，不重启、不回滚、不修改生产数据。
 ```
 
@@ -248,7 +254,7 @@ $product-delivery 运维：分析 [故障现象]，先只读检查日志、指�
 **运营分析**：提供产品目标、统计周期、脱敏数据或用户反馈。
 
 ```text
-$product-delivery 运营：根据 [数据或反馈] 分析用户在 [关键任务] 上遇到的问题。
+$product-operations 运营：根据 [数据或反馈] 分析用户在 [关键任务] 上遇到的问题。
 先检查指标口径和数据质量，再给证据、假设和验证行动。
 不直接发送用户消息、投放广告或调整价格。
 ```
@@ -256,7 +262,7 @@ $product-delivery 运营：根据 [数据或反馈] 分析用户在 [关键任�
 **安排下一版**：提供复盘结论、候选需求、缺陷与资源约束。
 
 ```text
-$product-delivery 迭代：根据 [复盘与反馈] 排出下一版范围和非目标。
+$product-operations 迭代：根据 [复盘与反馈] 排出下一版范围和非目标。
 分析哪些需求、设计、架构和测试需要重开，只处理受影响的部分，不重跑整个项目。
 ```
 
@@ -270,14 +276,14 @@ $product-delivery 迭代：根据 [复盘与反馈] 排出下一版范围和非�
 **需求到设计，不编码：**
 
 ```text
-$product-delivery 组合：需求 → 需求评审 → 产品设计 → 设计评审。
+$product-delivery 组合：$product-requirements → $product-review（需求）→ $product-design → $product-review（设计）。
 只完成这些，保留每步文件、结论和未决问题。前置不通过就停止依赖它的后续工作，不开发。
 ```
 
 **代码评审加已有回归，只检查不修复：**
 
 ```text
-$product-delivery 组合：代码评审 + 已有回归测试。
+$product-delivery 组合：$product-review 检查代码 + $product-testing 执行已有回归。
 固定当前变更范围，只检查并报告，不自动修复、不提交。两项结果分别给出，不以测试通过代替审查。
 ```
 
@@ -291,11 +297,11 @@ $product-delivery 组合：故障诊断 → 修复计划。
 **指定检查并授权修复：**
 
 ```text
-$product-delivery 检查并修复：验证这三个指定用例，只修复本次发现的问题。
+$product-testing 检查并修复：验证这三个指定用例，只修复本次发现的问题。
 每个修复及新增测试都先检查 AOCI，完成回归后维护索引；出现新范围或高风险操作先停下来说明。
 ```
 
-更小的任务也可以直接说：`$product-delivery 单步：只设计导入失败后的恢复交互，不改其他部分。` 或 `$product-delivery 组合：架构评审 → 实施计划。只做到计划，不写代码。`
+更小的任务也可以直接说：`$product-design 只设计导入失败后的恢复交互，不改其他部分。` 或 `$product-delivery 组合：架构评审 → 实施计划。只做到计划，不写代码。`
 
 ### 按工作对象调用
 
@@ -303,23 +309,23 @@ $product-delivery 检查并修复：验证这三个指定用例，只修复本�
 
 | 对象 | 可复制的调用 | 能力与边界 |
 |---|---|---|
-| Web 产品设计 | `$product-delivery 产品设计：只设计网页的导航、响应式、焦点、空/错/加载状态，不写代码。` | UX + frontend-design；先有产品业务依据 |
-| 手机产品设计 | `$product-delivery 产品设计：分别核对本期手机平台的导航、返回、权限、弱网和前后台体验，不默认所有平台一致。` | UX；Apple 用 HIG，其他查对应规范 |
-| 桌面产品设计 | `$product-delivery 产品设计：只设计多窗口、快捷键、文件拖放、离线和更新体验，不规划未需要的手机端。` | UX + 目标 OS/客户端规范 |
-| 前端开发 | `$product-delivery 开发：按已确认原型实现这个用户任务及异常状态，先检查 AOCI，包含组件/交互测试，不部署。` | 适用 senior-frontend 或实际框架工具 |
-| 后端开发 | `$product-delivery 开发：按已评审契约实现接口、权限、幂等和迁移，先使用 AOCI，包含契约与集成测试。` | senior-backend + TDD + 实际语言/存储 |
-| iOS | `$product-delivery 开发：只实现本期 iOS 任务，先用 AOCI，再核对原生或跨端选型、SDK、签名和设备条件，未测项明确列出。` | 架构/TDD + Apple 官方工具；构建条件独立核对 |
-| Android | `$product-delivery 开发：实现已确认 Android 任务，先使用 AOCI，检查系统权限、返回和后台约束，分别记录模拟器与真机结果。` | 实际 Android 工具链，不套 Web 测试结论 |
-| HarmonyOS | `$product-delivery 开发：按本期鸿蒙版本和设备实现任务，每个增量使用 AOCI；核对 ArkTS/ArkUI、生命周期和对应设备，不把 APK 结果当鸿蒙验证。` | 实际 DevEco/SDK/设备，缺环境标未测 |
-| 桌面客户端 | `$product-delivery 开发：按选定技术完成桌面任务，先检查 AOCI，验证文件权限、安装和升级，不提前加入未来端。` | 目标 OS 与所选原生/跨端工具 |
-| React Native / Flutter | `$product-delivery 架构：先判断该项目是否适合跨端，再决定是否使用；不要因技能已安装就直接选框架。` | RN 有登记专项工程能力；Flutter 用官方工具，不假称同一技能覆盖 |
-| API / CLI / 插件 | `$product-delivery 单步：只检查这个 API 或命令的输入、权限、错误和兼容契约，不强制设计图形页面。` | 对应契约/宿主规范，按需架构与安全 |
+| Web 产品设计 | `$product-design 只设计网页的导航、响应式、焦点、空/错/加载状态，不写代码。` | UX + frontend-design；先有产品业务依据 |
+| 手机产品设计 | `$product-design 分别核对本期手机平台的导航、返回、权限、弱网和前后台体验，不默认所有平台一致。` | UX；Apple 用 HIG，其他查对应规范 |
+| 桌面产品设计 | `$product-design 只设计多窗口、快捷键、文件拖放、离线和更新体验，不规划未需要的手机端。` | UX + 目标 OS/客户端规范 |
+| 前端开发 | `$product-development 按已确认原型实现这个用户任务及异常状态，先检查 AOCI，包含组件/交互测试，不部署。` | 适用 senior-frontend 或实际框架工具 |
+| 后端开发 | `$product-development 按已评审契约实现接口、权限、幂等和迁移，先使用 AOCI，包含契约与集成测试。` | senior-backend + TDD + 实际语言/存储 |
+| iOS | `$product-development 只实现本期 iOS 任务，先用 AOCI，再核对原生或跨端选型、SDK、签名和设备条件，未测项明确列出。` | 架构/TDD + Apple 官方工具；构建条件独立核对 |
+| Android | `$product-development 实现已确认 Android 任务，先使用 AOCI，检查系统权限、返回和后台约束，分别记录模拟器与真机结果。` | 实际 Android 工具链，不套 Web 测试结论 |
+| HarmonyOS | `$product-development 按本期鸿蒙版本和设备实现任务，每个增量使用 AOCI；核对 ArkTS/ArkUI、生命周期和对应设备，不把 APK 结果当鸿蒙验证。` | 实际 DevEco/SDK/设备，缺环境标未测 |
+| 桌面客户端 | `$product-development 按选定技术完成桌面任务，先检查 AOCI，验证文件权限、安装和升级，不提前加入未来端。` | 目标 OS 与所选原生/跨端工具 |
+| React Native / Flutter | `$product-architecture 先判断该项目是否适合跨端，再决定是否使用；不要因技能已安装就直接选框架。` | RN 有登记专项工程能力；Flutter 用官方工具，不假称同一技能覆盖 |
+| API / CLI / 插件 | `$product-review 只检查这个 API 或命令的输入、权限、错误和兼容契约，不强制设计图形页面。` | 对应契约/宿主规范，按需架构与安全 |
 | 文档生成 | `$product-delivery 导出文档：整理已确认的需求与接口说明，使用 humanizer-zh，保留编号、代码与条件，输出可编辑文档并检查。` | Markdown 或实际宿主文档工具；不改扩展名冒充导出 |
 
 ### 指定测试怎么说清楚
 
 ```text
-$product-delivery 验收测试：对象是 [版本/环境]，只测以下场景：
+$product-testing 验收测试：对象是 [版本/环境]，只测以下场景：
 1. 未登录访问受保护接口，应拒绝且不泄露数据。
 2. 相同业务请求重复提交，应满足已确认的幂等规则。
 3. 下游超时，应按契约返回错误且不留下不一致数据。
@@ -357,11 +363,11 @@ $product-delivery 导出文档：把 [已确认文档] 整理为 [Markdown / Wor
 
 ### 到底有哪些 Skills？
 
-本项目包含 **1 个主 Skill + 31 个已登记的专业 Skill 依赖**；其中 8 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。
+本项目包含 **1 个总入口 + 8 个独立阶段 Skill + 31 个已登记的专业 Skill 依赖**；其中 8 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。总入口与阶段入口共用规则，直接调用阶段也不会跳过 humanizer-zh、AOCI 或权限检查。
 
 各入口的主要 Skills 已列在上方示例里，按工作对象选用即可。只有要检查具体来源、锁定版本或安装筛选时，才需要文末的依赖清单。
 
-如果只想点名使用某个专业能力，仍可以通过总入口说明，例如：`$product-delivery 架构：请用 senior-architect 检查这份数据同步方案，不改文件。` 这样能保留本项目的文档、评审和进度规则。
+如果只想点名使用某个专业能力，仍可以通过总入口说明，例如：`$product-architecture 请用 senior-architect 检查这份数据同步方案，不改文件。` 这样能保留本项目的文档、评审和进度规则。
 
 ## 工作怎样推进
 
@@ -388,25 +394,25 @@ $product-delivery 导出文档：把 [已确认文档] 整理为 [Markdown / Wor
 
 | 环节 | 你需要提供 | 可复制的调用 | 交付 / 下一步 |
 |---|---|---|---|
-| 01 机会与问题 | 想法、用户与场景 | `$product-delivery 需求：先把这个想法整理为用户、场景、问题、替代方案和价值假设，不扩成方案。` | 问题简报；不足则补资料 |
-| 02 发现与验证 | 假设、已有研究或数据 | `$product-delivery 需求：找出最需要验证的假设，设计低成本验证与停止条件，不编访谈结果。` | 假设与验证计划；有授权才开展实际研究 |
-| 03 产品规划 | 验证结果、资源约束 | `$product-delivery 需求：确定第一版范围、非目标和产品形态，把本期实现与未来候选分开。` | 范围、路线图、启动条件 |
-| 04 需求规格 | 规则、角色与流程 | `$product-delivery 需求：把确认的范围写成 PRD，补齐权限、状态、异常、非功能约束和验收条件。` | 可检查需求，进入 G1 |
-| 05 需求评审 G1 | PRD 与证据 | `$product-delivery 评审：做需求检查，列出遗漏、矛盾和不可验收项，只评审不改文件。` | 结论；不通过回需求/研究 |
-| 06 产品设计 | 已评审需求 | `$product-delivery 产品设计：先设计功能结构、业务流程、对象状态和主任务，不先画各端页面。` | 产品层设计 |
+| 01 机会与问题 | 想法、用户与场景 | `$product-requirements 先把这个想法整理为用户、场景、问题、替代方案和价值假设，不扩成方案。` | 问题简报；不足则补资料 |
+| 02 发现与验证 | 假设、已有研究或数据 | `$product-requirements 找出最需要验证的假设，设计低成本验证与停止条件，不编访谈结果。` | 假设与验证计划；有授权才开展实际研究 |
+| 03 产品规划 | 验证结果、资源约束 | `$product-requirements 确定第一版范围、非目标和产品形态，把本期实现与未来候选分开。` | 范围、路线图、启动条件 |
+| 04 需求规格 | 规则、角色与流程 | `$product-requirements 把确认的范围写成 PRD，补齐权限、状态、异常、非功能约束和验收条件。` | 可检查需求，进入 G1 |
+| 05 需求评审 G1 | PRD 与证据 | `$product-review 做需求检查，列出遗漏、矛盾和不可验收项，只评审不改文件。` | 结论；不通过回需求/研究 |
+| 06 产品设计 | 已评审需求 | `$product-design 先设计功能结构、业务流程、对象状态和主任务，不先画各端页面。` | 产品层设计 |
 | 07 分形态体验与 G2 | 本期形态与产品设计 | `$product-delivery 组合：为本期各形态设计原型与异常状态，再做设计评审；不开发未来候选。` | 分端体验及 G2 |
-| 08 技术方案与验证 | 需求/设计与技术约束 | `$product-delivery 架构：比较语言、框架、数据和部署方案，先列关键风险；需要 PoC 时每次编码使用 AOCI。` | ADR、契约与真实风险证据 |
-| 09 架构评审 G3 | 方案、契约、PoC 结果 | `$product-delivery 评审：检查架构的安全、兼容、一致性、成本和恢复，关键风险未解决不得放行。` | 结论；失败回方案或需求/设计 |
-| 10 交付准备 | 已评审范围、仓库、资源 | `$product-delivery 开发：先拆可验收任务，检查环境、AOCI、CI 和测试策略，只交准备清单与计划。` | 任务、依赖、环境/接入缺项 |
-| 11 增量实现与 G4 | 一个明确任务 | `$product-delivery 开发：只实现这一个增量，先检查 AOCI，再做 TDD 和代码评审，结束维护索引并核验，不部署。` | 增量、测试、G4 与索引状态 |
-| 12 系统与风险测试 | 版本、环境、用例 | `$product-delivery 测试：按这份矩阵跑集成、异常、权限和恢复场景，新增测试代码先走 AOCI，未测项明确列出。` | 实际报告和缺陷 |
-| 13 业务验收 G5 | 需求验收与测试证据 | `$product-delivery 评审：核对测试版本和需求覆盖，整理业务验收清单；未获业务方验收不能写已验收。` | G5 或待验收项 |
-| 14 发布准备与 G6 | 制品、环境、测试报告 | `$product-delivery 发布：做发布检查，核对迁移、备份、回滚、监控、责任和授权，只检查不执行部署。` | 发布/恢复方案、G6 |
-| 15 发布与交接 | 明确版本、目标及授权 | `$product-delivery 发布：在已确认的授权范围内执行本次发布，按预案观察业务与技术指标，达到停止条件即停。` | 实际发布/交接证据；仍需真实授权依据 |
-| 16 产品运营与支持 | 指标、反馈、工单 | `$product-delivery 运营：先核对数据质量，再分析首次任务失败和支持问题，给验证行动，不发消息或投放。` | 分析与行动/实验 |
-| 17 技术运维与响应 | 影响、时间、日志 | `$product-delivery 运维：只读分析本次故障，给根因假设和恢复选项，不重启、不改数据；后续修复代码必须走 AOCI。` | 证据与处置建议 |
-| 18 运行复盘 G7 | 业务结果、SLO、事件 | `$product-delivery 评审：对照产品目标和运行目标复盘，区分已证实原因与假设，把改进行动分配到对应入口。` | G7 与改进责任 |
-| 19 持续迭代 | 复盘、候选需求、技术债 | `$product-delivery 迭代：排序下一版范围并分析影响，只重开受影响的需求、设计、架构和测试。` | 新范围及受影响检查点 |
+| 08 技术方案与验证 | 需求/设计与技术约束 | `$product-architecture 比较语言、框架、数据和部署方案，先列关键风险；需要 PoC 时每次编码使用 AOCI。` | ADR、契约与真实风险证据 |
+| 09 架构评审 G3 | 方案、契约、PoC 结果 | `$product-review 检查架构的安全、兼容、一致性、成本和恢复，关键风险未解决不得放行。` | 结论；失败回方案或需求/设计 |
+| 10 交付准备 | 已评审范围、仓库、资源 | `$product-development 先拆可验收任务，检查环境、AOCI、CI 和测试策略，只交准备清单与计划。` | 任务、依赖、环境/接入缺项 |
+| 11 增量实现与 G4 | 一个明确任务 | `$product-development 只实现这一个增量，先检查 AOCI，再做 TDD 和代码评审，结束维护索引并核验，不部署。` | 增量、测试、G4 与索引状态 |
+| 12 系统与风险测试 | 版本、环境、用例 | `$product-testing 按这份矩阵跑集成、异常、权限和恢复场景，新增测试代码先走 AOCI，未测项明确列出。` | 实际报告和缺陷 |
+| 13 业务验收 G5 | 需求验收与测试证据 | `$product-review 核对测试版本和需求覆盖，整理业务验收清单；未获业务方验收不能写已验收。` | G5 或待验收项 |
+| 14 发布准备与 G6 | 制品、环境、测试报告 | `$product-release 发布：做发布检查，核对迁移、备份、回滚、监控、责任和授权，只检查不执行部署。` | 发布/恢复方案、G6 |
+| 15 发布与交接 | 明确版本、目标及授权 | `$product-release 发布：在已确认的授权范围内执行本次发布，按预案观察业务与技术指标，达到停止条件即停。` | 实际发布/交接证据；仍需真实授权依据 |
+| 16 产品运营与支持 | 指标、反馈、工单 | `$product-operations 运营：先核对数据质量，再分析首次任务失败和支持问题，给验证行动，不发消息或投放。` | 分析与行动/实验 |
+| 17 技术运维与响应 | 影响、时间、日志 | `$product-release 运维：只读分析本次故障，给根因假设和恢复选项，不重启、不改数据；后续修复代码必须走 AOCI。` | 证据与处置建议 |
+| 18 运行复盘 G7 | 业务结果、SLO、事件 | `$product-review 对照产品目标和运行目标复盘，区分已证实原因与假设，把改进行动分配到对应入口。` | G7 与改进责任 |
+| 19 持续迭代 | 复盘、候选需求、技术债 | `$product-operations 迭代：排序下一版范围并分析影响，只重开受影响的需求、设计、架构和测试。` | 新范围及受影响检查点 |
 | 20 迁移与退出 | 退出目标、使用者/依赖 | `$product-delivery 组合：先规划迁移与下线，再评审数据、通知、依赖和回退安排；不删除数据、不停服务。` | 退出方案与评审；实际执行另授权 |
 
 </details>
@@ -441,6 +447,8 @@ $product-delivery 为 [产品项目绝对路径] 准备 AOCI MCP。
 
 ## 常见问题
 
+**为什么只看到一个 Product Delivery？** 可能仍安装旧版或只用了 `install-self`。新版用 `install-pack` 安装九个入口、`check-pack` 对照源码检查，再重载宿主。已有版本冲突先备份并明确更新，不能直接覆盖。
+
 **需要每次走完整流程吗？** 不需要。指定入口或恢复进度即可，先补当前真正缺少的依据。
 
 **能做哪些产品？** 不预设产品形态白名单。能否实现、构建和发布，要看实际技术、工具与环境；流程可分派不等于所有平台已经实测。
@@ -471,6 +479,7 @@ $product-delivery 为 [产品项目绝对路径] 准备 AOCI MCP。
 | 流程背后的路由和调用关系 | [横向架构图](docs/architecture.md) · [完整流程定义](docs/process.md) · [实现方案](docs/design.md) |
 | Agent 如何执行各阶段与失败处理 | [阶段规则](skills/product-delivery/references/stages.md) · [单步与组合规则](skills/product-delivery/references/usage-modes.md) · [评审规则](skills/product-delivery/references/reviews.md) |
 | 产品形态、分端设计、运营与运维规则 | [产品形态与设计](skills/product-delivery/references/platforms.md) · [运营与运维](skills/product-delivery/references/operations.md) |
+| 九入口改造、安装验证与边界 | [独立入口实施记录](docs/entrypoints-plan.md) |
 | 实际验证范围和维护历史 | [验证记录](docs/usage-aoci-validation.md) · [CI 结果](https://github.com/TDxhfeng/product-delivery-skills/actions) · [维护记录](docs/lifecycle-update.md) |
 | 第三方来源和许可 | [来源与致谢](THIRD_PARTY_NOTICES.md) |
 

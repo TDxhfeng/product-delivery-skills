@@ -1,6 +1,6 @@
 # 每个编码增量都使用 AOCI-CODE
 
-AOCI-CODE 是项目代码索引与治理的 CLI/MCP，不是普通 Skill：核对的上游仓库没有 SKILL.md。本项目保留一个主 Skill 和 31 个专业 Skill 依赖，另把 AOCI 作为编码必需工具。版本与平台包信息见 [接入锁文件](../integrations.lock.json)。
+AOCI-CODE 是项目代码索引与治理的 CLI/MCP，不是普通 Skill：核对的上游仓库没有 SKILL.md。本项目包含一个总入口、八个独立阶段 Skill 和 31 个专业 Skill 依赖，另把 AOCI 作为编码必需工具。版本与平台包信息见 [接入锁文件](../integrations.lock.json)。
 
 ## 适用范围
 
@@ -49,12 +49,12 @@ AOCI 服务本地运行，不代表提交给宿主模型的索引和源码永不
 ## 使用示例
 
 ```text
-$product-delivery 开发：实现这一项任务，每个编码增量都先检查 AOCI 上下文。
+$product-development 实现这一项任务，每个编码增量都先检查 AOCI 上下文。
 完成测试后维护受影响的索引并核验；AOCI 没有就绪先列缺项，不跳过。
 ```
 
 ```text
-$product-delivery 检查并修复：先跑指定回归用例，只修复本次发现的问题。
+$product-testing 检查并修复：先跑指定回归用例，只修复本次发现的问题。
 修复与新增测试都走 AOCI 编码流程，最后分别报告测试和索引状态，不发布。
 ```
 

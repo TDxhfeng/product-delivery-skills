@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Delivery · 总入口"
+  short_description: "按目标选择阶段、组合多步工作，核对已有进度并保留交付证据"
+  default_prompt: "用 $product-delivery 判断当前下一步，选择需要的阶段，不自动扩大范围。"

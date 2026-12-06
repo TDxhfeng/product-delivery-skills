@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Testing · 测试验收"
+  short_description: "按指定版本和用例执行测试，逐项记录结果、证据及未测范围"
+  default_prompt: "用 $product-testing 只运行已有的权限回归测试，逐项报告结果与证据，不自动修复。"

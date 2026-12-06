@@ -18,6 +18,12 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ('requirements', 'design', 'architecture', 'develop', 'review', 'test', 'release', 'iterate')
 STAGE_ALIASES = {'ops': 'release', 'operate': 'iterate'}
+PACK_SKILLS = ('product-delivery', 'product-requirements', 'product-design', 'product-architecture',
+               'product-development', 'product-review', 'product-testing', 'product-release', 'product-operations')
+CORE_RESOURCES = ('references/common.md', 'references/stages.md', 'references/usage-modes.md',
+                  'references/dependencies.md', 'references/platforms.md', 'references/reviews.md',
+                  'references/operations.md', 'references/aoci.md', 'registry.lock.json',
+                  'integrations.lock.json', 'assets/progress.md', 'scripts/dependencies.py')
 MAX_ARCHIVE = 128 * 1024 * 1024
 MAX_SKILL = 32 * 1024 * 1024
 RECEIPT = '.product-delivery-receipt.json'
@@ -185,9 +191,9 @@ def install_entry(entry, source, dest):
     return 'installed'
 
 
-def install_self(source, dest):
-    """复制自身到宿主技能目录，不覆盖不同版本。"""
-    root, target = target_path(dest, 'product-delivery')
+def install_self(source, dest, name='product-delivery'):
+    """复制指定本地入口到宿主目录，不覆盖不同版本。"""
+    root, target = target_path(dest, name)
     source = source.resolve()
     if root == source or root.is_relative_to(source):
         raise ValueError('Destination cannot be inside source skill')
@@ -197,10 +203,10 @@ def install_self(source, dest):
     if target.exists():
         if file_hashes(target) == expected:
             return 'verified'
-        raise ValueError('product-delivery already exists with different content; preserved')
+        raise ValueError(name + ' already exists with different content; preserved')
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.product-delivery-', dir=root) as temp:
-        staged = Path(temp) / 'product-delivery'
+        staged = Path(temp) / name
         shutil.copytree(source, staged, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         if file_hashes(staged) != expected:
             raise ValueError('Local copy verification failed')
@@ -208,6 +214,55 @@ def install_self(source, dest):
             raise ValueError('Target appeared during install; preserved')
         staged.rename(target)
     return 'installed'
+
+
+def manage_pack(source, dest, command, apply=False):
+    """预检整包后检查或安装独立入口，冲突不产生新写入。"""
+    source_root = source.resolve().parent
+    root = dest.expanduser().resolve()
+    if root == source_root or root.is_relative_to(source_root):
+        raise ValueError('Run pack commands from a separate repository checkout, not inside the source pack')
+    manifest = json.loads((source / 'entrypoints.json').read_text(encoding='utf-8'))
+    if not isinstance(manifest, dict) or manifest.get('schema_version') != 1:
+        raise ValueError('Unsupported entrypoints manifest')
+    names = manifest.get('skills')
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+        raise ValueError('Entrypoints must be a list of skill names')
+    if len(names) != len(PACK_SKILLS) or set(names) != set(PACK_SKILLS):
+        raise ValueError('Schema v1 requires exactly the nine declared Product Delivery entrypoints')
+    entries = []
+    for name in names:
+        _, folder = target_path(source_root, name)
+        required = ('SKILL.md', 'agents/openai.yaml') + (CORE_RESOURCES if name == 'product-delivery' else ())
+        for relative in required:
+            resource = folder / relative
+            if not resource.is_file() or not resource.read_bytes().strip():
+                raise ValueError(name + ': missing or empty required resource: ' + relative)
+        text = (folder / 'SKILL.md').read_text(encoding='utf-8')
+        frontmatter = text.split('---', 2)
+        if len(frontmatter) != 3 or frontmatter[0].strip():
+            raise ValueError(name + ': invalid local skill frontmatter')
+        declared = re.search(r'^name:\s*([^\r\n]+)', frontmatter[1], re.MULTILINE)
+        description = re.search(r'^description:\s*\S', frontmatter[1], re.MULTILINE)
+        if not declared or declared.group(1).strip().strip('\"\'') != name or not description:
+            raise ValueError(name + ': local skill name or description mismatch')
+        expected = file_hashes(folder)
+        _, target = target_path(root, name)
+        state = 'missing' if not target.exists() else ('verified' if file_hashes(target) == expected else 'conflict')
+        entries.append((name, folder, state))
+    for name, _, state in entries:
+        print(name + ': ' + state)
+    if any(state == 'conflict' for _, _, state in entries):
+        print('ERROR: pack conflict; no entries changed; preserve or explicitly back up before updating')
+        return 1
+    if command == 'check-pack':
+        return int(any(state != 'verified' for _, _, state in entries))
+    if not apply:
+        print('preview: install listed entries; no writes')
+        return 0
+    for name, folder, _ in entries:
+        print(name + ': ' + install_self(folder, root, name))
+    return 0
 
 
 def target_tags(platform):
@@ -242,17 +297,23 @@ def select_entries(registry, stage, platform, names):
 def main(argv=None):
     """提供只读检查、预览和显式安装命令。"""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('check', 'install', 'install-self'))
+    parser.add_argument('command', choices=('check', 'install', 'install-self', 'install-pack', 'check-pack'))
     parser.add_argument('--dest', type=Path, required=True, help='Explicit host skills directory')
-    parser.add_argument('--stage', choices=('all',) + STAGES + tuple(STAGE_ALIASES), default='requirements')
-    parser.add_argument('--platform', default='common', help='Target tags, e.g. web,desktop; default common; all selects every target')
+    parser.add_argument('--stage', choices=('all',) + STAGES + tuple(STAGE_ALIASES), help='Dependency stage; default requirements')
+    parser.add_argument('--platform', help='Target tags, e.g. web,desktop; default common; all selects every target')
     parser.add_argument('--skill', action='append', default=[])
     parser.add_argument('--apply', action='store_true', help='Perform installation; otherwise preview only')
     args = parser.parse_args(argv)
     try:
+        if args.command in ('install-pack', 'check-pack'):
+            if args.skill or args.stage is not None or args.platform is not None:
+                raise ValueError('Pack commands install/check all entrypoints; selectors apply to third-party dependencies only')
+            return manage_pack(ROOT, args.dest, args.command, args.apply)
         if args.command == 'install-self':
             print(install_self(ROOT, args.dest) if args.apply else 'preview: install product-delivery; no writes')
             return 0
+        args.stage = args.stage or 'requirements'
+        args.platform = args.platform or 'common'
         registry = json.loads((ROOT / 'registry.lock.json').read_text(encoding='utf-8'))
         entries = select_entries(registry, args.stage, args.platform, args.skill)
         known = {tag for entry in registry['skills'] for tag in entry['platforms']}

@@ -2,14 +2,14 @@
 
 ## 选择安装方式
 
-本仓库使用普通 Skill 目录和 Python 标准库安装器，不要求购买服务或先安装全部工具。主技能只有一个，八个阶段不是八个独立安装包。
+本仓库使用普通 Skill 目录和 Python 标准库安装器，不要求购买服务或先安装全部工具。本包有一个总入口和八个独立阶段 Skill，每个都有自己的 SKILL.md 和 UI 描述。核心共同规则由阶段入口读取，默认整包安装以避免缺项。
 
 | 方式 | 适合谁 | 注意 |
 |---|---|---|
-| 把 README 安装指令发给 Codex | 希望由 Agent 安装主技能与全部已登记依赖 | 先发现、预览，再补缺；已有内容不覆盖，仍受宿主权限限制 |
-| README 的 clone + install-self | 希望检查来源和复制结果 | 推荐，Python 3.10+；主技能比较文件树，第三方依赖另有来源收据 |
-| 手工复制 skills/product-delivery | 宿主允许手工管理技能 | 整个目录复制，不遗漏 references/scripts/registry；不覆盖同名内容 |
-| 宿主自己的 Skill 安装功能 | 已有受信任安装器 | 指向本仓库的 skills/product-delivery；是否支持子目录以工具能力为准 |
+| 把 README 安装指令发给 Codex | 希望由 Agent 安装九个入口与全部已登记依赖 | 先发现、预览，再补缺；已有内容不覆盖，仍受宿主权限限制 |
+| README 的 clone + install-pack | 希望检查来源和复制结果 | 推荐，Python 3.10+；九个入口比较文件树，第三方依赖另有来源收据 |
+| 按 entrypoints.json 复制九个目录 | 宿主允许手工管理技能 | 九个目录保持同级，不遗漏核心 references/scripts/registry；不覆盖同名内容 |
+| 宿主自己的 Skill 安装功能 | 已有受信任安装器 | 逐个选择 entrypoints.json 对应目录，并保留核心；是否支持多目录以工具能力为准 |
 
 没有为本仓库发布插件市场包，因此不提供虚构的 `/plugin install` 命令。第三方通用安装器可能支持该目录，但未验证的命令不列作推荐路线。
 
@@ -20,22 +20,23 @@
 1. **确认环境和目录**：检查 Git、Python 3.10+ 与当前 Codex 的技能发现方式。优先使用已配置的实际技能目录；自定义 `CODEX_HOME` 时使用其 `skills` 子目录，否则默认 `$HOME/.codex/skills`。缺少必要工具或权限时说明，不绕过限制。
 2. **取得并检查源码**：从本项目 GitHub 地址克隆到不冲突的目录，记录当前提交；已有检出先核对远端和工作区，不覆盖修改、不强制重置。读取 README、本指南、安装脚本和注册表，确认来源、固定版本、哈希及安装范围。不要盲目执行仓库之外的下载或安装指令。
 3. **先发现已有技能**：同时检查宿主技能列表、插件和目标目录。已验证的同版本复用；其他位置的兼容技能读取实际规则并核对来源后复用。无收据不等于没有安装，也不能伪造收据或把兼容性检查写成锁定版本校验通过。无法确认或存在冲突的保留并报告，继续安装不受影响的缺项。
-4. **预览并安装主技能**：从克隆目录运行 `install-self --dest <实际技能目录>`，确认范围后加 `--apply`。已有相同文件树直接复用；存在冲突不自动替换。
+4. **预览并安装九个入口**：从克隆目录运行 `install-pack --dest <实际技能目录>`，确认范围后加 `--apply`。先预检全部来源与目标。已有相同文件树复用；任一冲突则在写入前停止整包，报告冲突，不在旧核心上混装新入口。源码/目标目录必须分离。
 5. **预览并安装全部 Skill 依赖**：目标是 `registry.lock.json` 的完整集合，而非默认 requirements/common。没有跨目录复用项时，使用下面的全量命令；有跨目录复用项时，先预览完整集合，再把真正缺少的名称组成重复的 `--skill <名称>` 参数安装，避免重复复制。当前安装器始终附带 humanizer-zh，不能通过 `--skill` 排除。如果它只在其他位置可用、目标目录又没有可复用版本，停止会造成重复安装的批次并报告限制，不擅自复制第二份。
-6. **核验并交付**：运行相应 `check`，核对主技能文件树、各依赖来源和实际 SKILL.md。分别报告已安装、已复用、冲突、失败与待授权项；`check` 的非零退出不能直接忽略。脚本看不到的插件技能单独记录位置和检查依据，不冒称脚本已验证。重载后的宿主发现需要实际检查，当前会话无法刷新时明确告诉用户下一步。
+6. **核验并交付**：先运行 `check-pack`，再运行相应依赖 `check`，核对九个入口文件树、各依赖来源和实际 SKILL.md。分别报告已安装、已复用、冲突、失败与待授权项；`check` 的非零退出不能直接忽略。脚本看不到的插件技能单独记录位置和检查依据，不冒称脚本已验证。重载后的宿主发现需要实际检查，当前会话无法刷新时明确告诉用户下一步。
 
 下面从仓库根目录执行，以 Codex 默认目录为例；使用自定义目录时统一替换 `--dest`。不需要再次执行已核验完成的步骤。
 
 ```sh
 # 先预览：不联网、不写入
-python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.codex/skills"
+python skills/product-delivery/scripts/dependencies.py install-pack --dest "$HOME/.codex/skills"
 python skills/product-delivery/scripts/dependencies.py install --stage all --platform all --dest "$HOME/.codex/skills"
 
 # 用户已授权安装后写入；同名冲突仍会保留
-python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.codex/skills" --apply
+python skills/product-delivery/scripts/dependencies.py install-pack --dest "$HOME/.codex/skills" --apply
 python skills/product-delivery/scripts/dependencies.py install --stage all --platform all --dest "$HOME/.codex/skills" --apply
 
-# 核验完整依赖集合
+# 核验九个入口及完整依赖集合
+python skills/product-delivery/scripts/dependencies.py check-pack --dest "$HOME/.codex/skills"
 python skills/product-delivery/scripts/dependencies.py check --stage all --platform all --dest "$HOME/.codex/skills"
 ```
 
@@ -48,9 +49,11 @@ $product-delivery 我想做一个产品，思路是：……
 先梳理用户问题、第一版范围与产品形态，只做需求和规划，不编码、不发布。
 ```
 
-### 这条安装路线验证到哪一步
+### 安装范围与验证边界
 
-2026-12-06 已在隔离目录执行上面的预览、安装和核验命令：预览未写文件，主 Skill 与 31 个登记依赖安装成功；再次执行全部复用，文件哈希未变。未把这段提示词交给全新 Codex 会话做端到端行为测试，因此不保证每个宿主都能自动发现技能、刷新列表或完成授权。没有修改用户现有技能目录。
+`install-pack` 安装 `entrypoints.json` 中的九个入口，`check-pack` 对照克隆源码核验；两个命令不接受阶段/专业技能筛选。旧 `install-self` 保留兼容，只安装总入口，不能用它声称装齐九个入口。第三方专业依赖仍用 `install` / `check`，与整包入口安装分开。
+
+整包会在写入前检查所有来源、名称、共享核心和同名冲突；复制途中发生磁盘等错误时仍可能留下已安装项，报告部分结果并重试缺项，不声称跨目录原子事务。文件复制、宿主发现和实际执行是三个不同结果。隔离验证与本机同步记录见 [独立入口记录](entrypoints-plan.md)。
 
 ## 编码工具 AOCI 的准备与项目接入
 
@@ -68,21 +71,23 @@ AOCI-CODE 是 CLI/MCP，不在 31 个 Skill 的复制清单中。按 [AOCI 指�
 
 从 [README](../README.md#安装) 复制当前宿主的命令。Windows PowerShell 与常见 Unix shell 都可用 `$HOME`；自定义目录需传实际路径。
 
-安装后应有：
+安装后应有以下同级目录；每个入口都有 `SKILL.md` 与 `agents/openai.yaml`：
 
 ```text
 <宿主技能目录>/
-├── product-delivery/
-│   ├── SKILL.md
-│   ├── references/
-│   ├── assets/progress.md
-│   ├── scripts/dependencies.py
-│   └── registry.lock.json
-└── humanizer-zh/
-    └── SKILL.md
+├── product-delivery/       # 总入口，共同规则、安装器与依赖清单
+├── product-requirements/   # 需求规划
+├── product-design/         # 产品设计
+├── product-architecture/   # 技术架构
+├── product-development/    # 开发实现
+├── product-review/         # 分阶段评审
+├── product-testing/        # 测试验收
+├── product-release/        # 发布运维
+├── product-operations/     # 运营迭代
+└── humanizer-zh/           # 必需的文档依赖
 ```
 
-先重新加载，再让 Agent 确认能发现和读取这两个技能。没有加载成功时不要急着安装专业依赖。上面的目录树仅表示最小 Skill 安装，不包含 AOCI 运行时和产品项目配置。
+重新加载后让宿主确认能发现九个名称与中文职责，并能从阶段入口读取共享核心。阶段入口不是完全脱离核心的单文件包；缺核心或只有旧版核心时停止并补齐。AOCI 运行时和产品项目配置不包含在以上 Skill 目录复制里。
 
 ## 当前阶段缺什么
 
@@ -136,4 +141,4 @@ Skill、工具链、外部连接分别检查：
 | check 退出 1 | 至少一项未验证可用 | 看逐项状态，不等于脚本崩溃 |
 | SDK/账号/设备缺失 | Skill 安装不包含这些环境 | 补当前需要的项，其他工作继续；不冒称验证 |
 
-现有测试范围见 [验证记录](lifecycle-validation.md)。多宿主安装路径示例不等于所有宿主实际加载测试均已通过。
+当前整包测试范围见 [独立入口记录](entrypoints-plan.md)；此前依赖安装测试保留在 [历史验证](lifecycle-validation.md)。多宿主安装路径示例不等于所有宿主实际加载测试均已通过。

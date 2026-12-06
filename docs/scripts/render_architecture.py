@@ -7,7 +7,7 @@ import unicodedata
 
 
 CARDS = [
-    ('01', '需求 · requirements', [
+    ('01', '需求 · $product-requirements', [
         ('工作', '机会 → 验证 → 定位 → 范围与形态路线图 → PRD'),
         ('Skills', 'product-discovery · product-manager-toolkit · product-strategist'),
         ('专项', 'experiment-designer · marketing-strategy-pmm · pricing-strategy · senior-pm'),
@@ -15,7 +15,7 @@ CARDS = [
         ('交付', '简报、证据、范围、需求与验收条件'),
         ('通过', 'G1 需求评审通过 → 02 产品设计'),
         ('未通过', '证据不足回研究；范围或规则不清回需求；可停止立项')]),
-    ('02', '产品设计 · design', [
+    ('02', '产品设计 · $product-design', [
         ('工作', '共同业务设计 → 本期各形态体验 → 原型与可用性验证'),
         ('Skills', 'ux-researcher-designer · product-manager-toolkit'),
         ('按形态', 'Web: frontend-design；Apple: apple-hig-expert；其他查对应规范'),
@@ -23,7 +23,7 @@ CARDS = [
         ('交付', '产品逻辑、分形态交互、异常状态、设计规范与验证'),
         ('通过', 'G2 产品设计评审通过 → 03 架构'),
         ('未通过', '体验问题回设计；业务或需求变化 → 01，重开 G1')]),
-    ('03', '架构 · architecture', [
+    ('03', '架构 · $product-architecture', [
         ('工作', '语言 / 框架 → 边界 / 契约 / 数据 → 风险 PoC → ADR'),
         ('Skills', 'senior-architect · senior-security · senior-devops'),
         ('按需', 'senior-backend / senior-frontend；专项 observability-designer'),
@@ -31,7 +31,7 @@ CARDS = [
         ('交付', '选型、契约、数据、安全、成本、部署和恢复设计'),
         ('通过', 'G3 架构评审通过 → 04 开发准备与实现'),
         ('未通过', '方案或证据不足回 PoC；交互变化 → 02；约束变化 → 01')]),
-    ('04', '开发 · develop', [
+    ('04', '开发 · $product-development', [
         ('工作', 'AOCI 上下文 → 任务 / 环境 / CI → TDD → 实现 → 联调 → G4'),
         ('Skills', 'writing-plans · test-driven-development · systematic-debugging'),
         ('按需', 'senior-backend / senior-frontend / vercel-react-native-skills；专项 senior-pm'),
@@ -39,7 +39,7 @@ CARDS = [
         ('交付', '可运行增量、测试、迁移与索引维护；verification-before-completion 核验'),
         ('通过', 'G4 代码评审通过 → 06 系统测试；逐增量评审'),
         ('未通过', '修代码并回归；技术方案改变 → 03，重开 G3')]),
-    ('05', '评审 · review｜贯穿全程', [
+    ('05', '评审 · $product-review', [
         ('工作', '固定基线 → 检查证据 → 问题分级 → 列返工与复核点'),
         ('按对象', '需求: 产品技能；设计: UX；架构: senior-architect / senior-security'),
         ('代码', 'requesting-code-review · receiving-code-review + 适用工程技能'),
@@ -47,7 +47,7 @@ CARDS = [
         ('工具 / MCP', '版本文档、diff、证据；可选 GitHub PR'),
         ('通过', 'G1–G7 各有依据；按对象用 --skill 选专家，不仅装 review 基础集合'),
         ('未通过', '默认只报告；获修复授权且 AOCI 就绪才写代码。关键阻塞不放行，自审不标独立审查')]),
-    ('06', '测试 · test', [
+    ('06', '测试 · $product-testing', [
         ('工作', '单元 / 契约 / 集成 / 系统 / 风险测试 → 业务验收'),
         ('Skills', 'webapp-testing · 适用 senior-qa · senior-security'),
         ('核验', 'systematic-debugging · verification-before-completion'),
@@ -55,7 +55,7 @@ CARDS = [
         ('交付', '用例、缺陷、版本 / 环境 / 命令 / 输出、未测项与实际验收'),
         ('通过', 'G5 测试与业务验收通过 → 07 发布准备'),
         ('未通过', '缺环境补环境；功能问题 → 04；验收含糊 → 01')]),
-    ('07', '发布与运维 · release / ops', [
+    ('07', '发布运维 · $product-release', [
         ('发布', '制品 / 迁移 / 恢复演练 → G6 + 授权 → 分批交付 → 验证交接'),
         ('运维', '监控 / 告警 → 只读诊断 → 授权处置 → 业务恢复验证'),
         ('Skills', 'senior-devops · systematic-debugging · senior-security · verification-before-completion'),
@@ -63,7 +63,7 @@ CARDS = [
         ('工具 / MCP', 'CI/CD、分发、监控、备份；可选 GitHub / Sentry / 云连接'),
         ('通过', '发布达观察条件 → 08；运维持续运行，G7 复盘'),
         ('未通过', '准备/授权不足停在发布准备；证据不足 → 06；功能/安全问题 → 04；事故按预案止损')]),
-    ('08', '运营与迭代 · iterate / operate', [
+    ('08', '运营迭代 · $product-operations', [
         ('工作', '数据质量 → 用户使用 / 支持 → 实验 → G7 → 路线图'),
         ('Skills', 'product-analytics · product-strategist · product-manager-toolkit'),
         ('专项', 'experiment-designer · marketing-strategy-pmm · pricing-strategy · customer-success-manager · support-ops'),
@@ -101,9 +101,9 @@ def render():
     text(60, 82, 'Product Delivery', 48, '#172d53', '700')
     text(60, 132, '从想法到交付，再到持续运营｜入口、专业能力、评审与退回路径', 30)
     for x, title, lines in [
-        (60, 'A  用户意图', ['描述目标 / 指定阶段 / 继续项目', '读取规则、进度、版本与授权', '不足：列当前缺项，不编资料']),
+        (60, 'A  用户意图', ['总入口 $product-delivery：选路 / 组合 / 继续', '读取规则、进度、版本与授权', '不足：列当前缺项，不编资料']),
         (800, 'B  能力发现', ['Skills、工具链、MCP 分开检查', '已有兼容能力复用；缺项先预览', '安装需授权，版本冲突不覆盖']),
-        (1540, 'C  任务路由', ['单步 / 组合 / 指定检查，先定范围', '已有依据可直达，到停止点即停', '不预建未来端，不重跑无关工作'])]:
+        (1540, 'C  任务路由', ['八个独立 Skill：单步 / 组合 / 指定检查', '各自有名称与描述，读取共同规则后执行', '可直达阶段；不递归调度总入口'])]:
         rect(x, 170, 680, 175, '#edf4ff')
         text(x+24, 210, title, 28, '#234f91', '700')
         for i, line in enumerate(lines): text(x+24, 250+i*32, line)

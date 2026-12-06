@@ -1,4 +1,6 @@
-# Product Delivery 实现与验证计划
+# Product Delivery 实现与验证计划（历史记录）
+
+> 历史记录：以下保留当时的单入口实现与验证。当前已改为九个独立入口，见 [独立入口实施记录](entrypoints-plan.md)。
 
 > 这是首次发布的历史计划。通用生命周期修订以 [本轮计划](lifecycle-update.md) 和 [完整流程](process.md) 为准。
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Development · 开发实现"
+  short_description: "按确认方案实现增量，执行测试与代码评审并核验 AOCI 索引"
+  default_prompt: "用 $product-development 只实现这一项已确认任务，先检查 AOCI，完成测试、代码评审和索引核验，不部署。"
