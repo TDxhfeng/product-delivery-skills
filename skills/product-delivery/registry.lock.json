@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06",
+  "sources": {
+    "humanizer": {
+      "repo": "op7418/Humanizer-zh",
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "archive_sha256": "e559ff79528daf7ab50e28f5e4aac428c8cd04990df1cd832a5c0605f19c5577",
+      "stars": 24424
+    },
+    "superpowers": {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "archive_sha256": "211294b8df6ce0362068fd9e783fb9e8418721124fd7855ffe4067c9e802cb9b",
+      "stars": 333479
+    },
+    "anthropic": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "archive_sha256": "65c026a92ff7d26e338efefb8815249233d1d5f25c0d99ffb0bda7a13cc6041c",
+      "stars": 204894
+    },
+    "claude-skills": {
+      "repo": "alirezarezvani/claude-skills",
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "archive_sha256": "f820d868d565697645d71e41d12d93dcffc30bf2d6534b8018133653fa985b6c",
+      "stars": 30959
+    },
+    "vercel": {
+      "repo": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "archive_sha256": "9afe90fa9408a8e6d92da02127fe1eac171646b62b51d060c15773e89c12b795",
+      "stars": 35504
+    }
+  },
+  "skills": [
+    {
+      "name": "humanizer-zh",
+      "source": "humanizer",
+      "path": ".",
+      "stages": [
+        "all"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "writing-plans",
+      "source": "superpowers",
+      "path": "skills/writing-plans",
+      "stages": [
+        "develop"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "superpowers",
+      "path": "skills/test-driven-development",
+      "stages": [
+        "develop"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "superpowers",
+      "path": "skills/systematic-debugging",
+      "stages": [
+        "develop",
+        "test",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "requesting-code-review",
+      "source": "superpowers",
+      "path": "skills/requesting-code-review",
+      "stages": [
+        "review"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "receiving-code-review",
+      "source": "superpowers",
+      "path": "skills/receiving-code-review",
+      "stages": [
+        "review"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "superpowers",
+      "path": "skills/verification-before-completion",
+      "stages": [
+        "develop",
+        "review",
+        "test",
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropic",
+      "path": "skills/frontend-design",
+      "stages": [
+        "design"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "license": "Apache-2.0",
+      "license_path": "skills/frontend-design/LICENSE.txt"
+    },
+    {
+      "name": "webapp-testing",
+      "source": "anthropic",
+      "path": "skills/webapp-testing",
+      "stages": [
+        "test"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "license": "Apache-2.0",
+      "license_path": "skills/webapp-testing/LICENSE.txt"
+    },
+    {
+      "name": "product-discovery",
+      "source": "claude-skills",
+      "path": "product-team/skills/product-discovery",
+      "stages": [
+        "requirements",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "product-manager-toolkit",
+      "source": "claude-skills",
+      "path": "product-team/skills/product-manager-toolkit",
+      "stages": [
+        "requirements",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "product-strategist",
+      "source": "claude-skills",
+      "path": "product-team/skills/product-strategist",
+      "stages": [
+        "requirements"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "ux-researcher-designer",
+      "source": "claude-skills",
+      "path": "product-team/skills/ux-researcher-designer",
+      "stages": [
+        "design"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-architect",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-architect",
+      "stages": [
+        "architecture"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-backend",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-backend",
+      "stages": [
+        "architecture",
+        "develop"
+      ],
+      "platforms": [
+        "backend"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-security",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-security",
+      "stages": [
+        "architecture",
+        "review",
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-frontend",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-frontend",
+      "stages": [
+        "develop"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-qa",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-qa",
+      "stages": [
+        "test"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "senior-devops",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/senior-devops",
+      "stages": [
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "product-analytics",
+      "source": "claude-skills",
+      "path": "product-team/skills/product-analytics",
+      "stages": [
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "apple-hig-expert",
+      "source": "claude-skills",
+      "path": "product-team/apple-hig-expert/skills/apple-hig-expert",
+      "stages": [
+        "design"
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "mobile-release",
+      "source": "claude-skills",
+      "path": "engineering/skills/mobile-release",
+      "stages": [
+        "release"
+      ],
+      "platforms": [
+        "ios",
+        "android",
+        "react-native",
+        "flutter"
+      ],
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "source": "vercel",
+      "path": "skills/react-native-skills",
+      "stages": [
+        "develop"
+      ],
+      "platforms": [
+        "react-native"
+      ],
+      "license": "MIT (upstream declaration only)",
+      "license_path": "skills/react-native-skills/SKILL.md"
+    }
+  ]
+}
