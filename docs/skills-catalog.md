@@ -80,4 +80,4 @@ $product-delivery 检查：使用 webapp-testing 验证这个测试环境的登�
 - AOCI MCP 是编码前置；GitHub、Figma、Playwright、Sentry 等是按任务选用的外部连接。
 - 原生 iOS、Android、HarmonyOS、桌面等没有在本清单里虚构一个“全端开发技能”。按通用设计/架构/TDD 配合对应官方工具，缺实际环境就标未测。
 
-查看 [标准使用示例](../README.md#开始使用)、[20 环节调用手册](usage.md) 和 [工具接入](../skills/product-delivery/references/dependencies.md#可选-mcp)。
+查看 [标准使用示例](../README.md#开始使用)、[20 环节调用手册](../README.md#20-个环节都可以怎么调用) 和 [工具接入](../skills/product-delivery/references/dependencies.md#可选-mcp)。

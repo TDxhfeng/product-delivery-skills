@@ -35,7 +35,7 @@ Product Delivery 管理的是产品工作怎样推进：范围如何确定，决
 
 用户可以直接选择一项工作，选择多项有明确停止点的工作，或提供对象/用例执行检查。总入口只处理所选范围，不强制补齐完整项目。组合按依赖传递文件、基线、决定和未决项；前置阻塞则停止依赖它的下游。指定检查默认不修复，修复需在授权范围内再进入编码。
 
-参考 ASu-skills 的入口选择和任务交接方式，不复制其求职流程或插件代码。具体调用见 [使用手册](usage.md)，运行规则在 [使用模式](../skills/product-delivery/references/usage-modes.md)。
+参考 ASu-skills 的入口选择和任务交接方式，不复制其求职流程或插件代码。具体调用见 [使用手册](../README.md#开始使用)，运行规则在 [使用模式](../skills/product-delivery/references/usage-modes.md)。
 
 ## 完整流程
 
