@@ -1,10 +1,10 @@
 flowchart TB
-  U["用户目标 / 继续项目 / 指定入口"] --> R["Product Delivery 总入口<br/>读取项目规则、进度、版本和授权<br/>确定当前意图、本期形态与风险"]
+  U["用户目标 / 继续项目 / 指定入口"] --> R["Product Delivery 总入口<br/>读取项目规则、进度、版本和授权<br/>单步 / 组合 / 指定检查：只处理所选范围<br/>确定当前意图、本期形态与风险"]
   R --> I{"输入够用？"}
   I -- "缺关键资料" --> Q["一次列出当前缺项<br/>保留已知结论，继续不受阻工作"]
   Q -- "补齐后" --> I
   I -- "够用" --> E["环境与能力发现<br/>Skills / 本地工具 / 可选 MCP 分开检查"]
-  E --> D{"所需能力可用？"}
+  E --> D{"所需能力可用？<br/>编码必须就绪 AOCI CLI / MCP / 索引"}
   D -- "缺 Skill" --> DS["查固定注册表、版本与许可<br/>预览 → 按已有授权安装缺项<br/>已有同名保留，冲突不覆盖"]
   DS -- "核验文件后" --> E
   D -- "缺工具或连接" --> DT["检查官方 SDK / 宿主插件 / 最小权限<br/>可用本地或 CLI 替代则继续<br/>不可替代：只阻塞相关步骤"]
@@ -18,7 +18,7 @@ flowchart TB
     G2{"G2 设计评审"}
     A["架构 architecture<br/>语言与框架 → 契约 / 数据 → 风险 PoC → ADR<br/>senior-architect / senior-security / senior-devops<br/>适用：senior-backend / senior-frontend；专项：observability-designer<br/>工具：官方资料、编译 / 基准；MCP 可选：GitHub / 只读云连接"]
     G3{"G3 架构评审"}
-    C["开发 develop<br/>任务 / 环境 / CI → TDD → 实现 → 联调<br/>writing-plans / test-driven-development / systematic-debugging<br/>按技术：senior-backend / senior-frontend / vercel-react-native-skills<br/>专项：senior-pm；工具：Git、SDK；MCP 可选：GitHub / Figma / Flutter"]
+    C["开发 develop<br/>AOCI 上下文 → 任务 / 环境 / CI → TDD → 实现 → 联调<br/>结束维护受影响索引并核验<br/>writing-plans / test-driven-development / systematic-debugging<br/>按技术：senior-backend / senior-frontend / vercel-react-native-skills<br/>专项：senior-pm；工具：Git、SDK；MCP 可选：GitHub / Figma / Flutter"]
     G4{"G4 代码评审"}
     T["测试 test<br/>单元 / 契约 / 集成 / 系统 / 风险测试 → 业务验收<br/>webapp-testing / 适用 senior-qa / senior-security<br/>systematic-debugging / verification-before-completion<br/>工具：测试框架、设备；MCP 可选：Playwright / Sentry"]
     G5{"G5 测试与验收"}
@@ -45,17 +45,17 @@ flowchart TB
     G3 -- "交互方案需调整" --> P
     C --> G4
     G4 -- "通过" --> T
-    G4 -- "实现问题" --> C
+    G4 -- "实现问题：列返工项" --> C
     G4 -- "架构变更" --> A
     T --> G5
     G5 -- "通过" --> L
     G5 -- "证据 / 环境缺失" --> T
-    G5 -- "功能缺陷" --> C
+    G5 -- "功能缺陷：返工待授权" --> C
     G5 -- "验收条件含糊" --> N
     L --> G6
     G6 -- "准备或授权不足" --> L
     G6 -- "测试证据不足" --> T
-    G6 -- "功能或安全阻塞" --> C
+    G6 -- "功能或安全阻塞：返工待授权" --> C
     G6 -- "通过并授权" --> DEP
     DEP -- "达到观察条件" --> O
     DEP -- "运行责任移交" --> OPS
@@ -88,7 +88,7 @@ flowchart TB
   ROUTE -. "运营模式" .-> O
   ROUTE -. "运维模式" .-> OPS
   ROUTE -. "评审入口" .-> REVIEW
-  REVIEW["review：按对象选择评审<br/>需求：产品技能；设计：UX；架构：架构 / 安全<br/>代码：requesting-code-review + receiving-code-review<br/>测试：QA；发布：DevOps / mobile-release<br/>固定基线 → 证据与分级 → 修复复核<br/>MCP 可选：GitHub PR；自审不得标独立审查"]
+  REVIEW["review：按对象选择评审<br/>需求：产品技能；设计：UX；架构：架构 / 安全<br/>代码：requesting-code-review + receiving-code-review<br/>测试：QA；发布：DevOps / mobile-release<br/>固定基线 → 证据与分级 → 列返工与复核点<br/>修复须有授权且 AOCI 就绪<br/>MCP 可选：GitHub PR；自审不得标独立审查"]
   REVIEW -. "贯穿，不是开发后才开始" .-> G1
   REVIEW -.-> G2
   REVIEW -.-> G3
@@ -97,7 +97,7 @@ flowchart TB
   REVIEW -.-> G6
   REVIEW -.-> G7
 
-  RULE["所有节点共用交付规则<br/>专业内容 → humanizer-zh → 事实 / 状态核对 → 文档交付<br/>原始日志、代码、配置和数据不润色<br/>记录版本、证据、责任与下一步；变更只重开受影响项"]
+  RULE["所有节点共用交付规则<br/>每个编码增量：AOCI 上下文 → 实现 → 索引维护与核验<br/>AOCI 未就绪停止代码写入；纯读检查可单独执行<br/>检查发现问题只列返工，修复另需授权<br/>专业内容 → humanizer-zh → 事实 / 状态核对 → 文档交付<br/>原始日志、代码、配置和数据不润色<br/>记录版本、证据、责任与下一步；变更只重开受影响项"]
   R -. "全程适用" .-> RULE
   RULE -. "保存进度供继续入口读取" .-> R
   classDef stage fill:#e8f0ff,stroke:#476bba,color:#142542

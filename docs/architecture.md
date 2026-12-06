@@ -1,6 +1,6 @@
 # 架构、调用与失败去向
 
-总入口管理工作上下文和决策，八个入口聚焦当前任务；专业 Skills 提供方法，工具执行动作，MCP 只提供可选外部连接。图中的箭头是 Agent 应遵循的路由规则，不是已经实现的自动调度 API。
+总入口管理工作上下文和决策，八个入口聚焦当前任务；专业 Skills 提供方法，工具执行动作，MCP 提供工具连接，其中 AOCI 是编码前置，其他连接按需选择。图中的箭头是 Agent 应遵循的路由规则，不是已经实现的自动调度 API。
 
 [查看可缩放全图](assets/architecture.svg) · [Mermaid 源文件](assets/architecture.mmd) · [完整流程](process.md)
 
@@ -16,16 +16,16 @@ SVG 可放大查看。每张入口卡都包含工作、Skills、工具/MCP、交
 <summary>展开 Mermaid 连线图（包含直接入口与返回箭头）</summary>
 
 
-图内实线表示正常推进或退回，虚线表示直接路由或共用规则。每个节点只选择当前需要的能力，列出多个名称不等于全部安装或调用。所有 MCP 均可选；确实依赖外部环境的操作不能用本地材料冒充完成。
+图内实线表示正常推进或退回，虚线表示直接路由或共用规则。每个节点只选择当前需要的能力，列出多个名称不等于全部安装或调用。AOCI CLI/MCP 与有效索引是代码写入的前置，其他 MCP 可选；确实依赖外部环境的操作不能用本地材料冒充完成。
 
 ```mermaid
 flowchart TB
-  U["用户目标 / 继续项目 / 指定入口"] --> R["Product Delivery 总入口<br/>读取项目规则、进度、版本和授权<br/>确定当前意图、本期形态与风险"]
+  U["用户目标 / 继续项目 / 指定入口"] --> R["Product Delivery 总入口<br/>读取项目规则、进度、版本和授权<br/>单步 / 组合 / 指定检查：只处理所选范围<br/>确定当前意图、本期形态与风险"]
   R --> I{"输入够用？"}
   I -- "缺关键资料" --> Q["一次列出当前缺项<br/>保留已知结论，继续不受阻工作"]
   Q -- "补齐后" --> I
   I -- "够用" --> E["环境与能力发现<br/>Skills / 本地工具 / 可选 MCP 分开检查"]
-  E --> D{"所需能力可用？"}
+  E --> D{"所需能力可用？<br/>编码必须就绪 AOCI CLI / MCP / 索引"}
   D -- "缺 Skill" --> DS["查固定注册表、版本与许可<br/>预览 → 按已有授权安装缺项<br/>已有同名保留，冲突不覆盖"]
   DS -- "核验文件后" --> E
   D -- "缺工具或连接" --> DT["检查官方 SDK / 宿主插件 / 最小权限<br/>可用本地或 CLI 替代则继续<br/>不可替代：只阻塞相关步骤"]
@@ -39,7 +39,7 @@ flowchart TB
     G2{"G2 设计评审"}
     A["架构 architecture<br/>语言与框架 → 契约 / 数据 → 风险 PoC → ADR<br/>senior-architect / senior-security / senior-devops<br/>适用：senior-backend / senior-frontend；专项：observability-designer<br/>工具：官方资料、编译 / 基准；MCP 可选：GitHub / 只读云连接"]
     G3{"G3 架构评审"}
-    C["开发 develop<br/>任务 / 环境 / CI → TDD → 实现 → 联调<br/>writing-plans / test-driven-development / systematic-debugging<br/>按技术：senior-backend / senior-frontend / vercel-react-native-skills<br/>专项：senior-pm；工具：Git、SDK；MCP 可选：GitHub / Figma / Flutter"]
+    C["开发 develop<br/>AOCI 上下文 → 任务 / 环境 / CI → TDD → 实现 → 联调<br/>结束维护受影响索引并核验<br/>writing-plans / test-driven-development / systematic-debugging<br/>按技术：senior-backend / senior-frontend / vercel-react-native-skills<br/>专项：senior-pm；工具：Git、SDK；MCP 可选：GitHub / Figma / Flutter"]
     G4{"G4 代码评审"}
     T["测试 test<br/>单元 / 契约 / 集成 / 系统 / 风险测试 → 业务验收<br/>webapp-testing / 适用 senior-qa / senior-security<br/>systematic-debugging / verification-before-completion<br/>工具：测试框架、设备；MCP 可选：Playwright / Sentry"]
     G5{"G5 测试与验收"}
@@ -66,17 +66,17 @@ flowchart TB
     G3 -- "交互方案需调整" --> P
     C --> G4
     G4 -- "通过" --> T
-    G4 -- "实现问题" --> C
+    G4 -- "实现问题：列返工项" --> C
     G4 -- "架构变更" --> A
     T --> G5
     G5 -- "通过" --> L
     G5 -- "证据 / 环境缺失" --> T
-    G5 -- "功能缺陷" --> C
+    G5 -- "功能缺陷：返工待授权" --> C
     G5 -- "验收条件含糊" --> N
     L --> G6
     G6 -- "准备或授权不足" --> L
     G6 -- "测试证据不足" --> T
-    G6 -- "功能或安全阻塞" --> C
+    G6 -- "功能或安全阻塞：返工待授权" --> C
     G6 -- "通过并授权" --> DEP
     DEP -- "达到观察条件" --> O
     DEP -- "运行责任移交" --> OPS
@@ -109,7 +109,7 @@ flowchart TB
   ROUTE -. "运营模式" .-> O
   ROUTE -. "运维模式" .-> OPS
   ROUTE -. "评审入口" .-> REVIEW
-  REVIEW["review：按对象选择评审<br/>需求：产品技能；设计：UX；架构：架构 / 安全<br/>代码：requesting-code-review + receiving-code-review<br/>测试：QA；发布：DevOps / mobile-release<br/>固定基线 → 证据与分级 → 修复复核<br/>MCP 可选：GitHub PR；自审不得标独立审查"]
+  REVIEW["review：按对象选择评审<br/>需求：产品技能；设计：UX；架构：架构 / 安全<br/>代码：requesting-code-review + receiving-code-review<br/>测试：QA；发布：DevOps / mobile-release<br/>固定基线 → 证据与分级 → 列返工与复核点<br/>修复须有授权且 AOCI 就绪<br/>MCP 可选：GitHub PR；自审不得标独立审查"]
   REVIEW -. "贯穿，不是开发后才开始" .-> G1
   REVIEW -.-> G2
   REVIEW -.-> G3
@@ -118,7 +118,7 @@ flowchart TB
   REVIEW -.-> G6
   REVIEW -.-> G7
 
-  RULE["所有节点共用交付规则<br/>专业内容 → humanizer-zh → 事实 / 状态核对 → 文档交付<br/>原始日志、代码、配置和数据不润色<br/>记录版本、证据、责任与下一步；变更只重开受影响项"]
+  RULE["所有节点共用交付规则<br/>每个编码增量：AOCI 上下文 → 实现 → 索引维护与核验<br/>AOCI 未就绪停止代码写入；纯读检查可单独执行<br/>检查发现问题只列返工，修复另需授权<br/>专业内容 → humanizer-zh → 事实 / 状态核对 → 文档交付<br/>原始日志、代码、配置和数据不润色<br/>记录版本、证据、责任与下一步；变更只重开受影响项"]
   R -. "全程适用" .-> RULE
   RULE -. "保存进度供继续入口读取" .-> R
   classDef stage fill:#e8f0ff,stroke:#476bba,color:#142542
@@ -130,6 +130,12 @@ flowchart TB
 ```
 
 </details>
+
+## 三种工作模式
+
+单步只处理一个选定对象；组合按输入依赖执行用户选择的节点，到停止点即停；指定检查直接使用给定对象、用例或预期，不重跑产品规划。组合前置不通过只阻塞受影响的下游，检查不默认修复。
+
+任何入口开始代码写入前都经过 AOCI 就绪检查，结束时维护和核验索引；它不是图中只有“开发”节点才调用的装饰步骤。[模式规则](../skills/product-delivery/references/usage-modes.md) · [AOCI 接入](../skills/product-delivery/references/aoci.md)
 
 ## 入口与参数
 
@@ -160,13 +166,14 @@ flowchart TB
 |---|---|---|
 | 资料不足 | 一次说明当前关键缺项，继续不依赖缺项的工作 | 编需求、研究数据或授权 |
 | humanizer-zh 缺失 | 按授权补装或请用户提供规则；阻塞提示可直接报告 | 静默换其他文风技能，声称已处理 |
+| AOCI 运行时/MCP/有效索引缺失 | 停止代码写入，按明确项目和授权补接入；可继续纯读分析或已有测试执行 | 把 CLI 自检当宿主已读取，或只装 Skill 就声称编码环境就绪 |
 | 普通 Skill 缺失 | 先找现有兼容能力，再预览固定来源，按授权安装 | 因高星直接执行任意上游脚本 |
 | 同名/版本冲突 | 保留现有内容，报告来源和差异 | 自动删除、覆盖或伪造收据 |
 | MCP 缺失/未登录 | 用已有 CLI 或脱敏材料；无法替代的操作等待授权 | 搜索凭证、假称已连接 |
 | SDK/设备不足 | 继续可完成的设计/代码检查，设备相关结果标未测 | 用 Android 结果证明 HarmonyOS 或用模拟器证明真机 |
 | G1/G2/G3 不通过 | 按问题回需求/设计/架构，变更后复核 | 先开发再说，或把用户确认当评审 |
-| G4 不通过 | 修复实现和测试；方案变化重开 G3 | 只改评审文字、直接合并 |
-| G5 不通过 | 补环境/证据、修缺陷，必要时澄清验收条件 | 用旧版本报告给新版本放行 |
+| G4 不通过 | 列实现/测试返工项；已授权且 AOCI 就绪才修复，方案变化重开 G3 | 只改评审文字、直接合并 |
+| G5 不通过 | 报告环境/证据缺口和缺陷；获准后补证据或按 AOCI 流程修复，必要时澄清验收条件 | 用旧版本报告给新版本放行 |
 | G6 不通过/无授权 | 留在发布准备，不执行生产动作 | 自动部署或商店提交 |
 | 发布失败/运行事故 | 按已批准预案止损，验证恢复；必要时请求决策 | 无限制重试、未经授权改数据 |
 | 业务结果不理想 | 查数据质量和原因，研究/实验后决定迭代或停止 | 编指标或直接加功能 |

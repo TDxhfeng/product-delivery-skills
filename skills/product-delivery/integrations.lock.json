@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-06",
+  "integrations": {
+    "aoci-code": {
+      "kind": "cli-and-mcp",
+      "required_when": "coding",
+      "repo": "aoci-spec/aoci-code",
+      "tag": "v0.2.0-rc12",
+      "commit": "83ac6f7ac0f7e53eeaad4dc07c6899ce2de83625",
+      "license": "FSL-1.1-MIT",
+      "skill_count": 0,
+      "assets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "asset": "aoci_0.2.0-rc12_darwin_amd64.tar.gz",
+          "sha256": "ce2c4debd3593005dbd5f70175b583a2b68cf36d63bdacd83ccca6d1f9f0440b"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "asset": "aoci_0.2.0-rc12_darwin_arm64.tar.gz",
+          "sha256": "b57155fb9beced8db061e2d5e05b76b138b192c5e47c9f13027b103499b912ec"
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "asset": "aoci_0.2.0-rc12_linux_amd64.tar.gz",
+          "sha256": "365470ba1f23a0fcef4169cd0bb43e9a557e4a7ec80f4903e075c501a8866470"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "asset": "aoci_0.2.0-rc12_linux_arm64.tar.gz",
+          "sha256": "42af9b77e0d5a29b230f0836e042c23afd64c26834b11c2c66c6a938f714f0cb"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "asset": "aoci_0.2.0-rc12_windows_amd64.zip",
+          "sha256": "fb6f5f912ad3715a7851df646ce37010c6bc03801c0f8139ff862c81ed24b95b"
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "asset": "aoci_0.2.0-rc12_windows_arm64.zip",
+          "sha256": "5f7d5fa568a47a2c61caefb3ba6bcb67a2bbbc13c809dcb6e128184ac7167889"
+        }
+      ],
+      "verification": "Release SHA256SUMS plus binary identity at minimum; publisher signature and provenance are separate assurance levels",
+      "install_scope": "User-owned tool directory; project configuration only for an explicitly authorized target repository"
+    }
+  }
+}

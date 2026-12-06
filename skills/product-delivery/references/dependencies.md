@@ -77,6 +77,12 @@ python skills/product-delivery/scripts/dependencies.py install --skill senior-ar
 
 需要升级或卸载时，先确认精确路径和收据，把选定技能目录移到技能根目录之外备份，再进行新安装；本工具不提供强制覆盖。恢复时保留新版本备份，再把旧目录放回。不要批量删除整个 skills 目录。
 
+## 编码必需接入：AOCI-CODE
+
+AOCI-CODE 是 CLI/MCP，当前上游没有 SKILL.md，不由本文件的 Skill 安装器复制。接入版本和校验信息在 [integrations.lock.json](../integrations.lock.json)，安装及每个编码增量的规则在 [AOCI 指南](aoci.md)。
+
+工具可先准备；项目初始化必须有明确目录和授权。缺少运行时、真实 MCP 工具或有效索引时停止代码写入，不把成功复制 31 个 Skill 写成“编码环境全部就绪”。上游 FSL-1.1-MIT 与本项目 MIT 分开。
+
 ## 可选 MCP
 
 优先使用宿主自带连接。以下为接入资料，不代表已替用户安装、授权或调用。不同客户端配置格式不同，不能把一份配置覆盖到所有客户端。

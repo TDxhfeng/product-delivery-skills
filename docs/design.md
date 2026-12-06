@@ -17,16 +17,25 @@
 | `skills/product-delivery/assets/progress.md` | 可选项目进度模板 |
 | `skills/product-delivery/references/reviews.md` | 七类评审、结论、变更重开与证据 |
 | `skills/product-delivery/references/operations.md` | 运营、运维、故障与下线 |
+| `skills/product-delivery/references/usage-modes.md` | 单步、组合、预设/自定义检查与交接 |
+| `skills/product-delivery/references/aoci.md` | 跨阶段编码前置与结束索引维护 |
+| `skills/product-delivery/integrations.lock.json` | 非 Skill 工具的版本、平台与校验信息 |
 | `tests/` | 安装器行为测试 |
 | `docs/` | 实现方案、验证记录与维护说明 |
 
-总入口不是常驻调度服务。阶段名是用户意图，宿主读取对应 Skill 后执行；没有虚构的 Skill 调用 API。需要程序保证的部分只有依赖选择、来源锁、路径校验和安装结果验证。
+总入口不是常驻调度服务。阶段名是用户意图，宿主读取对应 Skill 后执行；没有虚构的 Skill 调用 API。程序保证的部分包括依赖选择、来源锁、路径校验和安装结果验证。组合模式与 AOCI 前置是宿主执行规则，不是本包新增的自动执行引擎或无法绕开的系统拦截器。
 
 ## 本项目的职责
 
-Product Delivery 管理的是产品工作怎样推进：范围如何确定，决定如何留痕，什么时候评审，什么证据允许进入下一步，失败后回哪里。专业技能提供局部工作方法，工具执行具体操作，MCP 提供可选连接；这三者都不是本项目的产品定位。
+Product Delivery 管理的是产品工作怎样推进：范围如何确定，决定如何留痕，什么时候评审，什么证据允许进入下一步，失败后回哪里。专业技能提供局部工作方法，工具执行具体操作，MCP 提供工具连接，是否必需取决于任务；这三者都不是本项目的产品定位。
 
 用户不需要了解全部依赖才能开始。总入口负责路由，八个入口负责聚焦工作，具体组合按任务选择。行业流程、调用关系和失败路径分别见 [完整流程](process.md) 与 [架构图](architecture.md)。
+
+## 单步、组合与指定检查
+
+用户可以直接选择一项工作，选择多项有明确停止点的工作，或提供对象/用例执行检查。总入口只处理所选范围，不强制补齐完整项目。组合按依赖传递文件、基线、决定和未决项；前置阻塞则停止依赖它的下游。指定检查默认不修复，修复需在授权范围内再进入编码。
+
+参考 ASu-skills 的入口选择和任务交接方式，不复制其求职流程或插件代码。具体调用见 [使用手册](usage.md)，运行规则在 [使用模式](../skills/product-delivery/references/usage-modes.md)。
 
 ## 完整流程
 
@@ -69,9 +78,9 @@ React Native 使用专属上游 Skill；iOS 设计与 iOS/Android 发布有专�
 
 ## MCP 与外部服务
 
-MCP 可选，优先复用宿主连接。GitHub 处理仓库与协作，Figma 处理设计，Playwright 处理网页，Dart/Flutter 处理相应工程，Sentry 处理运行问题。每个服务先确认工具列表、账号与最小权限，不通过名称推测能力。
+AOCI 是每个编码增量必需的 CLI/MCP 接入；其他 MCP 可选，优先复用宿主连接。GitHub 处理仓库与协作，Figma 处理设计，Playwright 处理网页，Dart/Flutter 处理相应工程，Sentry 处理运行问题。每个服务先确认工具列表、账号与最小权限，不通过名称推测能力。
 
-本工具不保存密钥、不自动编辑全局 MCP 设置、不安装不明服务器。账号授权、收费服务、商店签名和生产操作需要用户参与。无连接时使用合法的本地或 CLI 路线，无法替代时说明缺项。
+本工具不保存密钥、不自动编辑全局 MCP 设置、不安装不明服务器。AOCI 工具按独立接入锁准备，明确产品目录与授权后才初始化项目配置；当前上游无 SKILL.md 且采用 FSL-1.1-MIT，不加入 MIT Skill 复制清单。账号授权、收费服务、商店签名和生产操作需要用户参与。无连接时使用合法的本地或 CLI 路线，无法替代时说明缺项。
 
 ## 交付与公开边界
 

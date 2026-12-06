@@ -18,3 +18,9 @@ README 的组织参考了 Superpowers、Humanizer-zh 和 Vercel Agent Skills 的
 本轮 README 另外参考了 Anthropic Skills 与 Claude Skills 的安装分区、首次使用示例和贡献说明。参考的是信息组织，不复制宣传语或不适用的安装机制；本仓库没有提供 plugin marketplace 或通用一键发布能力。
 
 优先从高星候选中选依赖，但须满足适用范围、许可与安全要求。仓库星数快照（2026-12-06）：Superpowers 333,479；Anthropic Skills 204,894；Vercel Agent Skills 35,504；Claude Skills 30,959；Humanizer-zh 24,424。星数属于来源仓库，不代表单个 Skill 的质量，也不是全 GitHub 排名。固定版本与路径以注册表为准。
+
+
+## 使用方式参考与 AOCI 接入
+
+- [TDxhfeng/ASu-skills](https://github.com/TDxhfeng/ASu-skills/tree/5d6592acadcd77385a884c1de042986486cfe2bc)：参考按当前问题选择入口、独立调用和组合交接的组织方式；不复制其求职技能、CLI 或插件代码。本项目仍保持自己的一个主入口和八个阶段入口。
+- [aoci-spec/aoci-code v0.2.0-rc12](https://github.com/aoci-spec/aoci-code/releases/tag/v0.2.0-rc12)：作为编码必需的 CLI/MCP 工具接入，不是普通 Skill。该版本采用 [FSL-1.1-MIT](https://github.com/aoci-spec/aoci-code/blob/v0.2.0-rc12/LICENSE)，不是本项目 MIT 许可。仓库只保存原创接入规则与版本/校验元数据，不分发其代码、文档正文或二进制。实际使用与再分发需遵守上游许可；未宣称得到上游背书。
