@@ -31,6 +31,30 @@
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "archive_sha256": "9afe90fa9408a8e6d92da02127fe1eac171646b62b51d060c15773e89c12b795",
       "stars": 35504
+    },
+    "toolkit": {
+      "repo": "softaworks/agent-toolkit",
+      "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+      "archive_sha256": "616446ad4cb24dd4aba0c2c1d5c0ee18373c9c23deef57523d9df9444af8de6e",
+      "stars": 2750
+    },
+    "visual-explainer": {
+      "repo": "nicobailon/visual-explainer",
+      "commit": "916b21212eac7ed002d00ef5dd12695099775521",
+      "archive_sha256": "1035ea8f942953a760af84c3365ed84f90a7a072277975f68c0921a621522e01",
+      "stars": 11540
+    },
+    "ui-ux-pro-max": {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "9b553f6f9ae69c4fa6d9cbeccc97f96d4c229d87",
+      "archive_sha256": "cd901068de04f69f4fc009c8e1c3a4b757c70396c7e4bcf583dc87ac7101c6ca",
+      "stars": 159651
+    },
+    "drawio": {
+      "repo": "jgraph/drawio-mcp",
+      "commit": "e04d66a98d3c7ff78b39dc71a7f6f9f8e89016d3",
+      "archive_sha256": "797937630f76b82f725097b82b5a9f0c3f7c4fcefa027e23f40da1ddc0a41bde",
+      "stars": 5940
     }
   },
   "skills": [
@@ -461,6 +485,73 @@
       "stages": [
         "requirements",
         "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "stages": [
+        "design",
+        "review"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "visual-explainer",
+      "source": "visual-explainer",
+      "path": "plugins/visual-explainer",
+      "stages": [
+        "architecture",
+        "review",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "drawio",
+      "source": "drawio",
+      "path": "plugins/codex/drawio/skills/drawio",
+      "stages": [
+        "requirements",
+        "design",
+        "architecture",
+        "review",
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "Apache-2.0",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "mermaid-diagrams",
+      "source": "toolkit",
+      "path": "skills/mermaid-diagrams",
+      "stages": [
+        "requirements",
+        "design",
+        "architecture",
+        "review",
+        "release"
       ],
       "platforms": [
         "all"

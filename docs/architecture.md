@@ -59,9 +59,9 @@ flowchart LR
   subgraph BUILD["B · 实现与交付｜承接 A；每个编码增量都执行下方 D"]
     direction LR
     C["开发<br/>product-development<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
-    G4 -- "通过" --> T["测试<br/>product-testing<br/>功能与风险<br/>收集验收证据"]
+    G4 -- "通过" --> T["测试<br/>product-testing<br/>功能 / 原型路径<br/>实际验证证据"]
     T --> G5{"G5<br/>测试验收"}
-    G5 -- "通过" --> L["发布准备<br/>product-release<br/>制品与迁移<br/>恢复演练"]
+    G5 -- "通过" --> L["发布准备<br/>product-release<br/>制品 / 部署拓扑<br/>恢复演练"]
     L --> G6{"G6<br/>就绪并获授权？"}
     G6 -- "是" --> TOC["接 C · 发布与交接"]
     G4 -. "列返工项" .-> C
@@ -71,10 +71,10 @@ flowchart LR
 
   subgraph PLAN["A · 规划与设计｜从左向右；评审通过才进入下一项"]
     direction LR
-    N["需求<br/>product-requirements<br/>问题与范围<br/>形成 PRD"] --> G1{"G1<br/>需求评审"}
-    G1 -- "通过" --> P["产品设计<br/>product-design<br/>业务设计<br/>分端体验"]
+    N["需求<br/>product-requirements<br/>PRD 与范围<br/>流程 / 状态图"] --> G1{"G1<br/>需求评审"}
+    G1 -- "通过" --> P["产品设计<br/>product-design<br/>业务与分端体验<br/>线框 / 原型"]
     P --> G2{"G2<br/>设计评审"}
-    G2 -- "通过" --> A["架构<br/>product-architecture<br/>选型与契约<br/>风险验证"]
+    G2 -- "通过" --> A["架构<br/>product-architecture<br/>选型与契约<br/>架构 / 时序图"]
     A --> G3{"G3<br/>架构评审"}
     G3 -- "通过" --> TOB["接 B · 开发"]
     G1 -. "未通过" .-> N
@@ -88,7 +88,7 @@ flowchart LR
     R --> E["检查资料与能力<br/>技能、工具和连接"]
     E --> D{"是否就绪？"}
     D -- "是" --> ROUTE["读取独立 Skill<br/>可直达任一阶段"]
-    ROUTE -. "只评审" .-> RV["分阶段评审<br/>product-review<br/>按对象选择 G1–G7"]
+    ROUTE -. "只评审" .-> RV["分阶段评审<br/>product-review<br/>图稿 / 对象基线<br/>按对象选择 G1–G7"]
     D -- "否" --> WAIT["列缺项，保留结果<br/>补齐后重新检查"]
   end
 
@@ -207,3 +207,7 @@ npx --yes --package @mermaid-js/mermaid-cli@12.2.0 mmdc -i docs/assets/architect
 命令需要 Node/npm 与渲染器浏览器环境，仅用于文档构建。生成后检查主流程从左向右、文字不裁切、箭头与标签不重叠，并核对本页嵌入图源。
 
 原有详细入口卡片 `assets/architecture.svg` 仍由 `scripts/render_architecture.py` 生成，作为补充资料保留；卡片中的入口名随九入口版本同步，生成逻辑不变。普通用户安装 Skill 不需要运行图表构建命令。图表不证明模型行为或实际平台测试通过。
+
+## 图表与原型能力
+
+图稿能力：需求 → 流程/状态图；设计 → 线框/原型；架构 → C4/ER/时序图；评审 → 图文与基线一致性；测试 → 实走原型；发布 → 拓扑/恢复图。Mermaid Diagrams、drawio、UI/UX Pro Max 和 Visual Explainer 按任务选择，不串行全调。Figma/draw.io MCP 需实际接通；缺权限改用本地材料，未渲染/未验证分别标注。详情见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

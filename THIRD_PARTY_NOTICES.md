@@ -24,3 +24,12 @@ README 的组织参考了 Superpowers、Humanizer-zh 和 Vercel Agent Skills 的
 
 - [TDxhfeng/ASu-skills](https://github.com/TDxhfeng/ASu-skills/tree/5d6592acadcd77385a884c1de042986486cfe2bc)：参考按当前问题选择入口、独立调用和组合交接的组织方式；不复制其求职技能、CLI 或插件代码。本项目仍保持自己的一个主入口和八个阶段入口。
 - [aoci-spec/aoci-code v0.2.0-rc12](https://github.com/aoci-spec/aoci-code/releases/tag/v0.2.0-rc12)：作为编码必需的 CLI/MCP 工具接入，不是普通 Skill。该版本采用 [FSL-1.1-MIT](https://github.com/aoci-spec/aoci-code/blob/v0.2.0-rc12/LICENSE)，不是本项目 MIT 许可。仓库只保存原创接入规则与版本/校验元数据，不分发其代码、文档正文或二进制。实际使用与再分发需遵守上游许可；未宣称得到上游背书。
+
+## 图表与原型依赖
+
+- UI/UX Pro Max — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill — MIT。
+- Visual Explainer — https://github.com/nicobailon/visual-explainer — MIT；保留子目录中的第三方许可。
+- Mermaid Diagrams / Agent Toolkit — https://github.com/softaworks/agent-toolkit — MIT。
+- draw.io Skill / MCP — https://github.com/jgraph/drawio-mcp — Apache-2.0。
+
+本仓库保存来源、提交与 SHA256，不复制分发上述技能；安装时从锁定来源获取并保留许可证。draw.io/Figma 远程服务是可选连接，服务条款与本项目 MIT 分开；登记端点不表示已连接或获准上传材料。

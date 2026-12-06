@@ -6,7 +6,7 @@ Product Delivery 是面向 AI 编程助手的产品协作技能包。它帮助�
 
 你不必一开始就确定做网页、App 还是桌面客户端。先判断产品需要什么，再安排本期实现和未来方向。已有项目也可以从当前问题继续，不用重新走一遍流程。
 
-[安装](#安装) · [开始使用](#开始使用) · [八个入口](#八个工作入口) · [常用组合](#常用组合) · [按工作对象调用](#按工作对象调用) · [指定测试](#指定测试怎么说清楚) · [20 个环节](#20-个环节都可以怎么调用) · [常见问题](#常见问题)
+[安装](#安装) · [开始使用](#开始使用) · [八个入口](#八个工作入口) · [常用组合](#常用组合) · [按工作对象调用](#按工作对象调用) · [指定测试](#指定测试怎么说清楚) · [图表与原型](#画流程图架构图和原型) · [20 个环节](#20-个环节都可以怎么调用) · [常见问题](#常见问题)
 
 ## 它能帮你做什么
 
@@ -320,7 +320,7 @@ $product-testing 检查并修复：验证这三个指定用例，只修复本次
 | 桌面客户端 | `$product-development 按选定技术完成桌面任务，先检查 AOCI，验证文件权限、安装和升级，不提前加入未来端。` | 目标 OS 与所选原生/跨端工具 |
 | React Native / Flutter | `$product-architecture 先判断该项目是否适合跨端，再决定是否使用；不要因技能已安装就直接选框架。` | RN 有登记专项工程能力；Flutter 用官方工具，不假称同一技能覆盖 |
 | API / CLI / 插件 | `$product-review 只检查这个 API 或命令的输入、权限、错误和兼容契约，不强制设计图形页面。` | 对应契约/宿主规范，按需架构与安全 |
-| 文档生成 | `$product-delivery 导出文档：整理已确认的需求与接口说明，使用 humanizer-zh，保留编号、代码与条件，输出可编辑文档并检查。` | Markdown 或实际宿主文档工具；不改扩展名冒充导出 |
+| 文档生成 | `$product-delivery 导出文档：整理已确认的需求与接口说明，保留编号、代码与条件，输出可编辑文档并检查。` | Markdown 或实际宿主文档工具；不改扩展名冒充导出 |
 
 ### 指定测试怎么说清楚
 
@@ -355,15 +355,15 @@ $product-delivery 继续：读取 [项目目录] 的规则、进度和交付物�
 
 ```text
 $product-delivery 导出文档：把 [已确认文档] 整理为 [Markdown / Word / PDF]。
-使用 humanizer-zh 核对文字，保留需求编号、验收条件、代码和数据；导出后打开检查。
+保留需求编号、验收条件、代码和数据；导出后打开检查。
 缺少对应工具时先说明，不能只改扩展名冒充转换。
 ```
 
-所有文档性输出统一使用 humanizer-zh；导出工具、SDK 和 MCP 是否可用要另行检查，不因为 Skill 已安装就默认存在。
+不必在命令中重复点名 humanizer-zh；只说 `$product-delivery 导出文档` 也会应用共同文档规则，再确认要导出的材料和格式。所有文档性输出统一使用 humanizer-zh；导出工具、SDK 和 MCP 是否可用要另行检查，不因为 Skill 已安装就默认存在。
 
 ### 到底有哪些 Skills？
 
-本项目包含 **1 个总入口 + 8 个独立阶段 Skill + 31 个已登记的专业 Skill 依赖**；其中 8 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。总入口与阶段入口共用规则，直接调用阶段也不会跳过 humanizer-zh、AOCI 或权限检查。
+本项目包含 **1 个总入口 + 8 个独立阶段 Skill + 35 个已登记的专业 Skill 依赖**；其中 12 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。总入口与阶段入口共用规则，直接调用阶段也不会跳过 humanizer-zh、AOCI 或权限检查。
 
 各入口的主要 Skills 已列在上方示例里，按工作对象选用即可。只有要检查具体来源、锁定版本或安装筛选时，才需要文末的依赖清单。
 
@@ -445,6 +445,41 @@ $product-delivery 为 [产品项目绝对路径] 准备 AOCI MCP。
 
 不会自动改全局规则、覆盖已有技能、购买服务、发布营销内容、修改生产数据或提交商店。专业依赖按固定版本安装，来源与许可保留。
 
+## 画流程图、架构图和原型
+
+这些功能直接放在现有入口里，不用记另一套命令。默认保留可编辑源和预览，图复杂时拆成总览与细图。
+
+| 想做什么 | 直接这样说 | 背后按需使用 |
+|---|---|---|
+| 业务流程、泳道、状态图 | `$product-requirements 把这份需求画成横向业务流程图，包含失败和人工处理分支。` | Mermaid Diagrams / drawio |
+| 线框与产品原型 | `$product-design 按已确认需求做低保真原型，补齐空、加载、失败和无权限状态；先不写代码。` | UX 技能 + UI/UX Pro Max；按需 Figma MCP |
+| 在设计画布中编辑 | `$product-design 在我授权的 Figma 文件中设计本期原型；先检查写入与交互能力，不能完成的部分明确列出。` | Figma 官方 MCP；不自动授权账号或覆盖其他页面 |
+| 架构、C4、时序、ER 图 | `$product-architecture 从当前代码画系统总览和登录时序，保留图源，待确认的关系单独标出。` | senior-architect + Mermaid Diagrams / drawio |
+| 可视化讲解 | `$product-architecture 把两种部署方案做成可浏览的图形化对比，先检查渲染环境；只解释，不部署。` | Visual Explainer，涉及 HTML 编写时先满足 AOCI |
+| 图稿评审 | `$product-review 对照这版需求和架构评审这些图，检查遗漏、矛盾和异常分支，不改图。` | 对应专业技能 + 图源/渲染检查 |
+| 原型交互检查 | `$product-testing 只检查这个可点击原型的登录、返回和失败重试，记录截图与未测项，不改代码。` | 宿主浏览器 / Playwright；设备相关行为用对应环境 |
+| 部署与恢复图 | `$product-release 按实际测试环境画部署拓扑和恢复流程，不连接或修改生产。` | senior-devops + Mermaid Diagrams / drawio |
+
+只想做其中一步，就只调用那一个入口。也可以组合：
+
+```text
+$product-delivery 组合：需求流程图 → 需求评审 → 低保真原型 → 设计评审。
+只做到设计；评审不通过就回对应步骤，不继续开发。图源和预览放到项目 docs/design。
+```
+
+四个新增专业技能按任务补装；方式一的全量安装已包含它们。想只准备画图能力，可让 Codex 执行：
+
+```text
+$product-delivery 检查图表与原型环境。我授权补装缺少的 mermaid-diagrams、drawio、
+ui-ux-pro-max、visual-explainer；先预览、已有兼容的复用、不覆盖冲突。
+检查 Figma 和 draw.io MCP 是否可用；未连接时给出当前宿主的接入步骤，
+不要擅自修改全局配置、登录账号或上传项目材料。
+```
+
+**Skill 与 MCP 不一样**：前者提供工作方法，后者操作外部画布。Figma 官方 MCP 可读设计、写画布，但当前账号能否使用要实际检查；图稿生成和交互验证分开。缺少 MCP 仍可交本地图源/静态线框，不能把它写成“可点击原型”。原型需要编写 HTML/JS 等代码时，仍先准备 AOCI。
+
+所有图表说明、设计文档与评审报告默认经过 humanizer-zh，不必在命令中重复点名；图数据、代码与原始证据不做文风改写。安装、权限和导出细节供维护者查阅：[图表与原型接入](skills/product-delivery/references/dependencies.md#图表与原型)。
+
 ## 常见问题
 
 **为什么只看到一个 Product Delivery？** 可能仍安装旧版或只用了 `install-self`。新版用 `install-pack` 安装九个入口、`check-pack` 对照源码检查，再重载宿主。已有版本冲突先备份并明确更新，不能直接覆盖。
@@ -481,6 +516,7 @@ $product-delivery 为 [产品项目绝对路径] 准备 AOCI MCP。
 | 产品形态、分端设计、运营与运维规则 | [产品形态与设计](skills/product-delivery/references/platforms.md) · [运营与运维](skills/product-delivery/references/operations.md) |
 | 九入口改造、安装验证与边界 | [独立入口实施记录](docs/entrypoints-plan.md) |
 | 实际验证范围和维护历史 | [验证记录](docs/usage-aoci-validation.md) · [CI 结果](https://github.com/TDxhfeng/product-delivery-skills/actions) · [维护记录](docs/lifecycle-update.md) |
+| 图表与原型的验证边界 | [接入验证记录](docs/visual-capabilities.md) |
 | 第三方来源和许可 | [来源与致谢](THIRD_PARTY_NOTICES.md) |
 
 维护者可运行回归检查：

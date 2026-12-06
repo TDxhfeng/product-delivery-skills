@@ -57,7 +57,7 @@ $product-delivery 我想做一个产品，思路是：……
 
 ## 编码工具 AOCI 的准备与项目接入
 
-AOCI-CODE 是 CLI/MCP，不在 31 个 Skill 的复制清单中。按 [AOCI 指南](../skills/product-delivery/references/aoci.md) 与 [接入锁文件](../skills/product-delivery/integrations.lock.json) 分开处理：
+AOCI-CODE 是 CLI/MCP，不在 35 个 Skill 的复制清单中。按 [AOCI 指南](../skills/product-delivery/references/aoci.md) 与 [接入锁文件](../skills/product-delivery/integrations.lock.json) 分开处理：
 
 1. 复用或下载匹配系统/架构的锁定版本，按官方流程核对校验和与二进制身份，报告实际验证级别。
 2. 没有产品项目目录或初始化授权时，只准备稳定路径的工具，报告“运行时已准备、项目待接入”，不初始化当前无关仓库。
@@ -142,3 +142,7 @@ Skill、工具链、外部连接分别检查：
 | SDK/账号/设备缺失 | Skill 安装不包含这些环境 | 补当前需要的项，其他工作继续；不冒称验证 |
 
 当前整包测试范围见 [独立入口记录](entrypoints-plan.md)；此前依赖安装测试保留在 [历史验证](lifecycle-validation.md)。多宿主安装路径示例不等于所有宿主实际加载测试均已通过。
+
+## 图表与原型能力
+
+图表专项依赖已进入全量 Skill 安装；按需可用 --skill mermaid-diagrams、--skill drawio、--skill ui-ux-pro-max、--skill visual-explainer。此安装器只复制技能及许可，不注册 draw.io/Figma MCP，也不登录服务。已有兼容安装保留复用；具体预览命令、官方端点和验证步骤见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

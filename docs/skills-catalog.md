@@ -2,7 +2,7 @@
 
 已知任务直接调用对应阶段 Skill；不知道下一步、要组合或续接时用 `$product-delivery`。专业依赖负责局部方法，不要求用户手动串起全部名称。
 
-当前是 **1 个总入口 + 8 个独立阶段 Skill + 31 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 8 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
+当前是 **1 个总入口 + 8 个独立阶段 Skill + 35 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 12 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
 
 ## 本项目的九个入口
 
@@ -58,6 +58,11 @@
 | [incident-commander](https://github.com/alirezarezvani/claude-skills/blob/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering-team/skills/incident-commander/SKILL.md) | 可用性事故协调与复盘 | 故障影响、处置时间线、恢复与事后改进 | release / all | 专项 |
 | [pricing-strategy](https://github.com/alirezarezvani/claude-skills/blob/40b19f35dbeb989f87fae219f700cbc7af635a61/marketing-skill/skills/pricing-strategy/SKILL.md) | 适用 SaaS 定价与套餐设计 | 不要强套内部工具或所有商业模式；调价另授权 | requirements, iterate / all | 专项 |
 
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/9b553f6f9ae69c4fa6d9cbeccc97f96d4c229d87/.claude/skills/ui-ux-pro-max/SKILL.md) | 界面、交互与设计规范；不是原型运行时 | 按本次图稿对象选用 | design, review / all | 专项 |
+| [visual-explainer](https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/SKILL.md) | 架构讲解、方案对比与图形化报告；需 Node/浏览器 | 按本次图稿对象选用 | architecture, review, iterate / all | 专项 |
+| [drawio](https://github.com/jgraph/drawio-mcp/blob/e04d66a98d3c7ff78b39dc71a7f6f9f8e89016d3/plugins/codex/drawio/skills/drawio/SKILL.md) | 官方可编辑流程、架构、线框图；MCP 另接入 | 按本次图稿对象选用 | requirements, design, architecture, review, release / all | 专项 |
+| [mermaid-diagrams](https://github.com/softaworks/agent-toolkit/blob/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/mermaid-diagrams/SKILL.md) | C4、ER、时序、状态与流程图源；渲染器另检查 | 按本次图稿对象选用 | requirements, design, architecture, review, release / all | 专项 |
+
 ## 编码必需工具：AOCI-CODE
 
 | 对象 | 实际类型 | 用在何处 | 如何使用 |
@@ -91,3 +96,11 @@ $product-delivery 检查：使用 webapp-testing 验证这个测试环境的登�
 - 原生 iOS、Android、HarmonyOS、桌面等没有在本清单里虚构一个“全端开发技能”。按通用设计/架构/TDD 配合对应官方工具，缺实际环境就标未测。
 
 查看 [标准使用示例](../README.md#开始使用)、[20 环节调用手册](../README.md#20-个环节都可以怎么调用) 和 [工具接入](../skills/product-delivery/references/dependencies.md#可选-mcp)。
+
+## 图表能力的来源
+
+2026-12-06 GitHub API 快照：UI/UX Pro Max 159,651 星，Visual Explainer 11,540 星，draw.io MCP 仓库 5,940 星，Agent Toolkit（Mermaid Diagrams 所在仓库）2,750 星。星数属于整个来源仓库，不属于单个 Skill；不是穷尽 GitHub 的排名，也不是安全背书。四个 Skill 已锁定提交、归档 SHA256、真实目录与许可证。
+
+UI/UX Pro Max、Visual Explainer、Agent Toolkit 采用 MIT；draw.io 采用 Apache-2.0，随安装保留许可。Excalidraw 候选本轮未纳入：核查时部分仓库未返回明确许可，且与已有可编辑图能力重叠；不把“未纳入”写成其不可用。Figma 使用官方服务条款，不冒称本项目 MIT。
+
+draw.io/Figma 的远程连接另记在 integrations.lock.json；该文件是接入清单，不是宿主配置。实际安装、账号、读写与导出检查见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
