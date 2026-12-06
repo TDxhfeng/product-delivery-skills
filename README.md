@@ -23,14 +23,38 @@ Product Delivery 是面向 AI 编程助手的产品工作流 Skill。它帮助�
 
 需要 Git、Python 3.10+，以及能读取 `SKILL.md`、操作文件和运行命令的 Agent。以下安装器默认不覆盖已有内容，不安装 SDK，也不替你授权外部账号。
 
-### 1. 下载
+### 方式一：发给 Codex，让它完成安装
+
+复制下面整段，发送给 Codex。它会安装主 Skill 和注册表中的全部 Skill 依赖，包括专项依赖；已有且可复用的技能不重复安装。
+
+```text
+请帮我安装 Product Delivery：
+https://github.com/TDxhfeng/product-delivery-skills
+
+先阅读仓库的 README.md、docs/installation.md 和安装脚本，按“Codex 自动安装步骤”执行。
+我授权你在当前 Codex 的实际技能目录安装 product-delivery，以及 registry.lock.json 中全部已登记的 Skill 依赖，包括 humanizer-zh 和专项技能，不限阶段或平台。
+先检查已有技能：兼容的直接复用；同名内容、版本冲突和本地修改保留，不删除、不覆盖，不为重复安装而伪造收据。
+使用仓库安装器，先预览再安装；全部依赖选择 --stage all --platform all，实际写入需 --apply。若有可从其他位置复用的技能，只按 --skill 补装剩余缺项。
+不要只给安装教程，请实际执行并核验。受网络、权限或环境限制时说明具体缺项，不把部分成功写成全部完成。
+不修改全局 AGENTS.md，不安装 SDK 或 MCP，不搜集凭证，不登录账号、不购买服务。最后列出已安装、已复用、冲突和失败项，说明是否需要重载 Codex，并给出第一条使用示例。
+```
+
+这里的“全部依赖”指注册表中的 **Skill 依赖**，不是所有开发工具和外部服务。SDK、MCP 与账号按具体产品需要另行准备。自动安装仍受 Codex 当前权限约束；缺少 Git/Python 或需人工授权时会停在对应步骤。
+
+想先少装一点，可把指令中的“全部已登记的 Skill 依赖”改成“只安装 humanizer-zh，其他按当前阶段补齐”，并要求不要执行全量安装命令。
+
+### 方式二：手动安装
+
+以下先安装主 Skill 和 humanizer-zh，专业依赖后续按需补齐。
+
+#### 1. 下载
 
 ```sh
 git clone https://github.com/TDxhfeng/product-delivery-skills.git
 cd product-delivery-skills
 ```
 
-### 2. 安装主技能与文档依赖
+#### 2. 安装主技能与文档依赖
 
 **Codex**（默认用户技能目录）：
 
@@ -50,7 +74,7 @@ python skills/product-delivery/scripts/dependencies.py install --skill humanizer
 
 不想运行主技能安装脚本？也可以把仓库里的 `skills/product-delivery` 整个目录复制到宿主的技能目录，保留 scripts、references、assets 和注册表，再安装 humanizer-zh。已有同名目录先检查，不直接覆盖。不要把整个仓库当成一个 Skill 复制进去。
 
-### 3. 确认生效
+#### 3. 确认生效
 
 重新加载技能或开启新会话，让 Agent 检查：
 
@@ -65,7 +89,7 @@ python skills/product-delivery/scripts/dependencies.py install --skill humanizer
 - `existing-unverified`：已有同名内容，无本安装器收据；保留并检查，不强制重装。
 - `conflict`：版本或内容不同；不会自动覆盖。
 
-其他专业技能按当前任务补齐，不需要先装完所有依赖。详细步骤、更新与故障处理见 [安装指南](docs/installation.md)。
+手动安装后，其他专业技能可以按当前任务补齐；方式一则明确选择全量准备。详细步骤、更新与故障处理见 [安装指南](docs/installation.md)。
 
 ## 开始使用
 

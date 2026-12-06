@@ -6,11 +6,51 @@
 
 | 方式 | 适合谁 | 注意 |
 |---|---|---|
+| 把 README 安装指令发给 Codex | 希望由 Agent 安装主技能与全部已登记依赖 | 先发现、预览，再补缺；已有内容不覆盖，仍受宿主权限限制 |
 | README 的 clone + install-self | 希望检查来源和复制结果 | 推荐，Python 3.10+；主技能比较文件树，第三方依赖另有来源收据 |
 | 手工复制 skills/product-delivery | 宿主允许手工管理技能 | 整个目录复制，不遗漏 references/scripts/registry；不覆盖同名内容 |
 | 宿主自己的 Skill 安装功能 | 已有受信任安装器 | 指向本仓库的 skills/product-delivery；是否支持子目录以工具能力为准 |
 
 没有为本仓库发布插件市场包，因此不提供虚构的 `/plugin install` 命令。第三方通用安装器可能支持该目录，但未验证的命令不列作推荐路线。
+
+## Codex 自动安装步骤
+
+用户可复制 [README 的安装指令](../README.md#方式一发给-codex让它完成安装)。以下供执行安装的 Agent 使用；只负责安装，不启动具体产品开发。
+
+1. **确认环境和目录**：检查 Git、Python 3.10+ 与当前 Codex 的技能发现方式。优先使用已配置的实际技能目录；自定义 `CODEX_HOME` 时使用其 `skills` 子目录，否则默认 `$HOME/.codex/skills`。缺少必要工具或权限时说明，不绕过限制。
+2. **取得并检查源码**：从本项目 GitHub 地址克隆到不冲突的目录，记录当前提交；已有检出先核对远端和工作区，不覆盖修改、不强制重置。读取 README、本指南、安装脚本和注册表，确认来源、固定版本、哈希及安装范围。不要盲目执行仓库之外的下载或安装指令。
+3. **先发现已有技能**：同时检查宿主技能列表、插件和目标目录。已验证的同版本复用；其他位置的兼容技能读取实际规则并核对来源后复用。无收据不等于没有安装，也不能伪造收据或把兼容性检查写成锁定版本校验通过。无法确认或存在冲突的保留并报告，继续安装不受影响的缺项。
+4. **预览并安装主技能**：从克隆目录运行 `install-self --dest <实际技能目录>`，确认范围后加 `--apply`。已有相同文件树直接复用；存在冲突不自动替换。
+5. **预览并安装全部 Skill 依赖**：目标是 `registry.lock.json` 的完整集合，而非默认 requirements/common。没有跨目录复用项时，使用下面的全量命令；有跨目录复用项时，先预览完整集合，再把真正缺少的名称组成重复的 `--skill <名称>` 参数安装，避免重复复制。当前安装器始终附带 humanizer-zh，不能通过 `--skill` 排除。如果它只在其他位置可用、目标目录又没有可复用版本，停止会造成重复安装的批次并报告限制，不擅自复制第二份。
+6. **核验并交付**：运行相应 `check`，核对主技能文件树、各依赖来源和实际 SKILL.md。分别报告已安装、已复用、冲突、失败与待授权项；`check` 的非零退出不能直接忽略。脚本看不到的插件技能单独记录位置和检查依据，不冒称脚本已验证。重载后的宿主发现需要实际检查，当前会话无法刷新时明确告诉用户下一步。
+
+下面从仓库根目录执行，以 Codex 默认目录为例；使用自定义目录时统一替换 `--dest`。不需要再次执行已核验完成的步骤。
+
+```sh
+# 先预览：不联网、不写入
+python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.codex/skills"
+python skills/product-delivery/scripts/dependencies.py install --stage all --platform all --dest "$HOME/.codex/skills"
+
+# 用户已授权安装后写入；同名冲突仍会保留
+python skills/product-delivery/scripts/dependencies.py install-self --dest "$HOME/.codex/skills" --apply
+python skills/product-delivery/scripts/dependencies.py install --stage all --platform all --dest "$HOME/.codex/skills" --apply
+
+# 核验完整依赖集合
+python skills/product-delivery/scripts/dependencies.py check --stage all --platform all --dest "$HOME/.codex/skills"
+```
+
+全量选择包含专项技能，不需要逐个平台重复执行。某项失败时保留已成功的安装，修复原因后复用结果，只补缺项；无法完成就报告实际状态，不承诺“发送一次就必然全部成功”。SDK、MCP、浏览器、数据库、签名与服务账号不在这次全量 Skill 安装范围内。
+
+完成后给用户这一条开始使用的示例：
+
+```text
+$product-delivery 我想做一个产品，思路是：……
+先梳理用户问题、第一版范围与产品形态，只做需求和规划，不编码、不发布。
+```
+
+### 这条安装路线验证到哪一步
+
+2026-12-06 已在隔离目录执行上面的预览、安装和核验命令：预览未写文件，主 Skill 与 31 个登记依赖安装成功；再次执行全部复用，文件哈希未变。未把这段提示词交给全新 Codex 会话做端到端行为测试，因此不保证每个宿主都能自动发现技能、刷新列表或完成授权。没有修改用户现有技能目录。
 
 ## 从零安装
 
