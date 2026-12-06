@@ -80,6 +80,7 @@
       "stages": [
         "develop",
         "test",
+        "release",
         "iterate"
       ],
       "platforms": [
@@ -176,7 +177,8 @@
       "path": "product-team/skills/product-manager-toolkit",
       "stages": [
         "requirements",
-        "iterate"
+        "iterate",
+        "design"
       ],
       "platforms": [
         "all"
@@ -189,7 +191,8 @@
       "source": "claude-skills",
       "path": "product-team/skills/product-strategist",
       "stages": [
-        "requirements"
+        "requirements",
+        "iterate"
       ],
       "platforms": [
         "all"
@@ -283,6 +286,7 @@
       "source": "claude-skills",
       "path": "engineering-team/skills/senior-devops",
       "stages": [
+        "architecture",
         "release"
       ],
       "platforms": [
@@ -345,6 +349,125 @@
       ],
       "license": "MIT (upstream declaration only)",
       "license_path": "skills/react-native-skills/SKILL.md"
+    },
+    {
+      "name": "senior-pm",
+      "source": "claude-skills",
+      "path": "project-management/skills/senior-pm",
+      "stages": [
+        "requirements",
+        "develop",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "experiment-designer",
+      "source": "claude-skills",
+      "path": "product-team/skills/experiment-designer",
+      "stages": [
+        "requirements",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "marketing-strategy-pmm",
+      "source": "claude-skills",
+      "path": "marketing-skill/skills/marketing-strategy-pmm",
+      "stages": [
+        "requirements",
+        "release",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "customer-success-manager",
+      "source": "claude-skills",
+      "path": "business-growth/skills/customer-success-manager",
+      "stages": [
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "support-ops",
+      "source": "claude-skills",
+      "path": "business-growth/skills/support-ops",
+      "stages": [
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "observability-designer",
+      "source": "claude-skills",
+      "path": "engineering/skills/observability-designer",
+      "stages": [
+        "architecture",
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "incident-commander",
+      "source": "claude-skills",
+      "path": "engineering-team/skills/incident-commander",
+      "stages": [
+        "release"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "pricing-strategy",
+      "source": "claude-skills",
+      "path": "marketing-skill/skills/pricing-strategy",
+      "stages": [
+        "requirements",
+        "iterate"
+      ],
+      "platforms": [
+        "all"
+      ],
+      "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
     }
   ]
 }

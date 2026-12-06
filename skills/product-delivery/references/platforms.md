@@ -1,36 +1,34 @@
-# 手机端与网页适配
+# 产品形态与分端设计
 
-本包支持这些平台的流程分派与检查表，不代表已经在所有平台完成构建、真机或商店验证。选择平台后才检查相应环境，不为网页项目安装手机 SDK。
+产品先解决问题，再决定通过什么形态交付。下表是常见分支，不是支持白名单；也不表示项目必须同时实现所有形态。
 
-## 先决定范围
+## 规划顺序
 
-明确手机首发系统、网页用途（官网/后台/用户端）、服务端、设备能力、离线与同步、身份与支付、发布地区及维护预算。没有关键能力证据时先做小样，不先锁框架。多端可以共享接口和设计变量，但不承诺所有 UI 或原生能力都能复用。
+1. 明确使用场景、用户设备、频率、网络、输入方式、分发、系统能力与组织限制。
+2. 比较必要形态和成本，记录 **本期实现、后续候选、暂不需要、待验证**。
+3. 本期形态进入设计、架构、开发、测试和分发；候选只记录启动条件，例如真实用户需求、平台能力或成本阈值，不建空工程、不装 SDK。
+4. 新形态启动时复查需求、设计、接口与风险；已有业务能力可以复用，但不强求同 UI、同代码或同发布节奏。
 
-| 平台 | Skills | 工具与验收 | 缺少时怎么办 |
+| 形态示例 | 产品设计重点 | 实施与验证工具示例 | 依赖标签/边界 |
 |---|---|---|---|
-| Web | frontend-design；React/Next.js 补 senior-frontend、senior-qa；webapp-testing | 所选框架构建、单元/接口测试、Playwright、桌面与移动视口、键盘和无障碍 | 使用项目锁文件安装依赖；浏览器按实际测试栈安装，不混用 Python 与 Node 的浏览器缓存 |
-| 后端 | senior-backend、senior-security | 实际语言的测试与静态检查、API、数据库迁移、权限、备份恢复 | 明确运行时与隔离数据库；不使用生产账号做测试 |
-| React Native / Expo | vercel-react-native-skills；iOS/Android 发布补 mobile-release | Node 与项目包管理器、对应平台 SDK、原生构建、设备 UI 测试 | 先核对框架与原生插件版本；不能只验证 JS 测试就声称 App 通过 |
-| Flutter | 通用架构/TDD；官方 Flutter Agent 插件按需接入 | Flutter/Dart SDK、analyze、test、integration_test、各平台构建与设备测试 | 官方安装流程；可选 Dart/Flutter MCP；官方插件当前版本在安装时确认 |
-| 原生 iOS | senior-architect、TDD、apple-hig-expert、mobile-release | macOS/Xcode、Swift、XCTest/XCUITest、模拟器、真机与签名 | Windows 可以做方案和源码，但原生构建/签名需可用的 Mac 或获授权构建服务；禁止伪造本地构建结果 |
-| 原生 Android | senior-architect、TDD、mobile-release | Android SDK/JDK、项目 Gradle Wrapper、Kotlin/Java、单元与 instrumentation 测试、adb/设备 | 先核对项目 JDK、Gradle 与 SDK 契约；按官方渠道安装，保留许可证确认给用户 |
-| HarmonyOS | senior-architect、TDD；按官方资料执行 | DevEco Studio、对应 HarmonyOS SDK、ArkTS/ArkUI、项目构建与测试、设备、签名 | 先区分目标 HarmonyOS 与 OpenHarmony，不把 Android 包或第三方移植直接算作支持；缺环境列未验证 |
+| Web | 信息架构、响应式、键盘焦点、链接导航、浏览器状态、按需 SEO | 适用前端工具链、浏览器、Playwright、无障碍检查 | web；frontend-design / senior-frontend 只在自身适用范围 |
+| iOS | 系统导航、触控、权限、前后台、通知、离线、无障碍 | 官方 Xcode/SDK、模拟器、真机、签名和分发环境 | ios；设计可选 apple-hig-expert，原生实现不能用 React 技能冒充 |
+| Android | 返回、系统权限、设备差异、后台约束、弱网 | 官方 Android 工具链、Gradle、模拟器/真机、签名 | android；按实际语言与框架查官方资料 |
+| HarmonyOS | 系统交互、设备形态、权限、生命周期和平台能力 | 对应 DevEco/SDK、ArkTS/ArkUI 工程、目标设备与签名 | harmony；Android APK 测试不算鸿蒙验证 |
+| 桌面客户端 | 窗口、多任务、快捷键、拖放、本地文件、离线、安装更新 | 所选原生/跨端工具链、各目标 OS、安装与升级测试 | desktop 或自定义标签；无登记专属依赖时使用通用流程并说明缺口 |
+| API/服务 | 调用者体验、鉴权、契约、错误、幂等、版本和限额 | 语言运行时、接口/契约测试、隔离存储、监控 | backend；服务不是必须配网页的附属品 |
+| CLI/插件/其他 | 命令/扩展体验、宿主限制、帮助与错误、权限和分发 | 对应官方 SDK、宿主与契约测试 | cli、plugin 等开放标签；按实际能力扩展 |
 
-## 手机必查项
+React Native、Flutter 等是实现选择，不是产品形态。先选需求与目标，再判断原生或跨端；React Native 可选 vercel-react-native-skills，Flutter 可接官方 SDK 工具。Web、手机或桌面共享多少实现必须有依据。
 
-- 交互：系统返回、手势、触控区域、键盘遮挡、安全区域、字体放大、读屏。
-- 状态：加载、空态、失败、拒绝授权、登录过期、弱网、离线、重试、重复提交。
-- 生命周期：前后台、锁屏、进程被回收、状态恢复、深链接与通知入口。
-- 质量：启动、卡顿、崩溃、内存、耗电、目标设备覆盖；按产品特点确定预算，不虚构统一性能数值。
-- 数据：同步冲突、缓存边界、权限、敏感存储、升级迁移与旧版本 API 兼容。
-- 发布：签名、隐私声明、第三方 SDK、测试账号、截图与商店材料。实际发布时核查最新平台要求，不将 Skill 中的旧规则当最终依据。
+## 设计交接
 
-## 官方资料
+先交付产品层：任务流程、功能、状态、角色权限、业务规则、数据和异常；再交付形态层：导航、布局、交互、无障碍、系统集成、资源与验收。
 
-- [Apple 开发文档](https://developer.apple.com/documentation/) 与 [HIG](https://developer.apple.com/design/human-interface-guidelines/)
-- [Android 开发与安装](https://developer.android.com/studio) 与 [质量指南](https://developer.android.com/docs/quality-guidelines/core-app-quality)
-- [React Native 环境](https://reactnative.dev/docs/set-up-your-environment)
-- [Flutter 安装](https://docs.flutter.dev/install) 与 [AI 工具](https://docs.flutter.dev/ai/get-started)
-- [HarmonyOS 开发文档](https://developer.huawei.com/consumer/cn/doc/)
+每个本期形态都附关键任务、异常、支持环境和验证方法。无图形界面的产品交命令/API 使用设计，不强制画页面。图形原型通过不等于功能、性能或设备通过。
 
-优先读取项目实际版本对应的文档。只有当前环境能执行并有结果的能力才写为已验证。
+## 环境与缺项
+
+Agent 检查实际 SDK、工具版本、设备、账号、签名和许可证；按项目版本与官方渠道安装，不复制未经核对的全局安装命令。用户完成账号与密钥授权。SDK/设备缺失不妨碍需求设计，但阻止对应构建、真机或发布结论。
+
+依赖筛选标签可以逗号组合，例如 `--platform web,desktop`；默认 common 只选通用候选。未登记标签会提示没有专属依赖，不表示产品不能做，也不表示已具备对应环境。只有显式 all 才包含所有已登记平台候选。

@@ -17,7 +17,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ('requirements', 'design', 'architecture', 'develop', 'review', 'test', 'release', 'iterate')
-PLATFORMS = ('all', 'web', 'ios', 'android', 'harmony', 'react-native', 'flutter', 'backend')
+STAGE_ALIASES = {'ops': 'release', 'operate': 'iterate'}
 MAX_ARCHIVE = 128 * 1024 * 1024
 MAX_SKILL = 32 * 1024 * 1024
 RECEIPT = '.product-delivery-receipt.json'
@@ -210,8 +210,20 @@ def install_self(source, dest):
     return 'installed'
 
 
+def target_tags(platform):
+    """解析开放的依赖标签；标签不是产品形态支持白名单。"""
+    tags = {value.strip().lower() for value in platform.split(',')}
+    if any(not re.fullmatch(r'[a-z][a-z0-9-]*', value) for value in tags):
+        raise ValueError('Use comma-separated target tags, for example web,desktop')
+    return tags
+
+
 def select_entries(registry, stage, platform, names):
     """按阶段和平台选依赖，所有选择都包含文档规则。"""
+    stage = STAGE_ALIASES.get(stage, stage)
+    if stage not in ('all',) + STAGES:
+        raise ValueError('Unknown stage: ' + stage)
+    tags = target_tags(platform)
     entries = registry['skills']
     available = {e['name'] for e in entries}
     if set(names) - available:
@@ -220,7 +232,8 @@ def select_entries(registry, stage, platform, names):
     for entry in entries:
         required = entry['name'] == 'humanizer-zh'
         matches = ((stage == 'all' or stage in entry['stages'] or 'all' in entry['stages'])
-                   and (platform == 'all' or platform in entry['platforms'] or 'all' in entry['platforms']))
+                   and ('all' in tags or tags.intersection(entry['platforms']) or 'all' in entry['platforms']))
+        matches = matches and (not entry.get('optional', False) or stage == 'all')
         if required or (entry['name'] in names if names else matches):
             selected.append(entry)
     return selected
@@ -231,8 +244,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('check', 'install', 'install-self'))
     parser.add_argument('--dest', type=Path, required=True, help='Explicit host skills directory')
-    parser.add_argument('--stage', choices=('all',) + STAGES, default='requirements')
-    parser.add_argument('--platform', choices=PLATFORMS, default='all')
+    parser.add_argument('--stage', choices=('all',) + STAGES + tuple(STAGE_ALIASES), default='requirements')
+    parser.add_argument('--platform', default='common', help='Target tags, e.g. web,desktop; default common; all selects every target')
     parser.add_argument('--skill', action='append', default=[])
     parser.add_argument('--apply', action='store_true', help='Perform installation; otherwise preview only')
     args = parser.parse_args(argv)
@@ -242,6 +255,11 @@ def main(argv=None):
             return 0
         registry = json.loads((ROOT / 'registry.lock.json').read_text(encoding='utf-8'))
         entries = select_entries(registry, args.stage, args.platform, args.skill)
+        known = {tag for entry in registry['skills'] for tag in entry['platforms']}
+        unmatched = target_tags(args.platform) - known - {'common', 'all'}
+        if unmatched:
+            print('NOTE: no registered platform-specific skills: ' + ', '.join(sorted(unmatched))
+                  + '; using common or explicitly selected skills, not a support certification')
         failures = 0
         for entry in entries:
             source = registry['sources'][entry['source']]

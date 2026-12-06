@@ -2,7 +2,7 @@
 
 ## 目标
 
-把需求、设计、架构、开发、评审、测试、发布和迭代放进一个可安装 Skill。用户只需要描述目标或指定阶段，宿主 Agent 负责找到当前应读的规则、需要的工具和缺少的依赖。手机端和网页是平等的平台分支，不默认只做 Web，也不强制一个项目同时做全部平台。
+把需求、设计、架构、开发、评审、测试、发布和迭代放进一个可安装 Skill。用户只需要描述目标或指定阶段，宿主 Agent 负责找到当前应读的规则、需要的工具和缺少的依赖。产品形态由需求决定，本期实现、后续候选、暂不需要和待验证分开记录，不提前建设所有端。
 
 ## 结构与职责
 
@@ -10,15 +10,23 @@
 |---|---|
 | `skills/product-delivery/SKILL.md` | 总入口、阶段路由、确认点、文档规则、续接 |
 | `skills/product-delivery/references/stages.md` | 八阶段的输入、Skills、工具、MCP、输出和验收 |
-| `skills/product-delivery/references/platforms.md` | Web、后端、跨端和原生手机的环境与测试区别 |
+| `skills/product-delivery/references/platforms.md` | 产品形态规划、分端设计、工具链与验证边界 |
 | `skills/product-delivery/references/dependencies.md` | 发现、安装、冲突处理、MCP 与 SDK 接入 |
 | `skills/product-delivery/registry.lock.json` | 上游仓库、完整提交、归档哈希、技能路径、许可与星数快照 |
 | `skills/product-delivery/scripts/dependencies.py` | 只读检查、安装预览、显式安装与校验 |
 | `skills/product-delivery/assets/progress.md` | 可选项目进度模板 |
+| `skills/product-delivery/references/reviews.md` | 七类评审、结论、变更重开与证据 |
+| `skills/product-delivery/references/operations.md` | 运营、运维、故障与下线 |
 | `tests/` | 安装器行为测试 |
 | `docs/` | 实现方案、验证记录与维护说明 |
 
 总入口不是常驻调度服务。阶段名是用户意图，宿主读取对应 Skill 后执行；没有虚构的 Skill 调用 API。需要程序保证的部分只有依赖选择、来源锁、路径校验和安装结果验证。
+
+## 本项目的职责
+
+Product Delivery 管理的是产品工作怎样推进：范围如何确定，决定如何留痕，什么时候评审，什么证据允许进入下一步，失败后回哪里。专业技能提供局部工作方法，工具执行具体操作，MCP 提供可选连接；这三者都不是本项目的产品定位。
+
+用户不需要了解全部依赖才能开始。总入口负责路由，八个入口负责聚焦工作，具体组合按任务选择。行业流程、调用关系和失败路径分别见 [完整流程](process.md) 与 [架构图](architecture.md)。
 
 ## 完整流程
 
@@ -26,7 +34,7 @@
 
 阶段之间允许回退和单独进入。评审可发生在需求、设计、架构和开发阶段；缺少上游依据时先补当前必需内容，不强制重走所有阶段。辅助操作“检查环境、继续、导出文档”不增加业务入口。
 
-八阶段的具体映射以 [阶段指南](../skills/product-delivery/references/stages.md) 为唯一维护位置。这里不复制另一张同名表。
+八个入口展开为 20 个工作环节和七类评审，运营与运维可独立进入。八阶段的具体映射以 [阶段指南](../skills/product-delivery/references/stages.md) 为唯一维护位置。这里不复制另一张同名表。
 
 ## 文档约束
 
@@ -51,9 +59,9 @@
 - 恢复：不修改已有技能，因此不需要覆盖式回滚；新目录可在核对收据后移出技能根目录归档。升级前由用户备份旧目录，本工具不做自动卸载或强制更新。
 - 权限与网络：遵守当前宿主限制；不能通过换工具绕过拦截。没有联网也能继续不依赖缺项的本地工作。
 
-## 手机端与网页
+## 产品形态与技术选择
 
-分派维度是“阶段 × 平台”。平台差异落实到开发环境、交互、生命周期、测试和发布，详见 [平台指南](../skills/product-delivery/references/platforms.md)。
+分派维度是“工作意图 × 本期形态 × 风险 × 环境能力”。平台差异落实到开发环境、交互、生命周期、测试和发布，详见 [平台指南](../skills/product-delivery/references/platforms.md)。
 
 React Native 使用专属上游 Skill；iOS 设计与 iOS/Android 发布有专属补充。Flutter、原生 Android/iOS、HarmonyOS 的开发组合通用架构/TDD 与官方资料，不把未审查的小众 Skill 包装成已支持依赖。
 
@@ -73,4 +81,4 @@ MCP 可选，优先复用宿主连接。GitHub 处理仓库与协作，Figma 处
 
 ## 已验证与未验证
 
-实际命令与结果见 [验证记录](validation.md)。本包的自动化测试主要验证安装行为，不把文档关键词匹配当作模型行为测试。不声称已经替使用者完成产品开发、真机测试、云部署或商店上架。
+本轮结果见 [生命周期修订验证](lifecycle-validation.md)，[初始验证](validation.md) 保留历史结果。本包的自动化测试主要验证安装行为，不把文档关键词匹配当作模型行为测试。不声称已经替使用者完成产品开发、真机测试、云部署或商店上架。

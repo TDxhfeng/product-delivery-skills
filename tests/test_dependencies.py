@@ -53,6 +53,29 @@ class InstallationTests(unittest.TestCase):
         with patch.object(self.module, 'download', return_value=self.data if data is None else data):
             return self.module.install_entry(self.entry, self.source, self.dest)
 
+    def test_optional_skills_require_name_or_all_stages(self):
+        """阶段默认不选专项能力，显式名称或全阶段选择才包含。"""
+        registry = {'skills': [
+            {'name': 'humanizer-zh', 'stages': ['all'], 'platforms': ['all']},
+            {'name': 'specialist', 'stages': ['iterate'], 'platforms': ['all'], 'optional': True}]}
+        names = lambda entries: {entry['name'] for entry in entries}
+        self.assertEqual(names(self.module.select_entries(registry, 'iterate', 'all', [])), {'humanizer-zh'})
+        self.assertIn('specialist', names(self.module.select_entries(registry, 'iterate', 'common', ['specialist'])))
+        self.assertIn('specialist', names(self.module.select_entries(registry, 'all', 'common', [])))
+
+    def test_stage_baselines_and_object_review_selection(self):
+        """设计和架构具备基础审查能力，按对象选评审不受阶段过滤。"""
+        registry = json.loads((MODULE.parents[1] / 'registry.lock.json').read_text(encoding='utf-8'))
+        design = {e['name'] for e in self.module.select_entries(registry, 'design', 'common', [])}
+        architecture = {e['name'] for e in self.module.select_entries(registry, 'architecture', 'common', [])}
+        self.assertIn('product-manager-toolkit', design)
+        self.assertIn('senior-devops', architecture)
+        for specialists in (['product-manager-toolkit', 'product-discovery'],
+                            ['ux-researcher-designer', 'product-manager-toolkit'],
+                            ['senior-architect', 'senior-security', 'senior-devops']):
+            selected = {e['name'] for e in self.module.select_entries(registry, 'review', 'common', specialists)}
+            self.assertEqual(selected, set(specialists) | {'humanizer-zh'})
+
     def test_first_install_preserves_bytes_and_license(self):
         """漏写文件或许可证时应失败。"""
         self.assertEqual(self.install(), 'installed')
@@ -271,6 +294,65 @@ class InstallationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.module.install_self(source, source / 'nested')
         self.assertFalse((source / 'nested').exists())
+
+    def test_multiple_targets_select_union_without_duplicates(self):
+        """同一产品的多个目标应取并集，不带入无关端。"""
+        registry = {'skills': [
+            {'name': 'humanizer-zh', 'stages': ['all'], 'platforms': ['all']},
+            {'name': 'shared', 'stages': ['design'], 'platforms': ['all']},
+            {'name': 'web-design', 'stages': ['design'], 'platforms': ['web']},
+            {'name': 'ios-design', 'stages': ['design'], 'platforms': ['ios']},
+            {'name': 'android-design', 'stages': ['design'], 'platforms': ['android']},
+        ]}
+        selected = self.module.select_entries(registry, 'design', 'web, ios,web', [])
+        self.assertEqual([entry['name'] for entry in selected], ['humanizer-zh', 'shared', 'web-design', 'ios-design'])
+
+    def test_new_target_cli_uses_common_skills_without_installing(self):
+        """未预设形态不应被 CLI 拒绝，也不能冒充具备专属技能。"""
+        result = subprocess.run([sys.executable, str(MODULE), 'install', '--stage', 'design',
+                                 '--platform', 'desktop', '--dest', str(self.dest)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('ux-researcher-designer: missing', result.stdout)
+        self.assertIn('no registered platform-specific skills: desktop', result.stdout)
+        self.assertNotIn('frontend-design:', result.stdout)
+        self.assertFalse(self.dest.exists())
+
+    def test_default_cli_does_not_select_all_platforms(self):
+        """未决定形态时只列通用依赖，不把各端候选全部选上。"""
+        result = subprocess.run([sys.executable, str(MODULE), 'install', '--stage', 'design',
+                                 '--dest', str(self.dest)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('ux-researcher-designer: missing', result.stdout)
+        self.assertNotIn('frontend-design:', result.stdout)
+        self.assertNotIn('apple-hig-expert:', result.stdout)
+
+    def test_operations_aliases_select_required_registered_capabilities(self):
+        """运营与运维入口应分别找到产品分析和运行维护能力。"""
+        registry = json.loads((MODULE.parents[1] / 'registry.lock.json').read_text(encoding='utf-8'))
+        ops = {e['name'] for e in self.module.select_entries(registry, 'ops', 'common', [])}
+        operate = {e['name'] for e in self.module.select_entries(registry, 'operate', 'common', [])}
+        self.assertTrue({'humanizer-zh', 'senior-devops', 'systematic-debugging',
+                         'verification-before-completion'} <= ops)
+        self.assertTrue({'humanizer-zh', 'product-analytics', 'product-manager-toolkit', 'product-strategist'} <= operate)
+
+    def test_operations_alias_cli_is_available(self):
+        """命令行别名应与直接选择内部阶段一样可以预览。"""
+        for alias, expected in [('ops', 'senior-devops'), ('operate', 'product-analytics')]:
+            with self.subTest(alias=alias):
+                result = subprocess.run([sys.executable, str(MODULE), 'install', '--stage', alias,
+                                         '--dest', str(self.dest)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected + ': missing', result.stdout)
+                self.assertFalse(self.dest.exists())
+
+    def test_invalid_target_selector_rejected_without_writes(self):
+        """开放标签不等于接受空值、路径或拼错的阶段。"""
+        registry = {'skills': []}
+        for target in ('', 'web,', '../outside', 'web;cmd'):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.module.select_entries(registry, 'design', target, [])
+        with self.assertRaises(ValueError):
+            self.module.select_entries(registry, 'typo', 'common', [])
 
 
 if __name__ == '__main__':

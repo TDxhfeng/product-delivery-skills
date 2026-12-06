@@ -29,11 +29,38 @@ python skills/product-delivery/scripts/dependencies.py install --stage design --
 python skills/product-delivery/scripts/dependencies.py install --skill mobile-release --dest "$HOME/.codex/skills" --apply
 ```
 
-参数 `--stage`：requirements、design、architecture、develop、review、test、release、iterate、all。
+参数 `--stage`：requirements、design、architecture、develop、review、test、release、iterate、all。另有 ops → release（运维）、operate → iterate（运营）别名，只控制依赖选择，不自动部署或执行运营动作。默认 requirements。
 
-参数 `--platform`：web、ios、android、harmony、react-native、flutter、backend、all。它是依赖筛选，不是完整项目平台声明。跨端项目按所需能力补装：例如 React Native 编码选择 react-native，iOS 设计再选择 ios，后端另选 backend。未指定平台时为 all，会包括该阶段的各平台候选，建议显式选择。
+参数 `--platform` 是开放的依赖标签，默认 common（通用候选）。可用逗号组合，例如 `web,desktop`；已登记标签有 web、ios、android、react-native、flutter、backend。未登记标签会提示没有专属依赖，再选通用候选，不把它当产品形态禁用。显式 all 才纳入所有已登记平台候选。
+
+带 `optional: true` 的专项技能不随单个阶段自动选择；用 `--skill 名称`（可重复）明确选用。`--stage all` 包含专项，但仍按平台标签筛选；只有 `--stage all --platform all` 才选完整注册表。所有选择都包含 humanizer-zh。按名称选技能时，不再用阶段/平台限制该名称。
+
+例如故障指挥只在需要时安装：
+
+```sh
+python skills/product-delivery/scripts/dependencies.py install --skill incident-commander --dest "$HOME/.codex/skills"
+```
+
+以上仍是预览，加 `--apply` 才写入。注册表是候选集合，不要求一次全部安装。
 
 安装器不自动运行第三方脚本，也不负责安装 Node、浏览器、Xcode、Android SDK、DevEco、Flutter 或数据库。
+
+## 按对象准备评审
+
+`--stage review` 只选通用/代码评审基础集合，不是全领域评审包。Agent 先确定对象，再按名称选相应能力；已有兼容技能直接复用。以下命令仍为预览，明确允许安装后再加 `--apply`：
+
+```sh
+# 需求评审
+python skills/product-delivery/scripts/dependencies.py install --skill product-manager-toolkit --skill product-discovery --dest "$HOME/.codex/skills"
+
+# 产品设计评审；专属形态能力按需要追加 --skill
+python skills/product-delivery/scripts/dependencies.py install --skill ux-researcher-designer --skill product-manager-toolkit --dest "$HOME/.codex/skills"
+
+# 架构评审
+python skills/product-delivery/scripts/dependencies.py install --skill senior-architect --skill senior-security --skill senior-devops --dest "$HOME/.codex/skills"
+```
+
+代码评审用 review 基础集合，并按实际语言/框架补充；测试与发布评审按 test/release 候选再明确选择。专项技能与其他阶段的补充角色同样按名称加入，不应把默认筛选结果误当完整任务清单。
 
 ## 已有技能与冲突
 
@@ -71,7 +98,7 @@ python skills/product-delivery/scripts/dependencies.py install --skill mobile-re
 - Git/Python：检查命令与版本；从官方发布或系统包管理器安装。无安装权限时停在可完成的文档工作。
 - Node、包管理器、语言运行时：遵守项目版本声明和锁文件，避免全局升级。
 - 浏览器测试：检查被测应用身份、HTTP 与日志，再运行测试；端口可用不是应用就绪。
-- 手机开发：按 [平台指南](platforms.md) 安装对应 SDK，许可证、签名、账号和设备授权交给用户。
+- 产品形态工具链：按 [平台指南](platforms.md) 安装对应 SDK，许可证、签名、账号和设备授权交给用户。
 - Word/PDF/表格/幻灯片：复用宿主工具；没有就先交付 Markdown，不把 Markdown 改扩展名冒充 Office 文件。
 
 本包依赖的是能力，不是某个收费服务。没有 Figma、Sentry 或 GitHub MCP 也能完成大量本地工作。

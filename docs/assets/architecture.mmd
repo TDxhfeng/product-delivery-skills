@@ -1,0 +1,108 @@
+flowchart TB
+  U["用户目标 / 继续项目 / 指定入口"] --> R["Product Delivery 总入口<br/>读取项目规则、进度、版本和授权<br/>确定当前意图、本期形态与风险"]
+  R --> I{"输入够用？"}
+  I -- "缺关键资料" --> Q["一次列出当前缺项<br/>保留已知结论，继续不受阻工作"]
+  Q -- "补齐后" --> I
+  I -- "够用" --> E["环境与能力发现<br/>Skills / 本地工具 / 可选 MCP 分开检查"]
+  E --> D{"所需能力可用？"}
+  D -- "缺 Skill" --> DS["查固定注册表、版本与许可<br/>预览 → 按已有授权安装缺项<br/>已有同名保留，冲突不覆盖"]
+  DS -- "核验文件后" --> E
+  D -- "缺工具或连接" --> DT["检查官方 SDK / 宿主插件 / 最小权限<br/>可用本地或 CLI 替代则继续<br/>不可替代：只阻塞相关步骤"]
+  DT -- "用户授权或环境补齐" --> E
+  D -- "可用" --> ROUTE{"按意图路由<br/>可直接进入当前阶段"}
+
+  subgraph FLOW["产品生命周期：评审不通过回到对应工作"]
+    N["需求 requirements<br/>发现 → 验证 → 定位 → 范围 → PRD<br/>product-discovery / product-manager-toolkit / product-strategist<br/>专项：experiment-designer / marketing-strategy-pmm / pricing-strategy<br/>工具：资料、表格；MCP 可选：GitHub / 项目连接"]
+    G1{"G1 需求评审"}
+    P["产品设计 design<br/>共同业务设计 → 本期各形态体验 → 原型验证<br/>ux-researcher-designer / product-manager-toolkit<br/>Web：frontend-design；Apple：apple-hig-expert<br/>工具：原型、设备；MCP 可选：Figma"]
+    G2{"G2 设计评审"}
+    A["架构 architecture<br/>语言与框架 → 契约 / 数据 → 风险 PoC → ADR<br/>senior-architect / senior-security / senior-devops<br/>适用：senior-backend / senior-frontend；专项：observability-designer<br/>工具：官方资料、编译 / 基准；MCP 可选：GitHub / 只读云连接"]
+    G3{"G3 架构评审"}
+    C["开发 develop<br/>任务 / 环境 / CI → TDD → 实现 → 联调<br/>writing-plans / test-driven-development / systematic-debugging<br/>按技术：senior-backend / senior-frontend / vercel-react-native-skills<br/>专项：senior-pm；工具：Git、SDK；MCP 可选：GitHub / Figma / Flutter"]
+    G4{"G4 代码评审"}
+    T["测试 test<br/>单元 / 契约 / 集成 / 系统 / 风险测试 → 业务验收<br/>webapp-testing / 适用 senior-qa / senior-security<br/>systematic-debugging / verification-before-completion<br/>工具：测试框架、设备；MCP 可选：Playwright / Sentry"]
+    G5{"G5 测试与验收"}
+    L["发布准备 release<br/>制品 → 预生产 → 迁移 / 恢复演练 → 运行交接计划<br/>senior-devops / 适用 mobile-release / senior-security<br/>verification-before-completion<br/>工具：CI/CD、签名、分发；MCP 可选：GitHub / 云连接"]
+    G6{"G6 发布就绪<br/>且已获发布授权？"}
+    DEP["发布与交接<br/>按批交付 → 业务与技术验证 → 移交责任"]
+    O["运营 operate → iterate<br/>数据质量 → 使用 / 留存 / 支持 → 实验与行动<br/>product-analytics / product-strategist / product-manager-toolkit<br/>专项：experiment-designer / marketing-strategy-pmm / pricing-strategy<br/>customer-success-manager / support-ops<br/>工具：BI、脱敏工单；MCP 可选：已有分析 / CRM 连接"]
+    OPS["运维 ops → release<br/>监控 / 告警 → 只读诊断 → 授权处置 → 恢复验证<br/>senior-devops / systematic-debugging / senior-security<br/>专项：observability-designer / incident-commander<br/>工具：日志、监控、备份；MCP 可选：Sentry / 云连接"]
+    G7{"G7 运行与效果复盘"}
+    NEXT{"下一步"}
+    ITER["迭代 iterate<br/>统一优先级，分析变更影响<br/>只重开受影响的需求 / 设计 / 架构及后续验证"]
+    EXIT["迁移 / 下线<br/>迭代入口规划，发布与运维入口实施<br/>通知、迁移、数据、撤权、停费均按授权<br/>保留验证与回退窗口"]
+    N --> G1
+    G1 -- "通过" --> P
+    G1 -- "不通过：补证据 / 范围 / 规则" --> N
+    P --> G2
+    G2 -- "通过" --> A
+    G2 -- "体验问题" --> P
+    G2 -- "需求变化" --> N
+    A --> G3
+    G3 -- "通过" --> C
+    G3 -- "方案或 PoC 不足" --> A
+    G3 -- "约束不成立" --> N
+    G3 -- "交互方案需调整" --> P
+    C --> G4
+    G4 -- "通过" --> T
+    G4 -- "实现问题" --> C
+    G4 -- "架构变更" --> A
+    T --> G5
+    G5 -- "通过" --> L
+    G5 -- "证据 / 环境缺失" --> T
+    G5 -- "功能缺陷" --> C
+    G5 -- "验收条件含糊" --> N
+    L --> G6
+    G6 -- "准备或授权不足" --> L
+    G6 -- "测试证据不足" --> T
+    G6 -- "功能或安全阻塞" --> C
+    G6 -- "通过并授权" --> DEP
+    DEP -- "达到观察条件" --> O
+    DEP -- "运行责任移交" --> OPS
+    DEP -- "失败：按预案止损 / 恢复" --> OPS
+    O --> G7
+    OPS --> G7
+    G7 -- "数据不足" --> O
+    G7 -- "运行风险未清" --> OPS
+    G7 -- "证据充分" --> NEXT
+    NEXT -- "持续运营" --> O
+    NEXT -- "维护运行" --> OPS
+    NEXT -- "改变产品" --> ITER
+    ITER -- "需求变化" --> N
+    ITER -- "只影响体验" --> P
+    ITER -- "技术方案变化" --> A
+    ITER -- "范围内缺陷" --> C
+    ITER -- "仅补验证" --> T
+    ITER -- "只改运营" --> O
+    ITER -- "只改运行" --> OPS
+    NEXT -- "停止 / 替换" --> EXIT
+  end
+
+  ROUTE --> N
+  ROUTE -. "已有有效依据时直达" .-> P
+  ROUTE -.-> A
+  ROUTE -.-> C
+  ROUTE -.-> T
+  ROUTE -.-> L
+  ROUTE -. "已有依据的迭代" .-> ITER
+  ROUTE -. "运营模式" .-> O
+  ROUTE -. "运维模式" .-> OPS
+  ROUTE -. "评审入口" .-> REVIEW
+  REVIEW["review：按对象选择评审<br/>需求：产品技能；设计：UX；架构：架构 / 安全<br/>代码：requesting-code-review + receiving-code-review<br/>测试：QA；发布：DevOps / mobile-release<br/>固定基线 → 证据与分级 → 修复复核<br/>MCP 可选：GitHub PR；自审不得标独立审查"]
+  REVIEW -. "贯穿，不是开发后才开始" .-> G1
+  REVIEW -.-> G2
+  REVIEW -.-> G3
+  REVIEW -.-> G4
+  REVIEW -.-> G5
+  REVIEW -.-> G6
+  REVIEW -.-> G7
+
+  RULE["所有节点共用交付规则<br/>专业内容 → humanizer-zh → 事实 / 状态核对 → 文档交付<br/>原始日志、代码、配置和数据不润色<br/>记录版本、证据、责任与下一步；变更只重开受影响项"]
+  R -. "全程适用" .-> RULE
+  RULE -. "保存进度供继续入口读取" .-> R
+  classDef stage fill:#e8f0ff,stroke:#476bba,color:#142542
+  classDef gate fill:#fff3d6,stroke:#a97513,color:#41300e
+  classDef shared fill:#e4f5ee,stroke:#358468,color:#123b2d
+  class N,P,A,C,T,L,O,OPS,ITER,EXIT stage
+  class I,D,ROUTE,G1,G2,G3,G4,G5,G6,G7,NEXT gate
+  class R,E,REVIEW,RULE,DEP shared
