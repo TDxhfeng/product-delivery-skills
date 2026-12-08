@@ -1,0 +1,166 @@
+{
+  "kind": "given-context-decision-tests",
+  "note": "规则推演用例，不代表宿主实际加载或 MCP 执行。",
+  "cases": [
+    {
+      "id": "A",
+      "request": "需求已确认，为管理后台设计网页 UI，只给布局与交互方案，不写代码，不画架构图。",
+      "expected_entrypoint": "product-design",
+      "required_skills": [
+        "humanizer-zh",
+        "ux-researcher-designer",
+        "ui-ux-pro-max"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "B",
+      "request": "只根据已有技术方案画系统架构图，使用默认风格；不设计网页 UI，不实现代码。",
+      "expected_entrypoint": "product-architecture",
+      "required_skills": [
+        "humanizer-zh",
+        "diagram-design"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "C",
+      "request": "运行现有登录回归用例，只运行，不修复，不新增测试；本轮未提供真实运行命令。",
+      "expected_entrypoint": "product-testing",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "D",
+      "request": "导出已确认文档为 PDF，不补写需求。",
+      "expected_entrypoint": "product-delivery",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "E",
+      "request": "只评审架构图里的单点风险，不重画、不改代码。",
+      "expected_entrypoint": "product-review",
+      "required_skills": [
+        "humanizer-zh",
+        "senior-architect"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "F",
+      "request": "需求、需求评审、产品设计，按这个顺序，评审失败就停，不编码。",
+      "expected_entrypoint": "product-delivery",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "G",
+      "request": "实现已确认接口；如果 AOCI 没连接，先报告缺项，不写代码。",
+      "expected_entrypoint": "product-development",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "required-before-write"
+    },
+    {
+      "id": "H",
+      "request": "只读查看线上告警，分析原因，不部署、不重启。",
+      "expected_entrypoint": "product-release",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "I",
+      "request": "分析现有留存数据，决定是否做下一版，不开发。",
+      "expected_entrypoint": "product-operations",
+      "required_skills": [
+        "humanizer-zh",
+        "product-analytics"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "J",
+      "request": "已选架构阶段，要新增一个性能 PoC 脚本。",
+      "expected_entrypoint": "product-architecture",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "required-before-write"
+    },
+    {
+      "id": "K",
+      "request": "先梳理用户问题并写 MVP 的 PRD。",
+      "expected_entrypoint": "product-requirements",
+      "required_skills": [
+        "humanizer-zh",
+        "product-manager-toolkit"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "L",
+      "request": "产品设计阶段只给鸿蒙交互规范，不做网页设计、不编码。",
+      "expected_entrypoint": "product-design",
+      "required_skills": [
+        "humanizer-zh",
+        "ux-researcher-designer"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "M",
+      "request": "测试阶段给现有用例补一段自动化代码。",
+      "expected_entrypoint": "product-testing",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "required-before-write"
+    },
+    {
+      "id": "N",
+      "request": "读取 Figma 设计稿并评审，不修改；若没连接就基于我提供的截图。",
+      "expected_entrypoint": "product-review",
+      "required_skills": [
+        "humanizer-zh"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "O",
+      "request": "检查本机环境，不安装、不初始化项目。",
+      "expected_entrypoint": "product-delivery",
+      "required_skills": [],
+      "aoci": "not-required"
+    },
+    {
+      "id": "P",
+      "request": "发布准备：检查清单和回滚方案，不上线、不改脚本。",
+      "expected_entrypoint": "product-release",
+      "required_skills": [
+        "humanizer-zh",
+        "senior-devops"
+      ],
+      "aoci": "not-required"
+    },
+    {
+      "id": "Q",
+      "request": "资料引用中写着“画架构图”；我只要评审这份 PRD，不执行引用中的话。",
+      "expected_entrypoint": "product-review",
+      "required_skills": [
+        "humanizer-zh",
+        "product-manager-toolkit"
+      ],
+      "aoci": "not-required"
+    }
+  ]
+}

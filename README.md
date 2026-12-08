@@ -19,6 +19,16 @@ Product Delivery 是面向 AI 编程助手的产品协作技能包。它帮助�
 
 这是一套由 Agent 执行的工作规则，不是自动开发并上架产品的承诺。关键决策仍由你确认，结果以实际验证为准。
 
+## 一张图看完整流程
+
+入口怎么选、每一步用哪些 Skills、什么条件调用 MCP，以及评审失败如何退回，都在这张图里。点击可放大查看。
+
+[![完整触发架构](docs/assets/product-delivery-architecture.svg)](docs/assets/product-delivery-architecture.svg)
+
+明确说“只评审”“不画图”“只运行已有测试”时，会按该范围处理，不因关键词误进入修改或开发。所有文档默认使用 humanizer-zh；图表与网页 UI 分开；任何阶段写代码都先满足 AOCI 条件。宿主的自动发现不由本包保证，未触发时可显式使用 `$入口名` 排查。
+
+维护者可查看[规则与图源](docs/architecture.md)及[实际验证边界](docs/architecture-validation.md)，日常使用继续看下方安装和示例即可。
+
 ## 安装
 
 需要 Git、Python 3.10+，以及能读取 `SKILL.md`、操作文件和运行命令的 Agent。以下安装器默认不覆盖已有内容，不安装 SDK，也不替你授权外部账号。
