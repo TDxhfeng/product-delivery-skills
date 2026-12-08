@@ -27,9 +27,8 @@ README 的组织参考了 Superpowers、Humanizer-zh 和 Vercel Agent Skills 的
 
 ## 图表与原型依赖
 
-- UI/UX Pro Max — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill — MIT。
-- Visual Explainer — https://github.com/nicobailon/visual-explainer — MIT；保留子目录中的第三方许可。
-- Mermaid Diagrams / Agent Toolkit — https://github.com/softaworks/agent-toolkit — MIT。
-- draw.io Skill / MCP — https://github.com/jgraph/drawio-mcp — Apache-2.0。
+- [diagram-design](https://github.com/cathrynlavery/diagram-design)：MIT；作者 Cathryn Lavery。用于图表绘制，安装时保留原文件和许可。
+- [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)：MIT。本包仅用于网页 UI 设计，不作为画图工具。
+- Figma 是可选 UI/原型画布，其服务条款与本项目 MIT 分开。
 
-本仓库保存来源、提交与 SHA256，不复制分发上述技能；安装时从锁定来源获取并保留许可证。draw.io/Figma 远程服务是可选连接，服务条款与本项目 MIT 分开；登记端点不表示已连接或获准上传材料。
+本仓库锁定来源、提交与 SHA256，不复制发布第三方 Skill 正文。旧画图依赖已退出当前注册表；历史验证记录中的名称保留作事实记录，不构成安装或调用要求。

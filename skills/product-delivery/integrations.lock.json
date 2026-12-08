@@ -51,21 +51,6 @@
       "verification": "Release SHA256SUMS plus binary identity at minimum; publisher signature and provenance are separate assurance levels",
       "install_scope": "User-owned tool directory; project configuration only for an explicitly authorized target repository"
     },
-    "drawio": {
-      "kind": "remote-mcp",
-      "required_when": "optional-editable-diagrams",
-      "repo": "jgraph/drawio-mcp",
-      "commit": "e04d66a98d3c7ff78b39dc71a7f6f9f8e89016d3",
-      "license": "Apache-2.0",
-      "endpoint": "https://mcp.draw.io/mcp",
-      "documentation": "https://github.com/jgraph/drawio-mcp",
-      "tools_to_discover": [
-        "get_drawio_reference",
-        "search_shapes",
-        "create_diagram"
-      ],
-      "note": "Remote service is not pinned by the source commit; discover actual tools and confirm data upload before use. Skill installation does not register this MCP."
-    },
     "figma": {
       "kind": "remote-mcp",
       "required_when": "optional-design-canvas",
@@ -74,10 +59,9 @@
       "tools_to_discover": [
         "get_design_context",
         "get_screenshot",
-        "use_figma",
-        "generate_diagram"
+        "use_figma"
       ],
-      "note": "Account and file permissions required. Actual tool availability determines reading, editing and prototyping support; no automatic service connection or upload."
+      "note": "Optional UI design/prototype canvas, not the diagram workflow. Actual permissions and tools determine editing and interaction support; no automatic login or upload."
     }
   }
 }

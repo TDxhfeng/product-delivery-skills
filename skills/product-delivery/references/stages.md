@@ -43,7 +43,7 @@
 6. 做实际可用性验证，记录参与范围和结果，自查不能写成用户研究。
 7. 完成 G2，交接带需求编号、状态、资源和验收点的设计。
 
-**Skills**：ux-researcher-designer 主导；product-manager-toolkit 核对业务；frontend-design 仅用于 Web；apple-hig-expert 用于适用 Apple 体验。其他形态用审查后的专属技能或官方规范，不假借 Web 技能覆盖全部终端。
+**Skills**：ux-researcher-designer 主导；product-manager-toolkit 核对业务；ui-ux-pro-max 只用于本包的网页 UI 设计；frontend-design 用于 Web 实现设计；apple-hig-expert 用于适用 Apple 体验。其他形态用审查后的专属技能或官方规范，不假借 Web 技能覆盖全部终端。
 
 **工具/MCP**：流程图、线框、本地原型、浏览器/设备预览；可选 Figma MCP，读写能力以实际工具列表为准。
 
@@ -176,6 +176,6 @@ G1 在需求后立即进行；G2 设计和 G3 架构在相关开发前；G4 随�
 
 ## 图表与原型如何进入阶段
 
-这不是第九阶段。需求用业务流程/泳道/状态图，设计用旅程/线框/原型，架构用 C4/时序/ER/部署图，发布运维用拓扑/恢复图。评审核对图源与需求、设计或代码基线；测试验证实际可交互对象。只有需要可视化报告时才用 visual-explainer。
+这不是第九阶段。需求用业务流程/泳道/状态图，设计用旅程/线框/原型，架构用 C4/时序/ER/部署图，发布运维用拓扑/恢复图。评审核对图源与需求、设计或代码基线；测试验证实际可交互对象。所有流程、架构及说明图统一用 diagram-design；网页 UI 单独用 ui-ux-pro-max，页面/交互原型用 UX 技能与按需 Figma。
 
-具体工具选择、专项依赖、Figma/draw.io MCP、文件交付与失败回退统一读取 [图表与原型](dependencies.md#图表与原型)。无实际写工具不承诺改画布，无交互执行证据不宣称原型已验证；代码原型仍遵守 AOCI。
+具体工具选择、专项依赖、UI/原型的可选 Figma MCP、文件交付与失败回退统一读取 [图表与原型](dependencies.md#图表与原型)。无实际写工具不承诺改画布，无交互执行证据不宣称原型已验证；代码原型仍遵守 AOCI。

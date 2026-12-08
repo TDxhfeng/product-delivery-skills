@@ -101,6 +101,7 @@ Product Delivery 把产品工作分为 20 个环节，用一个总入口和八�
 
 完整图见 [架构与调用图](architecture.md)。项目进度可用 [模板](../skills/product-delivery/assets/progress.md)，只填写当前需要的部分。
 
+
 ## 图表与原型能力
 
-需要图稿时，需求生成流程/泳道/状态图，设计生成分形态原型，架构生成 C4/时序/ER/部署视图，评审核对基线，测试实走交互，发布准备拓扑/恢复图。图源、预览和检查证据一起交接；图或原型不通过，退回对应阶段。调用示例在 [README](../README.md#画流程图架构图和原型)。
+图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；页面与交互原型按需用 Figma。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

@@ -21,7 +21,7 @@ description: 比较产品的语言、框架、数据、接口与部署方案，�
 - ADR、接口与数据契约、风险证据和 G3。只给方案时不写 PoC；获准做 PoC 也必须先就绪 AOCI，不能先写代码后补上下文。
 - 完成后报告交付、依据、未测/阻塞项与建议下一步；只有本次已授权组合才继续。用户只要评审或方案时不自行实现。
 
-- 架构图、C4、ER、时序和部署视图按核心 `references/dependencies.md` 的“图表与原型”调用 mermaid-diagrams / drawio；需要可视化讲解才加 visual-explainer。保留源文件，渲染后核对架构事实与信任边界。
+- 架构、时序、数据与部署图统一调用 diagram-design；先确定技术事实，再按核心 `references/dependencies.md` 的“图表与原型”生成并检查图源、预览和 ADR 对照。不调用 UI/UX Pro Max 画图。
 
 ## 调用示例
 

@@ -1,6 +1,6 @@
 # 每个编码增量都使用 AOCI-CODE
 
-AOCI-CODE 是项目代码索引与治理的 CLI/MCP，不是普通 Skill：核对的上游仓库没有 SKILL.md。本项目包含一个总入口、八个独立阶段 Skill 和 35 个专业 Skill 依赖，另把 AOCI 作为编码必需工具。版本与平台包信息见 [接入锁文件](../integrations.lock.json)。
+AOCI-CODE 是项目代码索引与治理的 CLI/MCP，不是普通 Skill：核对的上游仓库没有 SKILL.md。本项目包含一个总入口、八个独立阶段 Skill 和 33 个专业 Skill 依赖，另把 AOCI 作为编码必需工具。版本与平台包信息见 [接入锁文件](../integrations.lock.json)。
 
 ## 适用范围
 

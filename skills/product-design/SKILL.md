@@ -21,7 +21,7 @@ description: 根据产品需求设计业务流程、功能结构与分形态体�
 - 产品流程、对象状态、本期分形态体验、异常与 G2。先区分产品设计和各端体验；不预建未来候选，也不拿页面缩放代替分端设计。
 - 完成后报告交付、依据、未测/阻塞项与建议下一步；只有本次已授权组合才继续。用户只要评审或方案时不自行实现。
 
-- 原型与图稿：先 UX/产品设计，再按需 ui-ux-pro-max；流程图用 mermaid-diagrams / drawio，画布与原型用实际可用的 Figma MCP。遵守核心 `references/dependencies.md` 的“图表与原型”，区分静态画面与已验证交互。
+- 区分三个对象：流程/旅程/信息架构图用 diagram-design；网页 UI 用 ui-ux-pro-max，涉及实现再用 frontend-design；页面与交互原型用 UX/产品技能和按需 Figma MCP。其他形态按对应规范，不用图表技能替代 UI 设计。具体见核心 `references/dependencies.md` 的“图表与原型”。
 
 ## 调用示例
 

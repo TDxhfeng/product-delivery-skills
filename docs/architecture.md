@@ -1,113 +1,20 @@
 # 架构、调用与失败去向
 
-总入口管理工作上下文和决策，八个独立阶段 Skill 聚焦当前任务；专业 Skills 提供方法，工具执行动作，MCP 提供工具连接，其中 AOCI 是编码前置，其他连接按需选择。图中的箭头是 Agent 应遵循的路由规则，不是已经实现的自动调度 API。
+九个入口保留：总入口按目标选阶段，八个阶段入口处理当前对象。箭头表示 Agent 应遵守的交接规则，不是自动调度 API。文档默认 humanizer-zh，编码必须经过 AOCI。
 
-[横向流程图](assets/architecture-horizontal.svg) · [Mermaid 源文件](assets/architecture.mmd) · [详细入口卡片](assets/architecture.svg) · [完整流程](process.md)
+[横向图源 HTML](assets/architecture-horizontal.html) · [横向 SVG](assets/architecture-horizontal.svg) · [能力分工图源 HTML](assets/visual-routing.html) · [详细入口卡片](assets/architecture.svg) · [完整流程](process.md)
 
 ## 横向流程图
 
-![Product Delivery 横向流程、评审与 AOCI 编码规则](assets/architecture-horizontal.svg)
+![Product Delivery 横向总览](assets/architecture-horizontal.svg)
 
-每条流程从左向右读：A 规划与设计 → B 实现与交付 → C 上线后。D 是所有阶段写代码时都必须经过的 AOCI 路径，不是只有开发入口才使用的工具。各行通过“接 B / 接 C”续接，避免跨图长线遮住内容。
+只画七类工作、总入口和独立评审；每个阶段的失败细分见下方表格。总入口可直达已有依据支持的任意阶段，图中到需求的连线是从零开始的路径，不要求所有任务重走。虚线表示迭代反馈到受影响阶段，不是强制回到需求。
 
-实线表示推进，虚线表示阻塞或返工。图内列出独立入口名、动作与判断，专业依赖和工具名称放在下表，跨阶段返工见“评审失败回哪里”。单步或组合可以从已有依据支持的节点开始；图上的顺序不要求每次完整执行。
+## UI 与画图的分工
 
-GitHub 内嵌图会按页面宽度缩放；查看细节可打开上方横向 SVG 链接，再放大。原来的竖版入口卡片保留作详细查阅，不再作为默认流程图。
+![图表、网页 UI 与原型分别处理](assets/visual-routing.svg)
 
-<details>
-<summary>展开横向 Mermaid 图源预览</summary>
-
-```mermaid
----
-config:
-  theme: base
-  flowchart:
-    htmlLabels: false
-    nodeSpacing: 24
-    rankSpacing: 32
-    padding: 16
-    wrappingWidth: 300
-  themeVariables:
-    fontFamily: 'Microsoft YaHei, Arial, sans-serif'
-    fontSize: 18px
----
-flowchart LR
-  subgraph CODE["D · 跨阶段编码必经路径｜PoC、开发、测试代码、修复、迁移、CI 与运维脚本均适用"]
-    direction LR
-    AC["AOCI MCP 必需<br/>连接与索引就绪<br/>具备操作授权"] --> CTX["读取实时规则<br/>完整索引上下文<br/>核对实际源码"]
-    CTX --> IMPL["本次增量<br/>实现与测试<br/>代码评审"]
-    IMPL --> MAINT["文件稳定后<br/>维护受影响索引"]
-    MAINT --> VERIFY["分别验证<br/>代码测试<br/>索引终态"]
-    VERIFY --> DONE["交付增量与证据<br/>未对齐不算完成"]
-    AC -. "未就绪" .-> STOP["停止代码写入<br/>可继续只读分析<br/>或运行已有测试"]
-  end
-
-  subgraph RUN["C · 上线后｜承接 B；运营与运维并行，不等于自动启动子 Agent"]
-    direction LR
-    DEP["发布与交接<br/>按批准预案执行"] --> O["运营<br/>product-operations<br/>数据与使用效果<br/>支持与行动"]
-    DEP --> OPS["运维<br/>product-release<br/>监控、诊断、恢复"]
-    DEP -. "发布失败：按预案止损" .-> OPS
-    O --> G7{"G7<br/>运行与效果"}
-    OPS --> G7
-    G7 -- "证据充分" --> NEXT{"下一步"}
-    NEXT --> KEEP["持续运营 / 运维<br/>补数据、消除风险"]
-    NEXT --> ITER["迭代<br/>product-operations<br/>只重开受影响项<br/>返回 A / B / C"]
-    NEXT --> EXIT["迁移 / 下线<br/>计划与授权<br/>验证与回退窗口"]
-    G7 -. "证据或风险未清" .-> KEEP
-  end
-
-  subgraph BUILD["B · 实现与交付｜承接 A；每个编码增量都执行下方 D"]
-    direction LR
-    C["开发<br/>product-development<br/>计划与 TDD<br/>实现与联调"] --> G4{"G4<br/>代码评审"}
-    G4 -- "通过" --> T["测试<br/>product-testing<br/>功能 / 原型路径<br/>实际验证证据"]
-    T --> G5{"G5<br/>测试验收"}
-    G5 -- "通过" --> L["发布准备<br/>product-release<br/>制品 / 部署拓扑<br/>恢复演练"]
-    L --> G6{"G6<br/>就绪并获授权？"}
-    G6 -- "是" --> TOC["接 C · 发布与交接"]
-    G4 -. "列返工项" .-> C
-    G5 -. "补证据" .-> T
-    G6 -. "否，不发布" .-> L
-  end
-
-  subgraph PLAN["A · 规划与设计｜从左向右；评审通过才进入下一项"]
-    direction LR
-    N["需求<br/>product-requirements<br/>PRD 与范围<br/>流程 / 状态图"] --> G1{"G1<br/>需求评审"}
-    G1 -- "通过" --> P["产品设计<br/>product-design<br/>业务与分端体验<br/>线框 / 原型"]
-    P --> G2{"G2<br/>设计评审"}
-    G2 -- "通过" --> A["架构<br/>product-architecture<br/>选型与契约<br/>架构 / 时序图"]
-    A --> G3{"G3<br/>架构评审"}
-    G3 -- "通过" --> TOB["接 B · 开发"]
-    G1 -. "未通过" .-> N
-    G2 -. "体验问题" .-> P
-    G3 -. "方案不足" .-> A
-  end
-
-  subgraph ENTRY["入口｜1 个总入口 + 8 个独立阶段 Skill；按任务选择，不必从需求重新开始"]
-    direction LR
-    U["用户目标<br/>或已有材料"] --> R["总入口<br/>product-delivery<br/>范围、版本与授权"]
-    R --> E["检查资料与能力<br/>技能、工具和连接"]
-    E --> D{"是否就绪？"}
-    D -- "是" --> ROUTE["读取独立 Skill<br/>可直达任一阶段"]
-    ROUTE -. "只评审" .-> RV["分阶段评审<br/>product-review<br/>图稿 / 对象基线<br/>按对象选择 G1–G7"]
-    D -- "否" --> WAIT["列缺项，保留结果<br/>补齐后重新检查"]
-  end
-
-  classDef stage fill:#eaf1ff,stroke:#5573b8,color:#152642,stroke-width:1.5px
-  classDef gate fill:#fff3d6,stroke:#a97513,color:#41300e,stroke-width:1.5px
-  classDef shared fill:#e4f5ee,stroke:#358468,color:#123b2d,stroke-width:1.5px
-  classDef hold fill:#fff0ed,stroke:#ba6c59,color:#602b21
-  class N,P,A,C,T,L,O,OPS,ITER,EXIT stage
-  class D,G1,G2,G3,G4,G5,G6,G7,NEXT gate
-  class U,R,E,ROUTE,RV,TOB,TOC,DEP,KEEP,AC,CTX,IMPL,MAINT,VERIFY,DONE shared
-  class WAIT,STOP hold
-  style ENTRY fill:#f7f9fc,stroke:#c8d2df
-  style PLAN fill:#f7f9fc,stroke:#c8d2df
-  style BUILD fill:#f7f9fc,stroke:#c8d2df
-  style RUN fill:#f7f9fc,stroke:#c8d2df
-  style CODE fill:#f0f8f4,stroke:#9bc4ad
-```
-
-</details>
+图表统一用 diagram-design。UI/UX Pro Max 在本包只用于网页 UI；Figma MCP 仅按需处理设计画布与原型，不再作为图表绘制的后端。两张图采用维护者选择的 diagram-design 默认风格，HTML 是可编辑源。
 
 ## 每个入口调用什么
 
@@ -116,13 +23,13 @@ flowchart LR
 | 入口 | 主要 Skills | 专项 / 按需 | 工具与 MCP |
 |---|---|---|---|
 | 总入口 | product-delivery、humanizer-zh | 按当前对象选择专业技能 | 文件、Git、依赖检查；先核对当前宿主实际能力 |
-| 需求 requirements | product-discovery、product-manager-toolkit、product-strategist | experiment-designer、marketing-strategy-pmm、pricing-strategy | 资料、表格；可选 GitHub / 项目连接 |
-| 产品设计 design | ux-researcher-designer、product-manager-toolkit | Web：frontend-design；Apple：apple-hig-expert | 原型、设备；可选 Figma |
-| 架构 architecture | senior-architect、senior-security、senior-devops | 适用 senior-backend / senior-frontend；observability-designer | 官方资料、编译与基准；可选 GitHub / 只读云连接；写 PoC 必须 AOCI MCP |
+| 需求 requirements | product-discovery、product-manager-toolkit、product-strategist | experiment-designer、marketing-strategy-pmm、pricing-strategy | diagram-design 流程图；资料、表格；可选 GitHub / 项目连接 |
+| 产品设计 design | ux-researcher-designer、product-manager-toolkit | Web UI：ui-ux-pro-max；Web 实现设计：frontend-design；Apple：apple-hig-expert | 原型、设备；可选 Figma |
+| 架构 architecture | senior-architect、senior-security、senior-devops | 适用 senior-backend / senior-frontend；observability-designer | diagram-design 架构图；官方资料、编译与基准；可选 GitHub / 只读云连接；写 PoC 必须 AOCI MCP |
 | 开发 develop | writing-plans、test-driven-development、systematic-debugging | 按技术选 senior-backend / senior-frontend / vercel-react-native-skills；专项 senior-pm | Git、SDK、运行时；AOCI MCP 必需；可选 GitHub / Figma / Flutter |
 | 评审 review | 按对象选产品、UX、架构、安全、QA 或 DevOps 技能 | 代码：requesting-code-review、receiving-code-review；适用 mobile-release | 文档版本、diff、证据；可选 GitHub PR；获准写修复代码时必须 AOCI MCP |
 | 测试 test | webapp-testing、适用 senior-qa、senior-security、verification-before-completion | systematic-debugging | 测试框架、设备；可选 Playwright / Sentry；新增或修改测试代码必须 AOCI MCP |
-| 发布 / 运维 release / ops | senior-devops、senior-security、verification-before-completion | mobile-release、systematic-debugging、observability-designer、incident-commander | CI/CD、签名、分发、日志、备份；可选 GitHub / Sentry / 云连接；写脚本必须 AOCI MCP |
+| 发布 / 运维 release / ops | senior-devops、senior-security、verification-before-completion | mobile-release、systematic-debugging、observability-designer、incident-commander | diagram-design 部署恢复图；CI/CD、签名、分发、日志、备份；可选 GitHub / Sentry / 云连接；写脚本必须 AOCI MCP |
 | 运营 / 迭代 operate / iterate | product-analytics、product-strategist、product-manager-toolkit | experiment-designer、marketing-strategy-pmm、pricing-strategy、customer-success-manager、support-ops | BI、脱敏工单；可选已有分析 / CRM 连接；迭代按影响回到对应节点 |
 
 AOCI CLI 用于安装、初始化与校验，不能替代宿主通过 MCP 读取上下文和维护索引。AOCI 未就绪就停止代码写入；纯需求、设计文档、只读评审和运行已有测试不用为此初始化 AOCI。其他 MCP 按需使用，但依赖真实设备或环境的结果不能拿本地材料冒充。
@@ -133,14 +40,14 @@ AOCI CLI 用于安装、初始化与校验，不能替代宿主通过 MCP 读取
 
 | 检查点 | 不符合的情况 | 回到哪里 |
 |---|---|---|
-| G1 需求 | 问题依据、范围、规则或验收条件不足 | A · 需求，补齐后重审 G1 |
-| G2 设计 | 体验问题 / 需求变化 | 分别回 A · 产品设计 / 需求，重审受影响项 |
-| G3 架构 | 方案或 PoC 不足 / 约束不成立 / 交互需调整 | 分别回 A · 架构 / 需求 / 产品设计 |
-| G4 代码 | 实现或测试问题 / 架构变更 | 列 B · 开发返工项；方案变化先回 A · 架构并重开 G3 |
-| G5 测试验收 | 证据或环境缺失 / 功能缺陷 / 验收含糊 | 分别回 B · 测试 / 开发 / A · 需求 |
-| G6 发布 | 准备或授权不足 / 测试不足 / 功能或安全阻塞 | 分别留在 B · 发布准备 / 回测试 / 列开发返工；均不发布 |
-| 发布与交接 | 发布失败 | C · 运维，按批准预案止损、恢复并验证业务 |
-| G7 复盘 | 数据不足 / 运行风险未清 | 分别回 C · 运营 / 运维，补证据后复盘 |
+| G1 需求 | 问题依据、范围、规则或验收条件不足 | 需求，补齐后重审 G1 |
+| G2 设计 | 体验问题 / 需求变化 | 分别回 产品设计 / 需求，重审受影响项 |
+| G3 架构 | 方案或 PoC 不足 / 约束不成立 / 交互需调整 | 分别回 架构 / 需求 / 产品设计 |
+| G4 代码 | 实现或测试问题 / 架构变更 | 列 开发返工项；方案变化先回 架构并重开 G3 |
+| G5 测试验收 | 证据或环境缺失 / 功能缺陷 / 验收含糊 | 分别回 测试 / 开发 / 需求 |
+| G6 发布 | 准备或授权不足 / 测试不足 / 功能或安全阻塞 | 分别留在 发布准备 / 回测试 / 列开发返工；均不发布 |
+| 发布与交接 | 发布失败 | 运维，按批准预案止损、恢复并验证业务 |
+| G7 复盘 | 数据不足 / 运行风险未清 | 分别回 运营 / 运维，补证据后复盘 |
 | 迭代决策 | 需求、体验、架构、实现、验证、运营或运行发生变化 | 只回到对应节点，重开受影响的评审和验证，不重跑无关工作 |
 | 迁移 / 下线 | 停止或替换产品 | 迭代入口规划，发布与运维入口实施；通知、迁移、数据处理、撤权与停费按授权执行，保留验证与回退窗口 |
 
@@ -196,18 +103,21 @@ AOCI CLI 用于安装、初始化与校验，不能替代宿主通过 MCP 读取
 
 ## 图如何维护
 
-横向图源为 `assets/architecture.mmd`，本页嵌入的 Mermaid 与它保持一致。预渲染结果为 `assets/architecture-horizontal.svg`，节点保留独立入口名、短标题与动作，专业技能和跨阶段失败条件写在表格中。不要把长英文技能名重新塞进节点。
+当前默认图源是 `assets/architecture-horizontal.html` 和 `assets/visual-routing.html`，由 diagram-design 工作流编写；SVG 从 HTML 导出，不手改导出件。维护者已选择该技能默认风格。原 Mermaid 文件仅留作历史导入材料，不再用于默认渲染。
 
-用 Mermaid CLI 12.2.0 生成横向图：
+从实际安装的 diagram-design 目录运行（将图稿参数改为本仓库的绝对路径）：
 
 ```sh
-npx --yes --package @mermaid-js/mermaid-cli@12.2.0 mmdc -i docs/assets/architecture.mmd -o docs/assets/architecture-horizontal.svg -b white -c docs/assets/mermaid-config.json
+python scripts/self_check.py <图稿.html>
+python scripts/verify_geometry.py <图稿.html>
+python scripts/export_png.py <图稿.html> <临时预览.png> 1
+python scripts/export_svg.py <图稿.html> <交付.svg>
 ```
 
-命令需要 Node/npm 与渲染器浏览器环境，仅用于文档构建。生成后检查主流程从左向右、文字不裁切、箭头与标签不重叠，并核对本页嵌入图源。
+先处理校验结果，再打开预览核对文字、连线和留白。PNG 需要 Python Playwright 与兼容浏览器；SVG 导出使用技能自带脚本。自带脚本缺环境时说明缺项，不静默换回旧画图技能。
 
-原有详细入口卡片 `assets/architecture.svg` 仍由 `scripts/render_architecture.py` 生成，作为补充资料保留；卡片中的入口名随九入口版本同步，生成逻辑不变。普通用户安装 Skill 不需要运行图表构建命令。图表不证明模型行为或实际平台测试通过。
+详细入口卡片仍由本仓库 `scripts/render_architecture.py` 按数据生成，只是一份可缩放的信息表，不作为默认画图流程。卡片不依赖任何旧画图 Skill。当前两张主图按总览与分工拆分，长依赖清单、AOCI 完整顺序和失败分支放在本页表格，不因缩图而删除规则。
 
 ## 图表与原型能力
 
-图稿能力：需求 → 流程/状态图；设计 → 线框/原型；架构 → C4/ER/时序图；评审 → 图文与基线一致性；测试 → 实走原型；发布 → 拓扑/恢复图。Mermaid Diagrams、drawio、UI/UX Pro Max 和 Visual Explainer 按任务选择，不串行全调。Figma/draw.io MCP 需实际接通；缺权限改用本地材料，未渲染/未验证分别标注。详情见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
+图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；页面与交互原型按需用 Figma。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
