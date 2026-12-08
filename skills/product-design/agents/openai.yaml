@@ -1,4 +1,4 @@
 interface:
-  display_name: "调用链 · 产品设计"
+  display_name: "product-design · 产品设计"
   short_description: "编排产品设计；交互原型默认 huashu-design，明确要求时用 Figma"
   default_prompt: "通过调用链入口 $product-design 按这份需求做可交互原型，使用默认 huashu-design；先让我选设计方向，确认项目目录和编码前置，再实现并检查关键路径。"

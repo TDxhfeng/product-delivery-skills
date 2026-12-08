@@ -1,4 +1,4 @@
 interface:
-  display_name: "调用链 · 需求规划"
+  display_name: "product-requirements · 需求规划"
   short_description: "编排上游技能：梳理用户问题、第一版范围和验收条件，形成可评审的产品需求"
   default_prompt: "通过调用链入口 $product-requirements 把这个想法整理为第一版范围和验收条件，完成需求评审，不编码。"

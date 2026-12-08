@@ -1,4 +1,4 @@
 interface:
-  display_name: "调用链 · 开发实现"
+  display_name: "product-development · 开发实现"
   short_description: "编排上游技能：按确认方案实现增量，执行测试与代码评审并核验 AOCI 索引"
   default_prompt: "通过调用链入口 $product-development 只实现这一项已确认任务，先检查 AOCI，完成测试、代码评审和索引核验，不部署。"

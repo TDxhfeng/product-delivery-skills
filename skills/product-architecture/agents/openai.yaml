@@ -1,4 +1,4 @@
 interface:
-  display_name: "调用链 · 技术架构"
+  display_name: "product-architecture · 技术架构"
   short_description: "编排上游技能：比较语言与框架、接口数据和部署方案，验证风险并记录选型"
   default_prompt: "通过调用链入口 $product-architecture 比较这个产品适合的语言与部署方案，给选型依据和风险验证计划。"
