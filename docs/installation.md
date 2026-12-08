@@ -57,7 +57,7 @@ $product-delivery 我想做一个产品，思路是：……
 
 ## 编码工具 AOCI 的准备与项目接入
 
-AOCI-CODE 是 CLI/MCP，不在 33 个 Skill 的复制清单中。按 [AOCI 指南](../skills/product-delivery/references/aoci.md) 与 [接入锁文件](../skills/product-delivery/integrations.lock.json) 分开处理：
+AOCI-CODE 是 CLI/MCP，不在 34 个 Skill 的复制清单中。按 [AOCI 指南](../skills/product-delivery/references/aoci.md) 与 [接入锁文件](../skills/product-delivery/integrations.lock.json) 分开处理：
 
 1. 复用或下载匹配系统/架构的锁定版本，按官方流程核对校验和与二进制身份，报告实际验证级别。
 2. 没有产品项目目录或初始化授权时，只准备稳定路径的工具，报告“运行时已准备、项目待接入”，不初始化当前无关仓库。
@@ -146,4 +146,4 @@ Skill、工具链、外部连接分别检查：
 
 ## 图表与原型能力
 
-图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；页面与交互原型按需用 Figma。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
+图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；可交互原型默认 huashu-design；明确要求时切换 Figma。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

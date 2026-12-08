@@ -2,7 +2,7 @@
 
 已知任务直接调用对应阶段 Skill；不知道下一步、要组合或续接时用 `$product-delivery`。上游技能负责专业方法、触发和内部流程，本包只做调用链编排，不要求用户手动串起全部名称；[上游机制核对](upstream-trigger-audit.md)记录来源与边界。
 
-当前是 **1 个总入口 + 8 个独立阶段 Skill + 33 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 10 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
+当前是 **1 个总入口 + 8 个独立阶段 Skill + 34 个专业 Skill 依赖 + 1 项编码必需的 AOCI-CODE CLI/MCP 接入**。其中 10 个专业技能是专项候选，默认按任务选择。全量安装不等于每次全部调用。
 
 ## 本项目的九个入口
 
@@ -26,6 +26,7 @@
 
 | Skill | 负责什么 | 什么时候用 / 边界 | 安装筛选 | 类型 |
 |---|---|---|---|---|
+| [huashu-design](https://github.com/alchaincyf/huashu-design/blob/40db3790f842e0cba5898127e7f5b18c558b31aa/SKILL.md) | 可交互原型的默认上游 Skill | 先选设计方向，再实现和实际点击验证；明确要求时改用 Figma；不替代图表技能 | design / all | 默认原型候选 |
 | [humanizer-zh](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md) | 文档表达与事实保护 | 所有文档输出；不改代码、配置、数据和原始日志 | all / all | 文档必需 |
 | [writing-plans](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md) | 编写可执行实施计划 | 已确认范围后拆任务、依赖和验证步骤 | develop / all | 基础候选 |
 | [test-driven-development](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md) | 测试驱动实现 | 先失败测试，再实现与重构 | develop / all | 基础候选 |
@@ -100,4 +101,4 @@ $product-delivery 检查：使用 webapp-testing 验证这个测试环境的登�
 
 画图统一采用 [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)，MIT。2026-12-08 GitHub API 快照为 80,402 星；按维护者指定选用，不再叠加旧画图技能。固定提交与归档 SHA256 在注册表中，第三方许可随安装保留。
 
-UI/UX Pro Max 保留为网页 UI 专项，Figma 保留为可选 UI/原型画布；两者均不是这套流程的画图后端。图表 Skill 不自动接入任何 MCP，实际依赖及失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
+UI/UX Pro Max 保留为网页 UI 专项；可交互原型默认 huashu-design，明确要求时切换 Figma。它们均不替代 diagram-design 画流程与架构图。安装 Skill 不自动接入 MCP，实际依赖及失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

@@ -25,7 +25,7 @@ CORE_RESOURCES = ('references/common.md', 'references/stages.md', 'references/us
                   'references/operations.md', 'references/aoci.md', 'registry.lock.json',
                   'integrations.lock.json', 'assets/progress.md', 'scripts/dependencies.py')
 MAX_ARCHIVE = 128 * 1024 * 1024
-MAX_SKILL = 32 * 1024 * 1024
+MAX_SKILL = 64 * 1024 * 1024
 RECEIPT = '.product-delivery-receipt.json'
 
 

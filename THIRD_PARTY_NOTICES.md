@@ -27,6 +27,7 @@ README 的组织参考了 Superpowers、Humanizer-zh 和 Vercel Agent Skills 的
 
 ## 图表与原型依赖
 
+- [huashu-design](https://github.com/alchaincyf/huashu-design)：MIT；花叔 / alchaincyf。作为可交互原型的默认上游 Skill，保留原生触发、引用、脚本、三方向确认及授权范围内的经验复用。本仓库不重新发布其正文或素材；具体素材使用仍核对其来源与许可。
 - [diagram-design](https://github.com/cathrynlavery/diagram-design)：MIT；作者 Cathryn Lavery。用于图表绘制，安装时保留原文件和许可。
 - [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)：MIT。本包仅用于网页 UI 设计，不作为画图工具。
 - Figma 是可选 UI/原型画布，其服务条款与本项目 MIT 分开。

@@ -63,6 +63,34 @@ class InstallationTests(unittest.TestCase):
         self.assertIn('specialist', names(self.module.select_entries(registry, 'iterate', 'common', ['specialist'])))
         self.assertIn('specialist', names(self.module.select_entries(registry, 'all', 'common', [])))
 
+    def test_complete_skill_larger_than_32_mib_is_preserved(self):
+        """完整保留含资源的大技能，不能为通过旧上限而裁剪内容。"""
+        payload = b'x' * (40 * 1024 * 1024)
+        data = archive({'repo/SKILL.md': '---\nname: demo\n---\n',
+                        'repo/assets/media.bin': payload, 'repo/LICENSE': 'MIT\n'})
+        entry = dict(self.entry, path='.')
+        self.module.unpack_skill(data, entry, self.dest)
+        self.assertEqual((self.dest / 'assets/media.bin').read_bytes(), payload)
+        self.assertEqual((self.dest / '_upstream-license.txt').read_text(), 'MIT\n')
+
+    def test_skill_over_64_mib_is_rejected_before_writes(self):
+        """提高兼容容量后仍拒绝超限包，且不留下部分文件。"""
+        data = archive({'repo/SKILL.md': '---\nname: demo\n---\n',
+                        'repo/assets/media.bin': b'x' * (64 * 1024 * 1024), 'repo/LICENSE': 'MIT\n'})
+        with self.assertRaisesRegex(ValueError, 'Skill exceeds size limit'):
+            self.module.unpack_skill(data, dict(self.entry, path='.'), self.dest)
+        self.assertFalse(self.dest.exists())
+
+    def test_design_selects_default_interactive_prototype_skill(self):
+        """所有形态的设计安装包含默认原型技能，其他阶段不无故加载。"""
+        registry = json.loads((MODULE.parents[1] / 'registry.lock.json').read_text(encoding='utf-8'))
+        for platform in ('common', 'web', 'ios', 'android', 'harmonyos', 'desktop'):
+            with self.subTest(platform=platform):
+                selected = self.module.select_entries(registry, 'design', platform, [])
+                self.assertIn('huashu-design', {entry['name'] for entry in selected})
+        requirements = self.module.select_entries(registry, 'requirements', 'common', [])
+        self.assertNotIn('huashu-design', {entry['name'] for entry in requirements})
+
     def test_stage_baselines_and_object_review_selection(self):
         """设计和架构具备基础审查能力，按对象选评审不受阶段过滤。"""
         registry = json.loads((MODULE.parents[1] / 'registry.lock.json').read_text(encoding='utf-8'))

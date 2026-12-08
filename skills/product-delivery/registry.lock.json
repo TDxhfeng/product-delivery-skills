@@ -38,6 +38,12 @@
       "archive_sha256": "cd901068de04f69f4fc009c8e1c3a4b757c70396c7e4bcf583dc87ac7101c6ca",
       "stars": 159651
     },
+    "huashu-design": {
+      "repo": "alchaincyf/huashu-design",
+      "commit": "40db3790f842e0cba5898127e7f5b18c558b31aa",
+      "archive_sha256": "1382daa86a1f25e502a1f36e3ca36d9ace6a114ca37186ae39d51e79436f0e2d",
+      "stars": 31860
+    },
     "diagram-design": {
       "repo": "cathrynlavery/diagram-design",
       "commit": "1bb5245b95b6c61cc66e616e13005cb8ded7ad36",
@@ -493,6 +499,19 @@
         "web"
       ],
       "optional": true,
+      "license": "MIT",
+      "license_path": "LICENSE"
+    },
+    {
+      "name": "huashu-design",
+      "source": "huashu-design",
+      "path": ".",
+      "stages": [
+        "design"
+      ],
+      "platforms": [
+        "all"
+      ],
       "license": "MIT",
       "license_path": "LICENSE"
     },

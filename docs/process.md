@@ -70,7 +70,7 @@
 | 环节/入口 | 主导和补充 Skills | 工具与可选 MCP | 调用示例 |
 |---|---|---|---|
 | 01–05 / 需求 | product-discovery、product-manager-toolkit、product-strategist；专项 experiment-designer、marketing-strategy-pmm、pricing-strategy、senior-pm | 文件/检索/表格；可选 GitHub/已有项目连接 | `需求：先验证问题，再给第一版范围和需求评审` |
-| 06–07 / 产品设计 | ux-researcher-designer；Web 用 frontend-design，Apple 体验用 apple-hig-expert；业务用 product-manager-toolkit | 图/原型/浏览器/设备；可选 Figma | `产品设计：先做共同业务设计，再设计各本期形态` |
+| 06–07 / 产品设计 | 默认原型 huashu-design；ux-researcher-designer；Web 用 frontend-design，Apple 体验用 apple-hig-expert；业务用 product-manager-toolkit | 图/本地 HTML 原型/浏览器/设备；明确要求时用 Figma | `产品设计：先做共同业务设计，再设计各本期形态` |
 | 08–09 / 架构 | senior-architect、senior-security、senior-devops，适用工程技能；专项 observability-designer | 官方资料/契约/PoC/基准；可选 GitHub/只读云连接 | `架构：比较语言、框架、数据与部署方案，给 ADR 和评审` |
 | 10–11 / 开发 | writing-plans、test-driven-development、适用的 senior-backend / senior-frontend / vercel-react-native-skills、systematic-debugging、verification-before-completion；专项 senior-pm | Git/运行时/SDK/CI/测试；可选 GitHub/Figma/Flutter 连接 | `开发：按计划完成一个可验收增量，不跨范围` |
 | G1–G7 / 评审 | 按对象选择产品、设计、架构、QA、安全/DevOps；代码用 requesting-code-review、receiving-code-review | 版本化文档/diff/证据；可选 GitHub PR | `评审：固定版本，列问题、证据、等级和退回点` |
@@ -104,4 +104,4 @@
 
 ## 图表与原型能力
 
-图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；页面与交互原型按需用 Figma。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。
+图表绘制统一调用 diagram-design，覆盖需求流程、产品旅程、系统架构、时序/数据关系、部署恢复和复盘图。网页 UI 由 ui-ux-pro-max 配合 UX/产品技能处理；可交互原型默认调用 huashu-design，保留三方向确认和交互验证；明确要求用 Figma 时才切换。画图、UI、原型分别选择方法和验收证据，不相互替代。安装、校验、导出与失败回退见 [图表与原型](../skills/product-delivery/references/dependencies.md#图表与原型)。

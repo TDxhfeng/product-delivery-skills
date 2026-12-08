@@ -31,9 +31,9 @@
 | 跨次复用 | UI/UX Pro Max 的设计规范、diagram-design 的风格配置，以及上游已有进度/复盘记录，先读取再续用，不另建一套竞争状态 |
 | 插件 hook 与自动化 | 已有兼容配置不动；需要宿主支持和实际接入。单独复制 Skill 目录不代表插件级 hook 已启用，也不能声称自动学习 |
 
-本链有几项**明确适配**：文档默认经过 humanizer-zh；每次代码写入先检查 AOCI；图表统一交给 diagram-design；ui-ux-pro-max 在本链用于网页 UI。这些不是上游的原生限制。上游流程与用户授权或宿主限制冲突时，说明被阻塞的动作，不静默删掉原规则，也不借“自动化”扩大权限。
+本链有几项**明确适配**：文档默认经过 humanizer-zh；每次代码写入先检查 AOCI；图表统一交给 diagram-design；ui-ux-pro-max 在本链用于网页 UI；可交互原型默认 huashu-design，明确要求时切换 Figma。这些不是上游的原生限制。上游流程与用户授权或宿主限制冲突时，说明被阻塞的动作，不静默删掉原规则，也不借“自动化”扩大权限。
 
-当前清单含 33 项直接依赖，不等于安装了它们所有的后续技能和插件能力。[上游触发与机制核对](docs/upstream-trigger-audit.md)列出了固定来源、适用条件及已确认的安装边界。
+当前清单含 34 项直接依赖，不等于安装了它们所有的后续技能和插件能力。[上游触发与机制核对](docs/upstream-trigger-audit.md)列出了固定来源、适用条件及已确认的安装边界。
 
 ## 一张图看完整流程
 
@@ -389,7 +389,7 @@ $product-delivery 导出文档：把 [已确认文档] 整理为 [Markdown / Wor
 
 ### 到底有哪些 Skills？
 
-本项目包含 **1 个总入口 + 8 个独立阶段 Skill + 33 个已登记的专业 Skill 依赖**；其中 10 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。总入口与阶段入口共用规则，直接调用阶段也不会跳过 humanizer-zh、AOCI 或权限检查。
+本项目包含 **1 个总入口 + 8 个独立阶段 Skill + 34 个已登记的专业 Skill 依赖**；其中 10 个是按任务选用的专项依赖。另有编码必需的 **AOCI-CODE CLI/MCP**，不冒充普通 Skill。安装齐全不等于每次调用全部能力。总入口与阶段入口共用规则，直接调用阶段也不会跳过 humanizer-zh、AOCI 或权限检查。
 
 各入口的主要 Skills 已列在上方示例里，按工作对象选用即可。只有要检查具体来源、锁定版本或安装筛选时，才需要文末的依赖清单。
 
@@ -473,14 +473,15 @@ $product-delivery 为 [产品项目绝对路径] 准备 AOCI MCP。
 
 ## 画流程图、架构图和原型
 
-**画图用 diagram-design；网页 UI 用 UI/UX Pro Max；交互原型单独设计和验证。** 不需要增加入口，描述当前要做的事即可。
+**画图用 diagram-design；网页 UI 用 UI/UX Pro Max；可交互原型默认用 [huashu-design](https://github.com/alchaincyf/huashu-design)。** 不需要增加入口，描述当前要做的事即可。只有明确要求用 Figma 时，才为本次原型切换提供方。
 
 | 想做什么 | 直接这样说 | 背后使用 |
 |---|---|---|
 | 业务流程、泳道、状态图 | `$product-requirements 把这份需求画成横向流程图，包含失败和人工处理分支。` | 产品技能 + diagram-design |
 | 网页界面 | `$product-design 设计这份需求对应的网页 UI，先做布局、视觉和状态规范，不写代码。` | ux-researcher-designer + ui-ux-pro-max |
 | 手机或桌面体验 | `$product-design 设计本期手机端核心任务和状态，不直接套用网页布局。` | UX/产品技能 + 对应形态规范 |
-| 页面与交互原型 | `$product-design 在我授权的 Figma 文件中设计本期原型，检查交互路径，未验证部分单列。` | UX/产品技能；按需 Figma MCP |
+| 默认可交互原型 | `$product-design 按这份需求做可点击原型，先给方向让我选，再实现并验证关键点击路径，文件放在 [项目目录]。` | huashu-design；UX/产品技能提供业务依据 |
+| 指定 Figma 原型 | `$product-design 这次使用 Figma，在我授权的 [文件链接] 中做可点击原型，先检查实际工具能力。` | Figma MCP；不自动改全局默认 |
 | 架构、时序、数据关系图 | `$product-architecture 从当前代码画系统总览和登录时序，保留图源，未知关系单独标注。` | senior-architect + diagram-design |
 | 方案对比图 | `$product-architecture 把两种部署方案画成对比图，说明变化，不部署。` | senior-architect + diagram-design |
 | 图稿评审 | `$product-review 对照这版需求和架构评审这些图，检查遗漏、矛盾和异常分支，不改图。` | 对应专业技能 + 图源与基线 |
@@ -505,7 +506,50 @@ $product-delivery 检查画图环境，安装缺少的 diagram-design。
 
 新项目首次出图会确认使用默认风格还是已有品牌。图稿通常交付可编辑 HTML / 内联 SVG；需要 PNG、SVG 或 PDF 时明确格式。缺少视觉检查环境会标“未视觉验证”，不会把脚本通过当成图已看过。
 
-Figma 只是可选 UI/原型画布，不是画流程图的前提。静态流程图、页面设计稿、可点击原型和真实产品是不同交付；涉及原型代码仍须先满足 AOCI。图表说明、设计文档和评审报告默认 humanizer-zh，不必重复点名。维护细节见 [图表与原型接入](skills/product-delivery/references/dependencies.md#图表与原型)。
+### 可点击原型怎么用
+
+全量安装已包含 huashu-design；已有调用链、只需补装原型技能时，在仓库目录执行（默认保留已有同名内容）：
+
+```sh
+python skills/product-delivery/scripts/dependencies.py install --skill huashu-design --dest "$HOME/.codex/skills"
+python skills/product-delivery/scripts/dependencies.py install --skill huashu-design --dest "$HOME/.codex/skills" --apply
+```
+
+第一条预览，第二条安装；其他宿主改为实际技能目录。安装器同时检查必需的 humanizer-zh，已有无收据版本会保留并提示核对。这里安装的是 Skill 与自带资源；Python、浏览器等运行依赖按任务检查，不安装 Figma 或修改 MCP。
+
+```text
+$product-design 做这个 App 的可交互原型，能切换页面、返回、打开弹层；先让我选设计方向，文件放在 [项目目录]。
+$product-delivery 组合：按现有需求做网页交互原型，再检查关键路径，只做到原型验收。
+$product-design 这次使用 Figma，在 [文件链接] 中做原型，不改默认工具。
+$product-testing 只检查 [原型文件或链接] 的页面跳转、返回和弹层关闭，不修改。
+```
+
+- **不指定工具**：调用 huashu-design，交付可在浏览器中操作的 HTML 与必要资源、打开方式和检查结果；不是只给一张图片。App 原型不等于原生 App 工程。
+- **先选方向**：保留上游的六个候选、三个设计方向及用户选择环节，不跳过直接定稿。继续已选方向或用户明确要求跳过时，按上游允许的例外处理。
+- **指定 Figma**：“用 Figma”“使用 figema”“用菲格玛”都可表达本次切换；要求编辑指定 Figma 文件也走该路径。“不用 Figma”或引用中的关键词不触发。需有支持相应操作的 MCP 与文件权限；缺能力先说明，不假装已经接通或已创建原型。
+- **只要方案**：明确“不编码、只做交互说明”时，不生成 HTML/JS，也不声称交付了可点击原型。实现原型代码仍须先满足 AOCI。
+- **保留原技能机制**：读取 huashu-design 原始规则、形态引用、能力探测和已有偏好/经验；写入长期记忆须有明确授权，安装本身不代表开启自动学习、hook 或升级。
+
+### 原型不是生成文件就结束
+
+要求“做可交互原型”且没有另设停止点时，入口会按下面的规则衔接；不必逐个报出上游 Skill 名称：
+
+| 顺序 | 调用链入口与能力 | 怎么判断完成 |
+|---|---|---|
+| ① 制作 | product-design → huashu-design；明确指定时用 Figma | 先确认设计方向，再交付可访问的原型、版本和交互清单 |
+| ② 操作验证 | product-testing → 适用 webapp-testing + 浏览器/已有 Playwright | 真正操作主要任务、跳转、返回、取消和适用异常，逐项留证据；不只截图 |
+| ③ 设计评审 | product-review → UX/产品技能及对应形态规范 | 对照同版本需求、原型和操作证据做 G2；无独立评审者标自审 |
+
+点不动、跳错或状态异常，回设计修复并复测；业务规则有问题，回需求。关键证据缺失不放行。**生成完成、操作通过、设计评审通过分别记录**，均不代表真实产品已开发或验收。这里是 Agent 应执行的调用规则，不保证所有宿主都已实测自动衔接。
+
+```text
+$product-delivery 组合：按这份需求制作可交互原型 → 实际操作验证 → G2 设计评审。
+使用默认工具，目录是 [项目目录]；允许修复本次原型问题并复测，只做到原型验收，不开发正式产品。
+```
+
+只要某一部分，也可以单独用 `$product-design`、`$product-testing` 或 `$product-review`。明确“只方案、只方向、只测试、只评审、不修改”时，以你的范围为准；返工建议不自动变成修改授权。
+
+Figma 不是默认原型或画流程图的前提。图表、页面设计稿、可点击原型和真实产品分别验证；文档与评审报告默认 humanizer-zh，不必重复点名。维护者可查看[接入规则](skills/product-delivery/references/dependencies.md#ui-与原型接入)。
 
 ## 常见问题
 
