@@ -69,6 +69,16 @@ $product-development 完成这个可验收增量，每步检查 AOCI，做测试
 
 工程按技术选 senior-backend / senior-frontend / vercel-react-native-skills；多人依赖按需 senior-pm。
 
+需要远端交接时，当前入口调度 [代码托管交付子链](../skills/product-delivery/references/repository-handoff.md)：核对目标 → 分别探测 Git 与托管连接 → 专用 MCP 不可用且网页可达时转 Playwright MCP（优先无头）→ 提交/草稿 PR 或 MR → 回读分支、SHA 与 diff。适用 GitHub/GitLab 及内网；只本地开发或只评审不自动上传，不自动合并。仅网页可写时先判断能否完整提交，缺网络/登录/权限则暂停。
+
+<a id="repository-handoff"></a>
+
+### 开发环节内部：代码托管交付子链
+
+[![代码托管交付子链](assets/repository-handoff.svg)](assets/repository-handoff.svg)
+
+[可编辑图源](assets/repository-handoff.html)。这是开发/评审中按条件调度的子链，不增加生命周期阶段。
+
 AOCI 细链：发现真实工具 → `aoci_rules` → 完整消费 `aoci_overview` → 按需 `aoci_get_entries` / `aoci_search` → 核对源码 → 编码与 G4 → `aoci_maintain` → 按返回要求 `aoci_update_entry` → 索引终态和代码测试分别核验。工具参数、确认与批次遵循实时 Guide，不能伪造收据。
 
 <a id="testing"></a>

@@ -101,15 +101,39 @@ AOCI-CODE 是 CLI/MCP，当前上游没有 SKILL.md，不由本文件的 Skill �
 
 | MCP | 使用阶段 | 接入方式与缺项处理 |
 |---|---|---|
-| [GitHub 官方 MCP](https://github.com/github/github-mcp-server) | 需求、开发、评审、测试、发布、迭代 | 宿主插件或远程端点 `https://api.githubcopilot.com/mcp/`；按客户端支持的认证流程授权最小仓库范围。没有连接可用 Git/已登录 GitHub CLI。不得从文件中搜集凭证 |
+| [GitHub 官方 MCP](https://github.com/github/github-mcp-server) / 已批准的 GitLab 托管连接 | 需求、开发、评审、测试、发布、迭代 | 核对真实实例、账号与权限，不把公网 GitHub 端点套到内网。已有授权 CLI 可复用；专用 MCP 不可用而网页可达时，按代码托管交付子链回退浏览器。不得从文件中搜集凭证 |
 | [Figma 官方 MCP](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) | 设计、架构、开发、评审 | 宿主插件或 `https://mcp.figma.com/mcp`；用户登录，确认可读/可写范围。无权限时使用导出材料或本地原型，不承诺能写画布 |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 网页设计验证、测试 | 有 Node/npm 后注册 stdio 命令 `npx -y @playwright/mcp@0.0.86`；这是 2026-12-06 查询到的版本，升级需复核。浏览器单独检查；无 MCP 时用项目 Playwright 测试或宿主浏览器工具 |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 网页设计验证、测试、GitHub/GitLab 代码托管网页回退 | 固定版本 `@playwright/mcp@0.0.86`，Node >=20；2026-12-08 核对 npm 元数据。托管子链优先 `--headless`；浏览器、内网访问、登录与写权限单独检查。注册方法见下节；不把 CLI Skill 安装当 MCP 已连接 |
 | [Dart/Flutter 官方工具](https://docs.flutter.dev/ai/get-started) | Flutter 架构、开发、测试 | 先安装兼容 SDK，再按官方指南接入当前宿主的插件/MCP；能力随 SDK 与插件版本变化。不适用原生安卓、iOS 或鸿蒙项目 |
 | [Sentry MCP](https://mcp.sentry.dev/) | 测试后的问题分析、迭代 | 按官方远程接入与 OAuth 流程连接；默认查询脱敏问题和版本。不需要它时不安装，可使用用户导出的脱敏日志 |
 
 通用接入步骤：发现宿主支持的连接方式 → 列出服务和权限 → 经用户同意注册 → 用户完成认证 → 列出工具 → 进行一次最小只读检查。没有此宿主的接入能力时给用户步骤，不自行修改全局配置。
 
 不自动启用公开数据库、任意 Shell MCP 或可访问整机文件的服务器。浏览器服务只访问当前任务允许的网站与测试环境，不能用真实付款或通知验证功能。
+
+### 代码托管浏览器回退的准备
+
+先读 [代码托管交付子链](repository-handoff.md)，明确本次仓库与所需动作。下面是接入步骤，不会随 `install-pack` 自动执行：
+
+1. 发现宿主已有 Playwright MCP 或要求使用的专用浏览器工具；兼容连接直接复用。只有缺连接且确需网页回退时，才按明确安装/配置授权准备，不重复注册或覆盖已有会话。
+2. 核对 Node/npm 与浏览器环境。固定 MCP 包的 Node 要求为 >=20；版本和包完整性信息见 `integrations.lock.json`。缺依赖按官方方式或公司批准的镜像安装，浏览器组件另行检查，不全局升级无关工具。
+3. 对支持 `mcpServers` 配置格式的宿主，以下仅是待注册片段；其他宿主按真实格式转换。只在用户确认的配置范围内注册，优先本机 stdio，不开放公网监听。
+
+   ```json
+   {
+     "mcpServers": {
+       "playwright": {
+         "command": "npx",
+         "args": ["-y", "@playwright/mcp@0.0.86", "--headless"]
+       }
+     }
+   }
+   ```
+
+4. 注册后重新发现服务与工具，读取实时 schema，先用目标仓库做一次获准的只读导航和快照。工具列表可能随版本变化，不凭配置文件声称连接成功。网页可读后另核对账号的分支/提交/请求权限，再处理写入。
+5. 浏览器进程必须处于能访问目标内网的环境；远程 MCP、容器和用户桌面不共享网络或登录状态。企业代理、证书、VPN、登录与 MFA 交由已批准方式处理；无头不能完成时暂停，按宿主接管能力请用户协助，不复制凭证或绕过验证。
+
+`playwright` Skill 常用的是 Playwright CLI；`@playwright/test` 是测试框架；这里注册的是 **`@playwright/mcp` 服务**。三者分别核验。原生 `--headless` 和会话配置见 [Playwright MCP 官方说明](https://github.com/microsoft/playwright-mcp)；固定版本要求见 [npm 元数据](https://registry.npmjs.org/@playwright/mcp/0.0.86)。
 
 ## 工具缺失
 

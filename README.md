@@ -72,6 +72,27 @@ $product-design 按这份需求给交互方案，不编码。先用上游适用�
 
 维护者可查看[规则与图源](docs/architecture.md)及[实际验证边界](docs/architecture-validation.md)，日常使用继续看下方安装和示例即可。
 
+## 内网仓库与 PR/MR 交付
+
+不限定公网 GitHub。开发阶段可调度 **代码托管交付子链**，处理 GitHub、GitHub Enterprise、GitLab 和内网实例；它是既有入口中的工作环节，不新增一个命令。
+
+**确认目标与权限 → 探测 Git/托管连接 → 必要时转浏览器 → 提交或发起请求 → 回读证据。**
+
+- **代码传输**：优先本机 Git 提交、推送工作分支。
+- **托管操作**：专用 MCP 可用就按权限使用；MCP 不可用但网页实际可达时，默认转 Playwright MCP 操作网页，优先无头。创建分支、草稿 PR/MR 后回读结果，不自动合并。
+- **只有网页可写**：检查网页编辑/上传是否能完整表达本次改动；网页新提交不等于原样推送本地历史。不能完整核对的改动停下来说明，不偷偷漏文件。
+- **内网或登录受阻**：用户浏览器能打开，不代表自动化浏览器的网络或登录也可用。VPN、企业证书、SSO/MFA 等问题先反馈，必要时交还用户处理，不绕过限制或迁到公网。
+
+```text
+$product-development 把已完成的改动推送到公司的 GitLab 工作分支，并创建草稿 MR，目标分支是 develop，不合并。仓库是 [地址]；专用 MCP 不可用时，用 Playwright MCP 无头访问网页处理。网络或登录受阻就停下来告诉我。
+
+$product-development 已有远端分支，只创建草稿 PR/MR，不改代码、不重新提交；先核对源分支、目标分支和是否已有请求。
+```
+
+交付会区分“本地已提交”“远端分支已验证”“PR/MR 已创建”，给出 SHA、请求链接和未完成项。缺 Playwright MCP 时先发现宿主能力并按授权准备；仅安装本包不代表 MCP 已连接或内网可访问。步骤与安装边界见 [代码托管交付子链](skills/product-delivery/references/repository-handoff.md)。
+
+[查看这条子链的小图](docs/stage-call-chains.md#repository-handoff)。
+
 ## 安装
 
 需要 Git、Python 3.10+，以及能读取 `SKILL.md`、操作文件和运行命令的 Agent。以下安装器默认不覆盖已有内容，不安装 SDK，也不替你授权外部账号。

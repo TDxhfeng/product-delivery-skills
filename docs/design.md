@@ -12,6 +12,7 @@
 | `skills/product-*/SKILL.md` 与 `agents/openai.yaml` | 八个阶段的独立名称、描述、示例和 UI 入口 |
 | `skills/product-delivery/references/common.md` | 九个入口共用的范围、文档、AOCI、授权与证据规则 |
 | `skills/product-delivery/references/reuse.md` | 上游方法/案例优先、适用性检查、补缺推断和未来案例收录 |
+| `skills/product-delivery/references/repository-handoff.md` | 开发/评审中的代码托管交付子链，探测 Git/MCP/浏览器并核验分支与 PR/MR |
 | `skills/product-delivery/entrypoints.json` | 九个本项目入口的安装清单，不混入第三方注册表 |
 | `skills/product-delivery/references/stages.md` | 八阶段的输入、Skills、工具、MCP、输出和验收 |
 | `skills/product-delivery/references/platforms.md` | 产品形态规划、分端设计、工具链与验证边界 |

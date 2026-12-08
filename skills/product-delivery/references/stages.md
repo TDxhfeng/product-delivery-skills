@@ -24,7 +24,7 @@
 
 **Skills**：product-discovery 主导验证；product-manager-toolkit 负责 PRD 和优先级；product-strategist 处理方向。专项 experiment-designer 用于验证实验，marketing-strategy-pmm 用于定位，pricing-strategy 仅用于适用的 SaaS 定价，senior-pm 用于多工作流资源规划。
 
-**工具/MCP**：授权资料检索、Markdown、表格；可选 GitHub/已有项目管理连接记录需求。对外邀约和上传客户资料需授权。
+**工具/MCP**：授权资料检索、Markdown、表格；可选 GitHub/GitLab 或已有项目管理连接记录需求。对外邀约和上传客户资料需授权。
 
 **交付与通过**：简报、证据/假设、范围/路线图、PRD、G1 记录，可合并一份文件。本期范围与非目标已确认，验收可检查，关键风险有验证安排。否则退回研究、范围或具体需求。
 
@@ -67,7 +67,7 @@
 
 **Skills**：senior-architect 主导；senior-backend / senior-frontend 按适用技术参与；senior-security 查风险；senior-devops 提前设计交付恢复；专项 observability-designer 设计 SLI/SLO 和告警。
 
-**工具/MCP**：官方文档、ADR、图、契约/schema、PoC 编译器/基准测试；可选 GitHub、只读云/监控连接。现行 SDK 和政策须核对官方版本。
+**工具/MCP**：官方文档、ADR、图、契约/schema、PoC 编译器/基准测试；可选实际代码托管、只读云/监控连接。现行 SDK 和政策须核对官方版本。
 
 **交付与通过**：架构、ADR、契约/数据设计、风险与 PoC、部署恢复方案、G3。关键选择有依据、风险可控、环境可用、成本可接受，才能进入对应开发。
 
@@ -89,7 +89,7 @@
 
 **Skills**：writing-plans → test-driven-development；适用时 senior-backend、senior-frontend、vercel-react-native-skills；失败用 systematic-debugging；评审用 requesting-code-review / receiving-code-review；交付前 verification-before-completion。专项 senior-pm 处理真实多人依赖。
 
-**工具/MCP**：编辑器、终端、Git、编译器/SDK、包管理器、测试框架、隔离数据库；可选 GitHub、Figma、适用 Dart/Flutter 连接。子 Agent 只在宿主与任务授权允许时使用。
+**工具/MCP**：编辑器、终端、Git、编译器/SDK、包管理器、测试框架、隔离数据库；可选 GitHub/GitLab、Figma、适用 Dart/Flutter 连接；授权的分支推送与 PR/MR 调度 [代码托管交付子链](repository-handoff.md)，专用 MCP 不可用但网页可达时转 Playwright MCP 无头回退。子 Agent 只在宿主与任务授权允许时使用。
 
 **交付与通过**：可运行增量、测试、迁移说明、G4。验收满足且可复现，阻塞评审项关闭。失败回代码、契约或设计；编译成功不等于验收。
 
@@ -107,7 +107,7 @@ G1 在需求后立即进行；G2 设计和 G3 架构在相关开发前；G4 随�
 
 **依赖选择**：评审先识别对象，再按名称选择所需专家；`--stage review` 只是通用/代码评审基础集合，不能据此声称具备需求或架构主审能力。具体命令见 [按对象准备评审](dependencies.md#按对象准备评审)。
 
-**工具/MCP**：版本化文档、Git diff、测试证据、设计材料；可选 GitHub PR。审查不默认修改、合并或向外发布意见。
+**工具/MCP**：版本化文档、Git diff、测试证据、设计材料；可选 GitHub PR / GitLab MR；读取与授权交接复用 [代码托管交付子链](repository-handoff.md)。审查不默认修改、合并或向外发布意见。
 
 **交付与通过**：问题、证据、严重度、影响、建议、负责人、结论。无阻塞项；有条件通过列非阻塞遗留、截止点和接受者。自审标自审，不冒充独立审查。
 

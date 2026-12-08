@@ -62,6 +62,37 @@
         "use_figma"
       ],
       "note": "Optional UI design/prototype canvas, not the diagram workflow. Actual permissions and tools determine editing and interaction support; no automatic login or upload."
+    },
+    "playwright": {
+      "kind": "local-stdio-mcp",
+      "required_when": "optional-browser-work-or-repository-handoff-fallback",
+      "repo": "microsoft/playwright-mcp",
+      "package": "@playwright/mcp",
+      "version": "0.0.86",
+      "license": "Apache-2.0",
+      "node_requirement": ">=20",
+      "checked_at": "2026-12-08",
+      "package_metadata": "https://registry.npmjs.org/@playwright/mcp/0.0.86",
+      "package_integrity": "sha512-4SL9OSINmik3+EObCYJIxH8BkhcqqGU6CM8XIgztW015iBVR9WR6Q0xF180Ery+xuEVyyK5r6nC2bOg3zjgCoA==",
+      "documentation": "https://github.com/microsoft/playwright-mcp",
+      "launch": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@0.0.86",
+          "--headless"
+        ]
+      },
+      "tools_to_discover": [
+        "browser_navigate",
+        "browser_snapshot",
+        "browser_click",
+        "browser_fill_form",
+        "browser_file_upload"
+      ],
+      "verification": "Discover real MCP tools; read-only navigation and snapshot on an authorized target, then independently verify identity and action permissions. Registration is not proof of connectivity.",
+      "install_scope": "Explicitly authorized host configuration only; reuse compatible connections; no automatic registration, login, credential extraction or public listener",
+      "note": "Headless preferred for repository handoff, not guaranteed to share the user browser network or session; respect host browser-tool requirements."
     }
   }
 }

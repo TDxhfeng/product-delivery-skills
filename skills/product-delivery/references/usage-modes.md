@@ -44,7 +44,7 @@
 | 外部动作 | 条件与工具 | 不满足时 |
 |---|---|---|
 | 每个代码写入增量 | 必需 AOCI MCP：rules → 完整 overview → 相关 entries/search → 核对源码；结束 maintain → 按返回要求 update_entry → 验证 | 停止写代码，报告运行时/连接/索引缺项；不以 CLI 自检替代读取 |
-| Issue、PR、仓库信息或发布状态 | 按需 GitHub MCP；已有授权 CLI 也可用 | 本地文件可继续；不能据本地状态声称远程已完成 |
+| Issue、PR/MR、仓库信息或发布状态 | 按需实际 GitHub/GitLab 托管连接或已授权 CLI；提交与请求调度 [代码托管交付子链](repository-handoff.md) | 专用连接不可用但网页可达时，默认探测 Playwright MCP 无头网页回退；网络/登录/权限不足则暂停远端动作，本地工作可继续 |
 | 读取/编辑设计稿、原型画布 | 按需 Figma MCP，检查实际可用工具与文件权限 | 用已有设计材料；不能伪造画布写入或原型交互 |
 | 网页真实交互与回归 | 按需浏览器 / Playwright MCP，遵守宿主浏览器工具限制 | 缺环境标未测；静态审查不代替浏览器结果 |
 | Flutter 工程的运行/诊断 | 按需 Dart/Flutter MCP，且项目确为该技术栈 | 使用已授权 SDK/CLI；不用于原生 iOS、Android 或鸿蒙的替代证明 |

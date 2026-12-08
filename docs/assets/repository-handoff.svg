@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1024" role="img" aria-labelledby="repository-handoff-title repository-handoff-desc" id="repository-handoff-root"><title id="repository-handoff-title">代码托管交付子链</title><desc id="repository-handoff-desc">由开发或评审入口按授权调度，检查 Git 和托管连接，必要时回退无头浏览器，执行交接并回读证据；失败暂停。</desc><defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #repository-handoff-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
+      #repository-handoff-root .diagram-container { overflow-x:auto }
+      #repository-handoff-root text { fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif }
+      #repository-handoff-root .title { font-size:36px;font-weight:600 }
+      #repository-handoff-root .subtitle { font-size:23px }
+      #repository-handoff-root .heading { font-size:24px;font-weight:600 }
+      #repository-handoff-root .body { font-size:20px }
+      #repository-handoff-root .skill { font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace }
+      #repository-handoff-root .slot { font-size:16px;fill:#4f5d75 }
+      #repository-handoff-root .note { font-size:18px;fill:#4f5d75 }
+      #repository-handoff-root .branch { font-size:19px;font-weight:600 }
+      #repository-handoff-root .gate { font-size:20px;text-anchor:middle;font-weight:600 }
+      @media print {
+#repository-handoff-root .diagram-container { overflow-x:visible }
+}</style><marker id="repository-handoff-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs><rect x="0" y="0" width="1680" height="1024" fill="#f5f5f5"/>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#repository-handoff-arrow)"/>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="40" y="60" class="title">代码托管交付子链 · GitHub / GitLab / 内网</text>
+<text x="40" y="104" class="subtitle">调用方：product-development；product-review 按授权复用。不是第十个入口。</text>
+<text x="40" y="144" class="body">输入：仓库与实例、动作授权、源/目标分支、变更版本与测试依据。只读范围不进入提交。</text>
+<text x="60" y="224" class="heading">H1 固定目标与授权</text>
+<text x="60" y="252" class="slot">调用的 Skill / 工具 / MCP</text>
+<text x="60" y="278" class="skill">Git / 项目规则</text>
+<text x="60" y="300" class="skill">当前任务与上游适用方法</text>
+<text x="60" y="350" class="slot">动作 / 检查</text>
+<text x="60" y="376" class="body">实例 / 仓库 / 账号 / 分支</text>
+<text x="60" y="398" class="body">核对变更、动作与停止点</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">唯一目标、范围与基线</text>
+<text x="60" y="478" class="body">已有分支/请求、允许的操作</text>
+<text x="476" y="224" class="heading">H2 分别探测通道</text>
+<text x="476" y="252" class="slot">调用的 Skill / 工具 / MCP</text>
+<text x="476" y="278" class="skill">Git / 托管 MCP / 浏览器</text>
+<text x="476" y="300" class="skill">真实工具 schema 与权限</text>
+<text x="476" y="350" class="slot">动作 / 检查</text>
+<text x="476" y="376" class="body">Git 传输、API、网页分开查</text>
+<text x="476" y="398" class="body">MCP 不可用 → 查网页回退</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">每项动作实际可用的通道</text>
+<text x="476" y="478" class="body">无头优先；登录不足待人工</text>
+<text x="892" y="224" class="heading">H3 执行授权交接</text>
+<text x="892" y="252" class="slot">调用的 Skill / 工具 / MCP</text>
+<text x="892" y="278" class="skill">Git / Playwright MCP</text>
+<text x="892" y="300" class="skill">托管连接可用则按权限用</text>
+<text x="892" y="350" class="slot">动作 / 检查</text>
+<text x="892" y="376" class="body">Git 推送；网页建分支/请求</text>
+<text x="892" y="398" class="body">网页提交须完整核对变更</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">远端分支与 SHA、草稿链接</text>
+<text x="892" y="478" class="body">已有请求复用；不自动合并</text>
+<text x="1308" y="224" class="heading">H4 回读并交还入口</text>
+<text x="1308" y="252" class="slot">调用的 Skill / 工具 / MCP</text>
+<text x="1308" y="278" class="skill">托管连接 / 浏览器 / Git</text>
+<text x="1308" y="300" class="skill">按实际可用通道核验</text>
+<text x="1308" y="350" class="slot">动作 / 检查</text>
+<text x="1308" y="376" class="body">重新读分支、diff、源/目标</text>
+<text x="1308" y="398" class="body">核对 SHA、草稿与检查状态</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">已验证节点、链接与证据</text>
+<text x="1308" y="478" class="body">超时先查结果，不重复提交</text>
+<text x="840" y="602" class="gate">远端结果已核验？</text>
+<text x="840" y="626" class="gate">且在本次授权范围内</text>
+<text x="444" y="586" class="branch">否 / 待人工</text>
+<text x="1060" y="586" class="branch">是 / 返回调用方</text>
+<text x="60" y="732" class="heading">暂停受阻节点，保留本地成果</text>
+<text x="60" y="770" class="body">网络 / SSO / 权限 / 能力不足 → 报告缺项；不绕过限制。</text>
+<text x="60" y="800" class="body">结果未知先回读；继续时只补缺失动作，不重复创建请求。</text>
+<text x="940" y="732" class="heading">交还真实状态与证据</text>
+<text x="940" y="770" class="body">区分本地提交、远端分支、PR/MR 创建；附 SHA 与链接。</text>
+<text x="940" y="800" class="body">默认草稿；不自动合并或发布；按原入口的停止点结束。</text>
+<text x="40" y="876" class="note">只有网页可写：先核对能否完整表达改动；网页新提交不等于推送本地历史，旧测试不自动覆盖新 SHA。</text>
+<text x="40" y="918" class="note">用户浏览器能访问 ≠ 自动化会话可访问或已登录；无头受阻时按宿主规则请用户接管。</text>
+<text x="40" y="952" class="note">上游方法优先；网页若修改产品代码仍先满足 AOCI。只给已有分支建请求，不要求重新编码或初始化索引。</text>
+<text x="40" y="988" class="note">连线是授权范围内的步骤，不证明内网已实测。详细分流见 references/repository-handoff.md。</text>
+</svg>

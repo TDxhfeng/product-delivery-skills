@@ -16,6 +16,8 @@ description: Skills/MCP 调用链入口；按已确认需求、设计与架构�
 
 ## 本阶段执行
 
+- 用户要求提交分支、推送或 PR/MR 时，调度核心 `references/repository-handoff.md` 的代码托管交付子链；按授权分别处理 Git 传输和托管操作。GitHub/GitLab 专用连接不可用但网页可达时，优先 Playwright MCP 无头网页回退，回读分支、SHA、diff 与草稿请求。只开发或只本地提交不自动推送。
+
 - 只补本次对象、版本、范围、预期及必要上游依据；已确认的信息不重问。
 - 主要专业能力：writing-plans、test-driven-development、适用工程技能、systematic-debugging、代码评审技能、verification-before-completion。读取真实 SKILL.md 及本次必需引用，保留原生触发、主动检查与必要后续转交；缺依赖按核心 `references/dependencies.md` 处理。
 - 计划、实际代码、测试、G4、索引状态与运行方式。写脚手架、CI、测试和业务代码之前都须 AOCI 就绪；测试通过不替代索引对齐。

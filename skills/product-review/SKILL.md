@@ -16,6 +16,8 @@ description: Skills/MCP 调用链入口；独立评审产品需求、设计、�
 
 ## 本阶段执行
 
+- 需要读取线上 diff 或用户明确要求 PR/MR 交接时，复用核心 `references/repository-handoff.md` 子链；支持 GitHub/GitLab 与内网网页回退。只评审保持只读，发起草稿或发布评论需对应授权，不自动合并。
+
 - 只补本次对象、版本、范围、预期及必要上游依据；已确认的信息不重问。
 - 主要专业能力：按对象选择产品、UX、架构、安全或 QA 技能；代码用 requesting-code-review、receiving-code-review。读取真实 SKILL.md 及本次必需引用，保留原生触发、主动检查与必要后续转交；缺依赖按核心 `references/dependencies.md` 处理。
 - G1–G7 中当前对象的结论、问题证据、严重度和返工点。没有独立评审者标自审；报告返工方向不等于授权修改、合并或发布。

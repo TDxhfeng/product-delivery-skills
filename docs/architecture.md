@@ -8,6 +8,8 @@
 
 每个节点按 [上游优先规则](../skills/product-delivery/references/reuse.md) 选依据：原生流程与适用案例/方法优先，缺口再查本包已验证案例，最后才有据推断；关键缺项暂停。此顺序适用于直接阶段调用，不只用于总入口。
 
+开发与评审中的分支、PR/MR 交接由 [代码托管交付子链](../skills/product-delivery/references/repository-handoff.md) 处理：不限定公网 GitHub；专用连接不可用但网页可达时，优先 Playwright MCP 无头回退。它将真实远端证据或阻塞原因交还当前阶段，不新增第十个入口。
+
 ![Skills / MCP 完整调用链](assets/product-delivery-architecture.svg)
 
 ## 怎么读

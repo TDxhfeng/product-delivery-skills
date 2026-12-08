@@ -88,3 +88,19 @@ app runtime provisioning service is unavailable; refusing helper fallback
 - 如需回退，先保存当前修改；仓库按本次提交回退对应文件，本机只恢复备份中的九入口，保留 UI/UX Pro Max、diagram-design 和其他技能。不要覆盖整个 skills 根目录。
 
 本地原始证据目录为 `.local/complete-architecture-20261208/`，不提交含宿主路径的原始事件日志。它包含 baseline/retry/standalone 的请求与事件、两次 decision 请求与结果、测试输出、图稿检查、预览和原始哈希。公开仓库保留用例和本记录，不发布认证信息。
+
+## 2026-12-08：代码托管交付子链
+
+本轮把内网 GitHub/GitLab 的交接回退封装为 [repository-handoff](../skills/product-delivery/references/repository-handoff.md)，由开发阶段调度，评审及其他入口按任务授权复用。H1 固定目标、H2 分别探测通道、H3 执行授权交接、H4 回读结果，返回原入口，不增加第十个 Skill 或后台工作流引擎。
+
+实际完成的检查：
+
+- 规则与元数据：九入口格式校验通过，相关链接可达。新增 Playwright MCP 的固定包版本、Node 要求、npm 完整性元数据和无头配置；其他 MCP 登记内容未改。元数据核对不等于 MCP 已注册或运行。
+- 安装与恢复：本机九入口更新前完整备份，33 个原文件在额外副本逐一核验恢复；本轮只同步 10 份规则/登记文件。更新后本机和隔离首次安装的 `check-pack` 均为九项 verified；未改宿主 MCP 配置、登录态或第三方技能。
+- 安装器回归：修改前后各运行 `python -m unittest discover -s tests -v`，均为 47 项、46 通过、1 项 Windows 符号链接条件跳过；程序和测试断言未改。
+- 图稿：新增子链图，更新开发小图与总图；3 份 HTML 经 diagram-design 原生自检、几何检查、SVG/PNG 导出，源图与 SVG 文本相同。已打开子链与开发图，检查新增文案及布局。
+- 场景：[routing-cases.json](routing-cases.json) 的 `repository_handoff_cases` 增加 12 项合成场景，静态核对了专用 MCP 缺失、内网网络差异、SSO、网页提交限制、重复创建、只读边界和 SHA/测试失配。这些是预期行为，不是宿主实际调用的测试结果。
+
+未验证：未提供目标内网仓库，本次会话也无已连接的 Playwright MCP 工具；没有登录企业服务、网页推送代码、创建 PR/MR 或验证企业网络连通。不能把规则接入和图稿成功写成内网交付已经跑通。
+
+证据与原始 SHA256 保存在本地 `.local/hosting-fallback-20261208/`。仓库恢复可撤销本次提交；本机按备份恢复受影响文件、仅移除本轮新增的 `references/repository-handoff.md`，先核对是否有后续用户修改，不覆盖其他技能或整个根目录。
