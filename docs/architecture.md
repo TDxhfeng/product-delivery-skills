@@ -1,10 +1,10 @@
 # 完整触发架构图
 
-这张图把总入口、八个阶段入口、专业 Skills、MCP 条件、评审返工和触发调试放在一起。不必从第一步开始：已有材料可以直接进入对应阶段，也可以只做评审、指定测试或文档导出。
+这张图描述现有 Skills / MCP 的调用链：总入口、八个阶段编排入口、上游能力、MCP 条件、评审返工和触发调试。阶段例句只是候选索引，原技能的状态触发、主动检查和后续机制继续保留。不必从第一步开始：已有材料可以直接进入对应阶段，也可以只做评审、指定测试或文档导出。
 
 [打开完整 SVG，放大查看](assets/product-delivery-architecture.svg) · [可编辑 HTML 图源](assets/product-delivery-architecture.html)
 
-![Product Delivery 完整触发架构](assets/product-delivery-architecture.svg)
+![Skills / MCP 完整调用链](assets/product-delivery-architecture.svg)
 
 ## 怎么读
 
@@ -14,9 +14,11 @@
 4. **下部跨阶段规则**：文档默认 humanizer-zh；图表用 diagram-design；网页 UI 用 ui-ux-pro-max；原型按需用 Figma；每次代码写入都先检查 AOCI。
 5. **底部调试闭环**：区分发现、选路、读取、工具连接和执行失败，补齐或修正后重放原请求，保留证据。
 
-图幅为 4040 × 2690，使用已确认的 Diagram Design 默认配色。为了在一张图里保留全部触发条件，采用大幅横向布局；GitHub 缩略图可点击放大。HTML 和 SVG 是同一张图的源文件与导出件，不是两套流程。
+图幅为 4040 × 3140，使用已确认的 Diagram Design 默认配色。为了在一张图里保留全部触发条件，采用大幅横向布局；GitHub 缩略图可点击放大。HTML 和 SVG 是同一张图的源文件与导出件，不是两套流程。
 
 ## 规则在哪里
+
+原技能触发、主动检查、传递依赖与插件机制见[上游核对记录](upstream-trigger-audit.md)；阶段例句不代替原规则。
 
 - [意图路由、MCP 条件和触发调试](../skills/product-delivery/references/usage-modes.md#按意图选择入口和依赖)：总入口和独立阶段都读取。
 - [共同规则](../skills/product-delivery/references/common.md)：范围、授权、文档与编码约束。

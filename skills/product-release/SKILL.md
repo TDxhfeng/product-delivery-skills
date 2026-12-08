@@ -1,11 +1,11 @@
 ---
 name: product-release
-description: 准备产品发布、迁移、回滚和运行交接，或诊断已上线服务故障；明确区分准备、只读排障与获授权的生产操作，不默认部署、重启或改数据。
+description: Skills/MCP 调用链入口；准备产品发布、迁移、回滚和运行交接，或诊断已上线服务故障；明确区分准备、只读排障与获授权的生产操作，不默认部署、重启或改数据。
 ---
 
 # 发布运维
 
-这是独立阶段入口，可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
+这是独立的调用链阶段入口，负责发现和衔接现有专业 Skills、CLI 与 MCP，不另写一套专业方法；可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
 
 ## 共同规则与阶段依据
 
@@ -17,7 +17,7 @@ description: 准备产品发布、迁移、回滚和运行交接，或诊断已�
 ## 本阶段执行
 
 - 只补本次对象、版本、范围、预期及必要上游依据；已确认的信息不重问。
-- 主要专业能力：senior-devops、senior-security、systematic-debugging、verification-before-completion；按需 mobile-release、observability-designer、incident-commander。读取真实 SKILL.md 后使用，每次只选必要组合；缺依赖按核心 `references/dependencies.md` 处理。
+- 主要专业能力：senior-devops、senior-security、systematic-debugging、verification-before-completion；按需 mobile-release、observability-designer、incident-commander。读取真实 SKILL.md 及本次必需引用，保留原生触发、主动检查与必要后续转交；缺依赖按核心 `references/dependencies.md` 处理。
 - 发布就绪 G6、运行手册、交接或事故证据。请求先区分发布准备、实际发布与运维；生产动作须明确目标、版本与授权，脚本修改也走 AOCI。
 - 完成后报告交付、依据、未测/阻塞项与建议下一步；只有本次已授权组合才继续。用户只要评审或方案时不自行实现。
 

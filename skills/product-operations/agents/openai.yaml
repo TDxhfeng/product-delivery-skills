@@ -1,4 +1,4 @@
 interface:
-  display_name: "Product Operations · 运营迭代"
-  short_description: "分析使用效果与反馈，安排验证行动、运行复盘和下一版范围"
-  default_prompt: "用 $product-operations 分析这份使用数据和反馈，给下一版建议，不发送用户消息、不写代码。"
+  display_name: "调用链 · 运营迭代"
+  short_description: "编排上游技能：分析使用效果与反馈，安排验证行动、运行复盘和下一版范围"
+  default_prompt: "通过调用链入口 $product-operations 分析这份使用数据和反馈，给下一版建议，不发送用户消息、不写代码。"

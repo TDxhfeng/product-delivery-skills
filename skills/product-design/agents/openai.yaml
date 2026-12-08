@@ -1,4 +1,4 @@
 interface:
-  display_name: "Product Design · 产品设计"
-  short_description: "先设计业务与用户任务，再按本期形态整理原型、异常和交互"
-  default_prompt: "用 $product-design 按这份需求设计本期产品流程和原型，完成设计评审，不写代码。"
+  display_name: "调用链 · 产品设计"
+  short_description: "编排上游技能：先设计业务与用户任务，再按本期形态整理原型、异常和交互"
+  default_prompt: "通过调用链入口 $product-design 按这份需求设计本期产品流程和原型，完成设计评审，不写代码。"

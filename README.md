@@ -1,23 +1,39 @@
-# Product Delivery
+# 产品交付 Skills 调用链工具
 
-**把一个想法，推进成可交付、可运营的产品。**
+**把已有 Skills、CLI 和 MCP 按任务串起来，不重写它们的专业能力。**
 
-Product Delivery 是面向 AI 编程助手的产品协作技能包。它帮助你梳理需求、设计产品、作出技术决策，完成开发、评审和验收，并继续处理上线后的运营、运维与迭代。
+本仓库提供一组供 AI 助手读取的调用链 Skills：根据你的任务选择上游技能，检查所需工具，衔接输入、输出和下一步。需求、设计、架构、开发、评审、测试、发布及运营，是这些调用链的使用场景，不代表本仓库独立实现了这些专业能力。
 
-你不必一开始就确定做网页、App 还是桌面客户端。先判断产品需要什么，再安排本期实现和未来方向。已有项目也可以从当前问题继续，不用重新走一遍流程。
+专业方法、脚本、触发条件和主动检查仍来自各自的上游项目。本仓库负责入口路由、依赖检查、流程衔接、范围控制与进度记录；不会把第三方技能改名为自己的能力。`product-delivery-skills` 仓库名和 `$product-*` 命令保留兼容，不另造一套专业技能体系。
 
 [安装](#安装) · [开始使用](#开始使用) · [八个入口](#八个工作入口) · [常用组合](#常用组合) · [按工作对象调用](#按工作对象调用) · [指定测试](#指定测试怎么说清楚) · [图表与原型](#画流程图架构图和原型) · [20 个环节](#20-个环节都可以怎么调用) · [常见问题](#常见问题)
 
 ## 它能帮你做什么
 
-- **把想法说清楚**：找到要解决的问题，确定第一版范围、非目标和验收条件。
-- **先设计产品，再设计各端体验**：梳理业务与用户任务，再按需要设计网页、手机、桌面或其他形态。
-- **让决策有依据**：记录选型、风险和取舍，避免一开始就铺开所有平台或过度设计。
-- **在该评审的时候评审**：需求之后就检查；产品设计、架构、代码和发布各有检查点。
-- **把交付接到运营上**：上线后继续分析使用效果、处理反馈、维护服务，决定下一版做什么。
-- **留得下进度，也接得上工作**：保留确认、版本、交付物和测试证据；有变化只重做受影响的部分。
+- **选择调用链**：用一个总入口找当前需要的技能，也可直接进入需求、设计、评审等阶段入口。
+- **衔接上游技能**：把当前材料、约束和结果传给下一步，支持单步、组合及指定检查，不要求从头跑完整流程。
+- **检查依赖与连接**：发现已有安装、版本和工具权限，按授权补缺；不把目录存在当作工具已可用。
+- **保留原有机制**：读取上游的触发条件、主动检查、后续转交和可复用状态，不以本仓库的阶段表替代原规则。
+- **记录真实进度**：区分已执行、未测和阻塞，保存交付依据，继续时核对当前文件与版本。
 
-这是一套由 Agent 执行的工作规则，不是自动开发并上架产品的承诺。关键决策仍由你确认，结果以实际验证为准。
+本仓库不提供独立模型、后台监控服务或自动交付引擎。实际执行依赖宿主 Agent、上游 Skills 和已接入的工具；安装调用链不等于已经连接 MCP、启用插件 hook，或完成产品验收。
+
+## 原技能怎么触发，原有机制怎么保留
+
+入口先按任务找候选，再读取原技能的 `description`、触发章节、排除条件和必要引用。执行中遇到新材料、测试失败、评审反馈或交付检查时，继续按原规则判断；不是只查本仓库列出的几个关键词。
+
+| 上游机制 | 调用链如何处理 |
+|---|---|
+| 关键词与任务描述 | 保留上游 Trigger Terms、metadata triggers 和语义条件；否定、引用材料与当前范围优先核对 |
+| 状态触发 | 例如出错时读取 systematic-debugging；收到评审意见时读取 receiving-code-review；宣称完成前按 verification-before-completion 验证 |
+| 主动检查 | Apple HIG 的可用性问题、市场定位缺口、定价风险等，按原技能条件主动提示；提示不等于授权修改或上线 |
+| 后续技能与脚本 | 保留原流程要求的校验、脚本和必要转交；Related Skills 按条件选，不全量加载；缺传递依赖明确说明 |
+| 跨次复用 | UI/UX Pro Max 的设计规范、diagram-design 的风格配置，以及上游已有进度/复盘记录，先读取再续用，不另建一套竞争状态 |
+| 插件 hook 与自动化 | 已有兼容配置不动；需要宿主支持和实际接入。单独复制 Skill 目录不代表插件级 hook 已启用，也不能声称自动学习 |
+
+本链有几项**明确适配**：文档默认经过 humanizer-zh；每次代码写入先检查 AOCI；图表统一交给 diagram-design；ui-ux-pro-max 在本链用于网页 UI。这些不是上游的原生限制。上游流程与用户授权或宿主限制冲突时，说明被阻塞的动作，不静默删掉原规则，也不借“自动化”扩大权限。
+
+当前清单含 33 项直接依赖，不等于安装了它们所有的后续技能和插件能力。[上游触发与机制核对](docs/upstream-trigger-audit.md)列出了固定来源、适用条件及已确认的安装边界。
 
 ## 一张图看完整流程
 
@@ -38,7 +54,7 @@ Product Delivery 是面向 AI 编程助手的产品协作技能包。它帮助�
 复制下面整段，发送给 Codex。它会安装总入口、八个独立阶段 Skill 和注册表中的全部专业 Skill 依赖，包括专项依赖；已有且可复用的技能不重复安装。
 
 ```text
-请帮我安装 Product Delivery：
+请帮我安装产品交付 Skills 调用链工具：
 https://github.com/TDxhfeng/product-delivery-skills
 
 先阅读仓库的 README.md、docs/installation.md 和安装脚本，按“Codex 自动安装步骤”执行。
@@ -106,9 +122,9 @@ product-development、product-review、product-testing、product-release、produ
 
 ## 开始使用
 
-本页包含安装与完整使用手册。按当前任务选一个入口，复制示例并换成自己的材料即可；不需要先读 docs 里的实现文档。
+本页包含安装与完整使用手册。下面的 `$product-*` 都是调用链入口：负责选用和衔接原技能，不是新的专业工具。复制示例并换成自己的材料即可；不需要先读 docs 里的实现文档。
 
-**总入口选路，阶段入口直接干当前这件事。** 不知道从哪里开始、要组合多步或继续项目时，用 `$product-delivery`；只做需求就用 `$product-requirements`，只评审就用 `$product-review`。八个阶段都有独立目录、名称、描述和触发条件，不是总入口后面的文字参数。
+**总入口选调用链，阶段入口组织当前这件事需要的原技能与工具。** 不知道从哪里开始、要组合多步或继续项目时，用 `$product-delivery`；只做需求就用 `$product-requirements`，只评审就用 `$product-review`。八个阶段都有独立目录和调用名称，不是总入口后面的文字参数；这些是编排入口，实际专业任务继续使用上游触发规则和方法。
 
 在技能选择器输入 `$product-`，应能搜索这些入口；宿主可能同时列出其他已安装的产品技能。显示名带中文职责，实际调用使用下表中的名称。新装或更新后需重载技能或开启新会话，文件复制成功不等于当前会话已刷新。
 
@@ -160,7 +176,7 @@ $product-requirements 我的想法是 [想法]，面向 [用户]，想解决 [�
 区分事实与待验证假设，完成需求评审；有阻塞项先列出来，不进入设计或编码。
 ```
 
-**主要 Skills**：product-discovery、product-manager-toolkit、product-strategist。
+**调用的上游 Skills**：product-discovery、product-manager-toolkit、product-strategist。
 **拿到什么**：范围、需求、验收条件和需求评审结论；通过后进入产品设计。
 
 ### 2. 评审：需求写完就开始
@@ -196,7 +212,7 @@ $product-design 根据 [需求文档] 设计业务流程、功能结构和对象
 完成产品设计评审，不直接进入开发。
 ```
 
-**主要 Skills**：ux-researcher-designer、product-manager-toolkit；Web 按需用 frontend-design，Apple 体验按需用 apple-hig-expert。
+**调用的上游 Skills**：ux-researcher-designer、product-manager-toolkit；Web 按需用 frontend-design，Apple 体验按需用 apple-hig-expert。
 **拿到什么**：产品设计、分形态体验和评审结论；不会拿同一张页面缩放代替各端设计。
 
 ### 4. 架构：选择技术并验证风险
@@ -209,7 +225,7 @@ $product-architecture 基于 [需求与设计]，比较适合的语言、框架�
 不要默认微服务或跨端方案，也不要为未来候选预建工程。
 ```
 
-**主要 Skills**：senior-architect、senior-security、senior-devops；相关前后端能力按技术适用性补充。
+**调用的上游 Skills**：senior-architect、senior-security、senior-devops；相关前后端能力按技术适用性补充。
 **拿到什么**：架构、技术决策记录（ADR）、契约、风险证据与评审结论；关键风险未解决不进入对应开发。
 
 ### 5. 开发：一次完成一个可验收增量
@@ -223,7 +239,7 @@ $product-development 在 [项目目录] 按已确认方案实现 [本次用户�
 只做本次范围，不部署；交付运行方式、实际测试结果和未完成项。
 ```
 
-**主要 Skills**：writing-plans、test-driven-development、适用工程技能、代码评审技能、verification-before-completion；失败时用 systematic-debugging。
+**调用的上游 Skills**：writing-plans、test-driven-development、适用工程技能、代码评审技能、verification-before-completion；失败时用 systematic-debugging。
 **拿到什么**：可运行增量、测试与评审记录。前端、后端、iOS、Android、HarmonyOS、桌面等的[细分调用见下文](#按工作对象调用)，不是一律套用 Web 技能。
 
 ### 6. 测试：按验收条件收集证据
@@ -236,7 +252,7 @@ $product-testing 对 [候选版本] 执行 [需求文档] 的验收场景。
 分别列通过、失败和未测项，记录命令与环境；缺设备不冒充真机通过。
 ```
 
-**主要 Skills**：Web 用 webapp-testing；适用框架用 senior-qa；配合 senior-security、systematic-debugging、verification-before-completion。
+**调用的上游 Skills**：Web 用 webapp-testing；适用框架用 senior-qa；配合 senior-security、systematic-debugging、verification-before-completion。
 **拿到什么**：测试证据、缺陷和验收状态；核心场景失败回开发，验收含糊回需求。
 
 ### 7. 发布与运维：上线和运行分开操作
@@ -256,7 +272,7 @@ $product-release 运维：分析 [故障现象]，先只读检查日志、指标
 给出证据、假设、影响与处置选项，不重启、不回滚、不修改生产数据。
 ```
 
-**主要 Skills**：senior-devops、systematic-debugging、senior-security、verification-before-completion；手机发布按需 mobile-release，可观测性/事故按需 observability-designer、incident-commander。
+**调用的上游 Skills**：senior-devops、systematic-debugging、senior-security、verification-before-completion；手机发布按需 mobile-release，可观测性/事故按需 observability-designer、incident-commander。
 **拿到什么**：发布/恢复方案或故障分析。实际发布和处置须明确目标、版本、范围与授权。
 
 ### 8. 运营与迭代：先看结果，再决定做什么
@@ -276,7 +292,7 @@ $product-operations 迭代：根据 [复盘与反馈] 排出下一版范围和�
 分析哪些需求、设计、架构和测试需要重开，只处理受影响的部分，不重跑整个项目。
 ```
 
-**主要 Skills**：product-analytics、product-strategist、product-manager-toolkit；实验、定位、定价、客户成功与客服专项按实际任务选择。
+**调用的上游 Skills**：product-analytics、product-strategist、product-manager-toolkit；实验、定位、定价、客户成功与客服专项按实际任务选择。
 **拿到什么**：效果分析、行动/实验计划和下一版范围。证据不足先补研究，不直接加功能。
 
 ### 常用组合
@@ -493,7 +509,7 @@ Figma 只是可选 UI/原型画布，不是画流程图的前提。静态流程�
 
 ## 常见问题
 
-**为什么只看到一个 Product Delivery？** 可能仍安装旧版或只用了 `install-self`。新版用 `install-pack` 安装九个入口、`check-pack` 对照源码检查，再重载宿主。已有版本冲突先备份并明确更新，不能直接覆盖。
+**为什么只看到旧显示名 Product Delivery，没看到其他入口？** 可能仍安装旧版或只用了 `install-self`。新版用 `install-pack` 安装九个入口、`check-pack` 对照源码检查，再重载宿主。已有版本冲突先备份并明确更新，不能直接覆盖。
 
 **需要每次走完整流程吗？** 不需要。指定入口或恢复进度即可，先补当前真正缺少的依据。
 
@@ -509,7 +525,7 @@ Figma 只是可选 UI/原型画布，不是画流程图的前提。静态流程�
 
 ## 项目与贡献
 
-**项目发起与维护：[TDxhfeng](https://github.com/TDxhfeng)**。产品方向、使用方式和流程设计由维护者推进；代码与文档使用 Codex 辅助完成。
+**项目发起与维护：[TDxhfeng](https://github.com/TDxhfeng)**。调用链的使用方式与编排规则由维护者维护；代码与文档使用 Codex 辅助完成。
 
 欢迎通过 Issue 或 PR 提出具体问题，说明场景、预期、实际结果和验证方式。公开仓库不授予写入或合并权限；是否合并由维护者决定。
 
@@ -520,14 +536,14 @@ Figma 只是可选 UI/原型画布，不是画流程图的前提。静态流程�
 | 你要了解什么 | 资料 |
 |---|---|
 | 安装失败、冲突、更新与恢复 | [安装指南](docs/installation.md) |
-| 各 Skill 的来源、版本与适用边界 | [依赖清单](docs/skills-catalog.md) · [依赖安装与工具接入](skills/product-delivery/references/dependencies.md) |
+| 各 Skill 的来源、版本与适用边界 | [依赖清单](docs/skills-catalog.md) · [上游触发核对](docs/upstream-trigger-audit.md) · [依赖安装与工具接入](skills/product-delivery/references/dependencies.md) |
 | AOCI 的锁定版本、工具契约、许可与初始化细节 | [AOCI 接入规则](skills/product-delivery/references/aoci.md) |
 | 流程背后的路由和调用关系 | [横向架构图](docs/architecture.md) · [完整流程定义](docs/process.md) · [实现方案](docs/design.md) |
 | Agent 如何执行各阶段与失败处理 | [阶段规则](skills/product-delivery/references/stages.md) · [单步与组合规则](skills/product-delivery/references/usage-modes.md) · [评审规则](skills/product-delivery/references/reviews.md) |
 | 产品形态、分端设计、运营与运维规则 | [产品形态与设计](skills/product-delivery/references/platforms.md) · [运营与运维](skills/product-delivery/references/operations.md) |
 | 九入口改造、安装验证与边界 | [独立入口实施记录](docs/entrypoints-plan.md) |
 | 实际验证范围和维护历史 | [验证记录](docs/usage-aoci-validation.md) · [CI 结果](https://github.com/TDxhfeng/product-delivery-skills/actions) · [维护记录](docs/lifecycle-update.md) |
-| 图表与原型的验证边界 | [当前迁移与验证](docs/diagram-design-migration.md) |
+| 图表与原型的验证边界 | [当前架构验证](docs/architecture-validation.md) · [原依赖迁移记录](docs/diagram-design-migration.md) |
 | 第三方来源和许可 | [来源与致谢](THIRD_PARTY_NOTICES.md) |
 
 维护者可运行回归检查：
@@ -536,4 +552,4 @@ Figma 只是可选 UI/原型画布，不是画流程图的前提。静态流程�
 python -m unittest discover -s tests -v
 ```
 
-本项目原创内容采用 [MIT](LICENSE)。第三方依赖保留各自许可证，不因被本项目使用而改变归属。
+本仓库自有的编排规则、安装辅助和文档采用 [MIT](LICENSE)。第三方依赖保留各自许可证，不因被本项目使用而改变归属。

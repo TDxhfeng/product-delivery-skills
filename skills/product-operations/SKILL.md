@@ -1,11 +1,11 @@
 ---
 name: product-operations
-description: 分析产品使用数据、用户反馈和支持问题，设计验证行动、复盘及下一版范围；用于产品运营、迭代或退出规划，不把运营等同于服务器运维。
+description: Skills/MCP 调用链入口；分析产品使用数据、用户反馈和支持问题，设计验证行动、复盘及下一版范围；用于产品运营、迭代或退出规划，不把运营等同于服务器运维。
 ---
 
 # 运营迭代
 
-这是独立阶段入口，可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
+这是独立的调用链阶段入口，负责发现和衔接现有专业 Skills、CLI 与 MCP，不另写一套专业方法；可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
 
 ## 共同规则与阶段依据
 
@@ -17,7 +17,7 @@ description: 分析产品使用数据、用户反馈和支持问题，设计验�
 ## 本阶段执行
 
 - 只补本次对象、版本、范围、预期及必要上游依据；已确认的信息不重问。
-- 主要专业能力：product-analytics、product-strategist、product-manager-toolkit；按需实验、定位、定价与支持专项。读取真实 SKILL.md 后使用，每次只选必要组合；缺依赖按核心 `references/dependencies.md` 处理。
+- 主要专业能力：product-analytics、product-strategist、product-manager-toolkit；按需实验、定位、定价与支持专项。读取真实 SKILL.md 及本次必需引用，保留原生触发、主动检查与必要后续转交；缺依赖按核心 `references/dependencies.md` 处理。
 - 运营分析、行动/实验、G7、下一版或退出计划。先区分分析、运营行动与迭代；不自动发消息、投放、调价或停服。技术故障处置交给 product-release。
 - 完成后报告交付、依据、未测/阻塞项与建议下一步；只有本次已授权组合才继续。用户只要评审或方案时不自行实现。
 

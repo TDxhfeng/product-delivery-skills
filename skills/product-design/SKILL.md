@@ -1,11 +1,11 @@
 ---
 name: product-design
-description: 根据产品需求设计业务流程、功能结构与分形态体验，整理原型和设计评审；用于产品、Web、手机或桌面体验设计，不默认实现代码。
+description: Skills/MCP 调用链入口；根据产品需求设计业务流程、功能结构与分形态体验，整理原型和设计评审；用于产品、Web、手机或桌面体验设计，不默认实现代码。
 ---
 
 # 产品设计
 
-这是独立阶段入口，可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
+这是独立的调用链阶段入口，负责发现和衔接现有专业 Skills、CLI 与 MCP，不另写一套专业方法；可单独使用，也可由 product-delivery 总入口选择。不要求用户先调用总入口，不因阶段完成自动执行下一阶段。
 
 ## 共同规则与阶段依据
 
@@ -17,7 +17,7 @@ description: 根据产品需求设计业务流程、功能结构与分形态体�
 ## 本阶段执行
 
 - 只补本次对象、版本、范围、预期及必要上游依据；已确认的信息不重问。
-- 主要专业能力：ux-researcher-designer、product-manager-toolkit；按需 frontend-design、apple-hig-expert。读取真实 SKILL.md 后使用，每次只选必要组合；缺依赖按核心 `references/dependencies.md` 处理。
+- 主要专业能力：ux-researcher-designer、product-manager-toolkit；按需 frontend-design、apple-hig-expert。读取真实 SKILL.md 及本次必需引用，保留原生触发、主动检查与必要后续转交；缺依赖按核心 `references/dependencies.md` 处理。
 - 产品流程、对象状态、本期分形态体验、异常与 G2。先区分产品设计和各端体验；不预建未来候选，也不拿页面缩放代替分端设计。
 - 完成后报告交付、依据、未测/阻塞项与建议下一步；只有本次已授权组合才继续。用户只要评审或方案时不自行实现。
 

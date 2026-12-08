@@ -1,4 +1,4 @@
 interface:
-  display_name: "Product Review · 分阶段评审"
-  short_description: "固定待审对象和版本，给出证据、严重度、结论与返工位置"
-  default_prompt: "用 $product-review 只评审这份接口的权限模型，输出证据和风险，不改文件。"
+  display_name: "调用链 · 分阶段评审"
+  short_description: "编排上游技能：固定待审对象和版本，给出证据、严重度、结论与返工位置"
+  default_prompt: "通过调用链入口 $product-review 只评审这份接口的权限模型，输出证据和风险，不改文件。"
