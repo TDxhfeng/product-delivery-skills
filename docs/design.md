@@ -11,6 +11,7 @@
 | `skills/product-delivery/SKILL.md` | 总入口、阶段路由、组合与续接 |
 | `skills/product-*/SKILL.md` 与 `agents/openai.yaml` | 八个阶段的独立名称、描述、示例和 UI 入口 |
 | `skills/product-delivery/references/common.md` | 九个入口共用的范围、文档、AOCI、授权与证据规则 |
+| `skills/product-delivery/references/reuse.md` | 上游方法/案例优先、适用性检查、补缺推断和未来案例收录 |
 | `skills/product-delivery/entrypoints.json` | 九个本项目入口的安装清单，不混入第三方注册表 |
 | `skills/product-delivery/references/stages.md` | 八阶段的输入、Skills、工具、MCP、输出和验收 |
 | `skills/product-delivery/references/platforms.md` | 产品形态规划、分端设计、工具链与验证边界 |
@@ -42,7 +43,9 @@
 
 ## 完整流程
 
-用户请求 → 识别阶段或恢复进度 → 读取项目规则 → 检查当前依赖 → 按需安装 → 执行专业任务 → humanizer-zh 处理文档 → 对照证据交付 → 更新进度。
+用户请求 → 识别阶段或恢复进度 → 读取项目规则 → 检查当前依赖 → 按需安装 → 每个节点读取上游流程与适用案例/方法 → 未覆盖处查本包已验证案例 → 仍未覆盖才有据推断或询问 → 执行与验证 → humanizer-zh 处理文档 → 对照证据交付 → 更新进度。
+
+缺必需依赖不进入推断兜底；案例不能覆盖授权、当前事实或上游规则。本包目前没有已验证案例库，后续按 `references/reuse.md` 的证据、脱敏和适用性要求收录；不新增后台检索引擎，也不默认开启长期记忆。
 
 阶段之间允许回退和单独进入。评审可发生在需求、设计、架构和开发阶段；缺少上游依据时先补当前必需内容，不强制重走所有阶段。辅助操作“检查环境、继续、导出文档”不增加业务入口。
 

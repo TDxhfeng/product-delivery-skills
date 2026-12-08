@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="design-title design-desc" id="design-root"><title id="design-title">02 产品设计 · 制作、操作验证、G2</title><desc id="design-desc">product-design 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1024" role="img" aria-labelledby="design-title design-desc" id="design-root"><title id="design-title">02 产品设计 · 制作、操作验证、G2</title><desc id="design-desc">product-design 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
 <defs>
       <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
       #design-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
@@ -17,7 +17,7 @@
       @media print {
 #design-root .diagram-container { overflow-x:visible }
 }</style><marker id="design-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
-<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+<rect x="0" y="0" width="1680" height="1024" fill="#f5f5f5"/>
 
 <text x="40" y="60" class="title">02 产品设计 · 制作、操作验证、G2</text>
 <text x="40" y="104" class="subtitle">$product-design  ·  触发：产品流程 / 分端体验 / 可交互原型</text>
@@ -89,4 +89,5 @@
 <text x="40" y="876" class="note">“只方案 / 只方向 / 不编码”优先；“使用 figema”仅切换本次工具；Figma 只读连接不等于能创建原型。</text>
 <text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
 <text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+<text x="40" y="988" class="note">每步依据：上游适用案例 / 方法优先 → 未覆盖处查本包已验证案例 → 仍未覆盖才推断；关键缺项先暂停询问。</text>
 </svg>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 测试验收 · 从固定版本到真实证据</title>
 <style>body{margin:0;background:#f5f5f5;color:#2d3142;font-family:"Microsoft YaHei",system-ui,sans-serif}.diagram-container{overflow-x:auto}svg{display:block;min-width:1680px;width:1680px;max-width:none}svg text{fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif}.title{font-size:36px;font-weight:600}.subtitle{font-size:23px}.heading{font-size:24px;font-weight:600}.body{font-size:20px}.skill{font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace}.slot{font-size:16px;fill:#4f5d75}.note{font-size:18px;fill:#4f5d75}.branch{font-size:19px;font-weight:600}.gate{font-size:20px;text-anchor:middle;font-weight:600}@media print{.diagram-container{overflow-x:visible}svg{min-width:0;width:100%;max-width:100%}}</style></head>
-<body><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="testing-title testing-desc"><title id="testing-title">05 测试验收 · 从固定版本到真实证据</title><desc id="testing-desc">product-testing 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<body><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1024" role="img" aria-labelledby="testing-title testing-desc"><title id="testing-title">05 测试验收 · 从固定版本到真实证据</title><desc id="testing-desc">product-testing 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
-<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+<rect x="0" y="0" width="1680" height="1024" fill="#f5f5f5"/>
 
 <text x="40" y="60" class="title">05 测试验收 · 从固定版本到真实证据</text>
 <text x="40" y="104" class="subtitle">$product-testing  ·  触发：运行用例 / 回归 / 复现 / 原型检查 / 验收</text>
@@ -74,4 +74,5 @@
 <text x="40" y="876" class="note">只运行已有测试 / 浏览器操作无需为此初始化 AOCI；新增或修改测试代码仍需 AOCI，不把 mock 当真实边界。</text>
 <text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
 <text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+<text x="40" y="988" class="note">每步依据：上游适用案例 / 方法优先 → 未覆盖处查本包已验证案例 → 仍未覆盖才推断；关键缺项先暂停询问。</text>
 </svg></div></body></html>

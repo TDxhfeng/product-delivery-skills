@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="operations-title operations-desc" id="operations-root"><title id="operations-title">07 运营与迭代 · 先证据，后决定做什么</title><desc id="operations-desc">product-operations 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1024" role="img" aria-labelledby="operations-title operations-desc" id="operations-root"><title id="operations-title">07 运营与迭代 · 先证据，后决定做什么</title><desc id="operations-desc">product-operations 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
 <defs>
       <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
       #operations-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
@@ -17,7 +17,7 @@
       @media print {
 #operations-root .diagram-container { overflow-x:visible }
 }</style><marker id="operations-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
-<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+<rect x="0" y="0" width="1680" height="1024" fill="#f5f5f5"/>
 
 <text x="40" y="60" class="title">07 运营与迭代 · 先证据，后决定做什么</text>
 <text x="40" y="104" class="subtitle">$product-operations  ·  触发：留存 / 转化 / 用户反馈 / 支持 / 下一版 / 下线规划</text>
@@ -90,4 +90,5 @@
 <text x="40" y="876" class="note">分析 / CRM MCP 可选，本地脱敏材料也可分析；没有数据不写实际效果，没有授权不发营销消息。</text>
 <text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
 <text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+<text x="40" y="988" class="note">每步依据：上游适用案例 / 方法优先 → 未覆盖处查本包已验证案例 → 仍未覆盖才推断；关键缺项先暂停询问。</text>
 </svg>

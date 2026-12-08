@@ -6,6 +6,8 @@
 
 总图看全局；[各阶段详细调用链](stage-call-chains.md)用 8 张独立横向小图展开每一步的内部调用、工具条件、交接和返工。两者引用同一套现有规则。
 
+每个节点按 [上游优先规则](../skills/product-delivery/references/reuse.md) 选依据：原生流程与适用案例/方法优先，缺口再查本包已验证案例，最后才有据推断；关键缺项暂停。此顺序适用于直接阶段调用，不只用于总入口。
+
 ![Skills / MCP 完整调用链](assets/product-delivery-architecture.svg)
 
 ## 怎么读

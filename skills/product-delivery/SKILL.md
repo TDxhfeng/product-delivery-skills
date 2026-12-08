@@ -9,7 +9,7 @@ description: Skills/MCP 调用链入口；产品协作总入口，用于从零�
 
 ## 开始前
 
-先读取 [共同规则](references/common.md)，所有入口都适用 humanizer-zh、AOCI、范围、授权与证据要求。缺少共同规则说明安装不完整，停止对应任务并按 [安装指南](references/dependencies.md) 补齐，不能改用旧规则继续。
+先读取 [共同规则](references/common.md)，所有入口都适用 humanizer-zh、AOCI、范围、授权与证据要求。每个工作节点再按 [上游优先的复用规则](references/reuse.md) 选依据：先上游适用案例与方法，缺口再查本包已验证案例，最后才作有依据的推断；关键缺项先停下来问。缺少共同规则说明安装不完整，停止对应任务并按 [安装指南](references/dependencies.md) 补齐，不能改用旧规则继续。
 
 ## 选择独立入口
 
