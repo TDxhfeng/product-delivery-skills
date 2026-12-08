@@ -1,4 +1,4 @@
-# 产品交付 Skills 调用链工具
+# product-delivery
 
 **把已有 Skills、CLI 和 MCP 按任务串起来，不重写它们的专业能力。**
 
