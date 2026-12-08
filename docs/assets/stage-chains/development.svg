@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="development-title development-desc" id="development-root"><title id="development-title">04 开发实现 · 每个增量都经 AOCI 与 G4</title><desc id="development-desc">product-development 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #development-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
+      #development-root .diagram-container { overflow-x:auto }
+      #development-root text { fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif }
+      #development-root .title { font-size:36px;font-weight:600 }
+      #development-root .subtitle { font-size:23px }
+      #development-root .heading { font-size:24px;font-weight:600 }
+      #development-root .body { font-size:20px }
+      #development-root .skill { font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace }
+      #development-root .slot { font-size:16px;fill:#4f5d75 }
+      #development-root .note { font-size:18px;fill:#4f5d75 }
+      #development-root .branch { font-size:19px;font-weight:600 }
+      #development-root .gate { font-size:20px;text-anchor:middle;font-weight:600 }
+      @media print {
+#development-root .diagram-container { overflow-x:visible }
+}</style><marker id="development-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
+<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+
+<text x="40" y="60" class="title">04 开发实现 · 每个增量都经 AOCI 与 G4</text>
+<text x="40" y="104" class="subtitle">$product-development  ·  触发：实现 / 修复 / 重构 / 补测试；其他阶段发生代码写入也适用</text>
+<text x="40" y="144" class="body">输入：已确认范围、设计与架构、目标仓库和权限；先读现有源码，不覆盖用户工作。</text>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#development-arrow)"/>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="224" class="heading">01  读上下文、拆增量</text>
+<text x="60" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="60" y="278" class="skill">AOCI MCP（必需）</text>
+<text x="60" y="300" class="skill">writing-plans</text>
+<text x="60" y="350" class="slot">动作 / 工具</text>
+<text x="60" y="376" class="body">rules / 完整 overview → 源码核对</text>
+<text x="60" y="398" class="body">entries / search 按需；再拆任务</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">有效索引上下文与影响范围</text>
+<text x="60" y="478" class="body">每个增量的验收和测试计划</text>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="476" y="224" class="heading">02  测试先行、实现</text>
+<text x="476" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="476" y="278" class="skill">test-driven-development</text>
+<text x="476" y="300" class="skill">适用工程技能 / 对应 SDK</text>
+<text x="476" y="350" class="slot">动作 / 工具</text>
+<text x="476" y="376" class="body">失败测试 → 最小实现 → 重构</text>
+<text x="476" y="398" class="body">Git / 运行时 / 构建 / 联调</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">可运行增量、测试与变更</text>
+<text x="476" y="478" class="body">模拟结果不冒充真实联调</text>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="892" y="224" class="heading">03  定位失败、做 G4</text>
+<text x="892" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="892" y="278" class="skill">失败 → systematic-debugging</text>
+<text x="892" y="300" class="skill">requesting-code-review</text>
+<text x="892" y="322" class="skill">receiving-code-review</text>
+<text x="892" y="350" class="slot">动作 / 工具</text>
+<text x="892" y="376" class="body">固定 diff → 评审 → 获准修复</text>
+<text x="892" y="398" class="body">按需 GitHub PR；不自动合并</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">G4 结果与修复后的回归证据</text>
+<text x="892" y="478" class="body">未解决问题与风险接受记录</text>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="1308" y="224" class="heading">04  维护索引、核交付</text>
+<text x="1308" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="1308" y="278" class="skill">AOCI MCP（必需）</text>
+<text x="1308" y="300" class="skill">verification-before-completion</text>
+<text x="1308" y="350" class="slot">动作 / 工具</text>
+<text x="1308" y="376" class="body">maintain → 按返回更新 entry</text>
+<text x="1308" y="398" class="body">代码测试与索引终态分别验证</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">提交 / 测试 / 需求对应关系</text>
+<text x="1308" y="478" class="body">稳定增量、G4、索引证据</text>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<text x="840" y="602" class="gate">增量可交接？</text>
+<text x="840" y="626" class="gate">测试 / G4 / 索引</text>
+<text x="444" y="586" class="branch">不通过 / 待资料</text>
+<text x="1060" y="586" class="branch">通过 + 授权</text>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="732" class="heading">退回问题所属节点</text>
+<text x="60" y="770" class="body">缺 AOCI / 有效上下文 → 停止写入；只读分析仍可继续。</text>
+<text x="60" y="800" class="body">代码失败回实现；契约变化回 G3；索引漂移回维护核验。</text>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="940" y="732" class="heading">交付与停止点</text>
+<text x="940" y="770" class="body">交付：可运行增量 + G4 + 测试与索引证据。</text>
+<text x="940" y="800" class="body">在已授权组合内交 product-testing；编译成功不是验收。</text>
+<text x="40" y="876" class="note">工程按技术选 senior-backend / senior-frontend / vercel-react-native-skills；多人依赖按需 senior-pm。</text>
+<text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
+<text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+</svg>

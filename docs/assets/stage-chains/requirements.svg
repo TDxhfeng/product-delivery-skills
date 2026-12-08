@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="requirements-title requirements-desc" id="requirements-root"><title id="requirements-title">01 需求 · 从问题证据到 G1</title><desc id="requirements-desc">product-requirements 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #requirements-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
+      #requirements-root .diagram-container { overflow-x:auto }
+      #requirements-root text { fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif }
+      #requirements-root .title { font-size:36px;font-weight:600 }
+      #requirements-root .subtitle { font-size:23px }
+      #requirements-root .heading { font-size:24px;font-weight:600 }
+      #requirements-root .body { font-size:20px }
+      #requirements-root .skill { font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace }
+      #requirements-root .slot { font-size:16px;fill:#4f5d75 }
+      #requirements-root .note { font-size:18px;fill:#4f5d75 }
+      #requirements-root .branch { font-size:19px;font-weight:600 }
+      #requirements-root .gate { font-size:20px;text-anchor:middle;font-weight:600 }
+      @media print {
+#requirements-root .diagram-container { overflow-x:visible }
+}</style><marker id="requirements-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
+<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+
+<text x="40" y="60" class="title">01 需求 · 从问题证据到 G1</text>
+<text x="40" y="104" class="subtitle">$product-requirements  ·  触发：想法验证 / PRD / MVP / 排优先级</text>
+<text x="40" y="144" class="body">输入：想法、现有替代方案、用户与场景、时间和团队约束；已有研究直接复用。</text>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#requirements-arrow)"/>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="224" class="heading">01  验证问题</text>
+<text x="60" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="60" y="278" class="skill">product-discovery</text>
+<text x="60" y="350" class="slot">动作 / 工具</text>
+<text x="60" y="376" class="body">事实 / 假设分开；找关键风险</text>
+<text x="60" y="398" class="body">检索 / 访谈材料；不编用户反馈</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">问题证据、验证方法</text>
+<text x="60" y="478" class="body">停止条件、待验证项</text>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="476" y="224" class="heading">02  决定本期范围</text>
+<text x="476" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="476" y="278" class="skill">product-strategist</text>
+<text x="476" y="300" class="skill">product-manager-toolkit</text>
+<text x="476" y="350" class="slot">动作 / 工具</text>
+<text x="476" y="376" class="body">定位 → 优先级 → 本期形态</text>
+<text x="476" y="398" class="body">表格 / 已有路线图；不先选框架</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">MVP、非目标、后续候选</text>
+<text x="476" y="478" class="body">每项选择的依据与启动条件</text>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="892" y="224" class="heading">03  写出可验收需求</text>
+<text x="892" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="892" y="278" class="skill">product-manager-toolkit</text>
+<text x="892" y="300" class="skill">文档 → humanizer-zh</text>
+<text x="892" y="350" class="slot">动作 / 工具</text>
+<text x="892" y="376" class="body">角色 / 权限 / 状态 / 异常</text>
+<text x="892" y="398" class="body">流程需图 → diagram-design</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">带编号的 PRD 与验收条件</text>
+<text x="892" y="478" class="body">依赖、隐私和非功能要求</text>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="1308" y="224" class="heading">04  做 G1 需求评审</text>
+<text x="1308" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="1308" y="278" class="skill">product-review</text>
+<text x="1308" y="300" class="skill">按对象读产品技能</text>
+<text x="1308" y="350" class="slot">动作 / 工具</text>
+<text x="1308" y="376" class="body">核对证据、范围、规则与验收</text>
+<text x="1308" y="398" class="body">版本化文档；按需 GitHub MCP</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">G1 结论、问题与返工点</text>
+<text x="1308" y="478" class="body">固定本次需求版本</text>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<text x="840" y="602" class="gate">G1 可放行？</text>
+<text x="840" y="626" class="gate">证据与范围齐全</text>
+<text x="444" y="586" class="branch">不通过 / 待资料</text>
+<text x="1060" y="586" class="branch">通过 + 授权</text>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="732" class="heading">退回问题所属节点</text>
+<text x="60" y="770" class="body">证据不足 → 回问题验证；范围太大 → 回本期范围。</text>
+<text x="60" y="800" class="body">规则 / 验收不清 → 回 PRD；不值得做 → 记录停止。</text>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="940" y="732" class="heading">交付与停止点</text>
+<text x="940" y="770" class="body">交付：问题证据 + PRD + G1 记录。</text>
+<text x="940" y="800" class="body">获准组合才交 product-design；单步任务到此停止。</text>
+<text x="40" y="876" class="note">需实验 → experiment-designer；市场定位 → marketing-strategy-pmm；适用 SaaS 定价 → pricing-strategy。</text>
+<text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
+<text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+</svg>

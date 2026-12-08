@@ -41,6 +41,8 @@
 
 [![完整触发架构](docs/assets/product-delivery-architecture.svg)](docs/assets/product-delivery-architecture.svg)
 
+想看某一步内部怎么调用？查看 [8 张阶段调用链小图](docs/stage-call-chains.md)：分别说明需求、产品设计、架构、开发、测试、发布运维、运营迭代及贯穿式评审，包含 Skills / MCP 条件、交接材料与失败去向。
+
 明确说“只评审”“不画图”“只运行已有测试”时，会按该范围处理，不因关键词误进入修改或开发。所有文档默认使用 humanizer-zh；图表与网页 UI 分开；任何阶段写代码都先满足 AOCI 条件。宿主的自动发现不由本包保证，未触发时可显式使用 `$入口名` 排查。
 
 维护者可查看[规则与图源](docs/architecture.md)及[实际验证边界](docs/architecture-validation.md)，日常使用继续看下方安装和示例即可。

@@ -4,6 +4,8 @@
 
 [打开完整 SVG，放大查看](assets/product-delivery-architecture.svg) · [可编辑 HTML 图源](assets/product-delivery-architecture.html)
 
+总图看全局；[各阶段详细调用链](stage-call-chains.md)用 8 张独立横向小图展开每一步的内部调用、工具条件、交接和返工。两者引用同一套现有规则。
+
 ![Skills / MCP 完整调用链](assets/product-delivery-architecture.svg)
 
 ## 怎么读

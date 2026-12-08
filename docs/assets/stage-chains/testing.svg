@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="testing-title testing-desc" id="testing-root"><title id="testing-title">05 测试验收 · 从固定版本到真实证据</title><desc id="testing-desc">product-testing 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #testing-root { color: #2d3142; font-family: "Microsoft YaHei",system-ui,sans-serif; }
+      #testing-root .diagram-container { overflow-x:auto }
+      #testing-root text { fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif }
+      #testing-root .title { font-size:36px;font-weight:600 }
+      #testing-root .subtitle { font-size:23px }
+      #testing-root .heading { font-size:24px;font-weight:600 }
+      #testing-root .body { font-size:20px }
+      #testing-root .skill { font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace }
+      #testing-root .slot { font-size:16px;fill:#4f5d75 }
+      #testing-root .note { font-size:18px;fill:#4f5d75 }
+      #testing-root .branch { font-size:19px;font-weight:600 }
+      #testing-root .gate { font-size:20px;text-anchor:middle;font-weight:600 }
+      @media print {
+#testing-root .diagram-container { overflow-x:visible }
+}</style><marker id="testing-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
+<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+
+<text x="40" y="60" class="title">05 测试验收 · 从固定版本到真实证据</text>
+<text x="40" y="104" class="subtitle">$product-testing  ·  触发：运行用例 / 回归 / 复现 / 原型检查 / 验收</text>
+<text x="40" y="144" class="body">输入：明确对象、版本、用例 / 断言、环境与数据；只测指定项，不强制从需求重新开始。</text>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#testing-arrow)"/>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="224" class="heading">01  固定范围与预期</text>
+<text x="60" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="60" y="278" class="skill">适用 → senior-qa</text>
+<text x="60" y="300" class="skill">Web / HTML → webapp-testing</text>
+<text x="60" y="350" class="slot">动作 / 工具</text>
+<text x="60" y="376" class="body">核对验收、风险与环境矩阵</text>
+<text x="60" y="398" class="body">区分原型、模拟器、真机和生产</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">可执行用例与预期</text>
+<text x="60" y="478" class="body">版本、环境、退出条件</text>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="476" y="224" class="heading">02  实际执行用例</text>
+<text x="476" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="476" y="278" class="skill">按对象选测试框架 / SDK</text>
+<text x="476" y="300" class="skill">安全 → senior-security</text>
+<text x="476" y="350" class="slot">动作 / 工具</text>
+<text x="476" y="376" class="body">浏览器 / 设备 / API / 持久化</text>
+<text x="476" y="398" class="body">按需 Playwright MCP；非必装</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">命令、原始输出、退出状态</text>
+<text x="476" y="478" class="body">动作、实际结果、截图日志</text>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="892" y="224" class="heading">03  定位缺陷、复测</text>
+<text x="892" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="892" y="278" class="skill">失败 → systematic-debugging</text>
+<text x="892" y="300" class="skill">获准修复 → 对应开发入口</text>
+<text x="892" y="350" class="slot">动作 / 工具</text>
+<text x="892" y="376" class="body">复现 → 证据 → 影响范围</text>
+<text x="892" y="398" class="body">写实现 / 测试脚本先满足 AOCI</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">缺陷、修复版本、回归记录</text>
+<text x="892" y="478" class="body">未测 / 未复现分别说明</text>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="1308" y="224" class="heading">04  核验、交业务验收</text>
+<text x="1308" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="1308" y="278" class="skill">verification-before-completion</text>
+<text x="1308" y="300" class="skill">product-review（对应检查点）</text>
+<text x="1308" y="350" class="slot">动作 / 工具</text>
+<text x="1308" y="376" class="body">真实业务负责人按场景验收</text>
+<text x="1308" y="398" class="body">原型走 G2；产品才走 G5</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">版本化结果与未测清单</text>
+<text x="1308" y="478" class="body">G2 操作证据或 G5 记录</text>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<text x="840" y="602" class="gate">证据可放行？</text>
+<text x="840" y="626" class="gate">符合本次验收点</text>
+<text x="444" y="586" class="branch">不通过 / 待资料</text>
+<text x="1060" y="586" class="branch">通过 + 授权</text>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="732" class="heading">退回问题所属节点</text>
+<text x="60" y="770" class="body">缺环境 / 设备 → 标未测；功能缺陷 → 回实现，获准才修。</text>
+<text x="60" y="800" class="body">验收含糊 → 回需求；无人业务验收 → 待业务验收。</text>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="940" y="732" class="heading">交付与停止点</text>
+<text x="940" y="770" class="body">原型检查：在已授权闭环中交 product-review / G2。</text>
+<text x="940" y="800" class="body">产品 G5：获准才交发布准备；单独测试只交测试结果。</text>
+<text x="40" y="876" class="note">只运行已有测试 / 浏览器操作无需为此初始化 AOCI；新增或修改测试代码仍需 AOCI，不把 mock 当真实边界。</text>
+<text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
+<text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+</svg>

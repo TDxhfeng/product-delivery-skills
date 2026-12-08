@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 产品设计 · 制作、操作验证、G2</title>
+<style>body{margin:0;background:#f5f5f5;color:#2d3142;font-family:"Microsoft YaHei",system-ui,sans-serif}.diagram-container{overflow-x:auto}svg{display:block;min-width:1680px;width:1680px;max-width:none}svg text{fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif}.title{font-size:36px;font-weight:600}.subtitle{font-size:23px}.heading{font-size:24px;font-weight:600}.body{font-size:20px}.skill{font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace}.slot{font-size:16px;fill:#4f5d75}.note{font-size:18px;fill:#4f5d75}.branch{font-size:19px;font-weight:600}.gate{font-size:20px;text-anchor:middle;font-weight:600}@media print{.diagram-container{overflow-x:visible}svg{min-width:0;width:100%;max-width:100%}}</style></head>
+<body><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="design-title design-desc"><title id="design-title">02 产品设计 · 制作、操作验证、G2</title><desc id="design-desc">product-design 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
+<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+
+<text x="40" y="60" class="title">02 产品设计 · 制作、操作验证、G2</text>
+<text x="40" y="104" class="subtitle">$product-design  ·  触发：产品流程 / 分端体验 / 可交互原型</text>
+<text x="40" y="144" class="body">输入：G1 需求、本期形态、用户任务与现有设计；只做局部时只补该范围的依据。</text>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1228" y="304" width="56" height="36" fill="#f5f5f5"/><text x="1240" y="330" class="slot">通过</text>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="224" class="heading">01  先设计业务与体验</text>
+<text x="60" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="60" y="278" class="skill">ux-researcher-designer</text>
+<text x="60" y="300" class="skill">product-manager-toolkit</text>
+<text x="60" y="350" class="slot">动作 / 工具</text>
+<text x="60" y="376" class="body">产品流程 → 对象状态 → 分端体验</text>
+<text x="60" y="398" class="body">网页 UI → ui-ux-pro-max</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">核心任务、异常路径</text>
+<text x="60" y="478" class="body">需求映射与交互清单</text>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="476" y="224" class="heading">02  制作可交互原型</text>
+<text x="476" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="476" y="278" class="skill">默认 → huashu-design</text>
+<text x="476" y="300" class="skill">明确要求 → Figma MCP</text>
+<text x="476" y="350" class="slot">动作 / 工具</text>
+<text x="476" y="376" class="body">新设计：三方向 → 用户选定</text>
+<text x="476" y="398" class="body">写 HTML / JS 前先满足 AOCI</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">可访问原型、版本、打开方式</text>
+<text x="476" y="478" class="body">原生自检结果与模拟边界</text>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="892" y="224" class="heading">03  实走关键交互</text>
+<text x="892" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="892" y="278" class="skill">product-testing</text>
+<text x="892" y="300" class="skill">HTML → webapp-testing</text>
+<text x="892" y="350" class="slot">动作 / 工具</text>
+<text x="892" y="376" class="body">浏览器 / 已有 Playwright 操作</text>
+<text x="892" y="398" class="body">跳转、返回、取消、适用异常</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">同版本用例、预期与实际</text>
+<text x="892" y="478" class="body">通过 / 失败 / 未测及截图日志</text>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="1308" y="224" class="heading">04  做 G2 设计评审</text>
+<text x="1308" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="1308" y="278" class="skill">product-review</text>
+<text x="1308" y="300" class="skill">按需 UX / 产品 / 形态规范</text>
+<text x="1308" y="350" class="slot">动作 / 工具</text>
+<text x="1308" y="376" class="body">对照需求与实际操作证据</text>
+<text x="1308" y="398" class="body">无独立评审者须标自审</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">G2 结论、问题与证据</text>
+<text x="1308" y="478" class="body">设计交接与剩余边界</text>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<text x="840" y="602" class="gate">G2 可放行？</text>
+<text x="840" y="626" class="gate">关键操作已验证</text>
+<text x="444" y="586" class="branch">不通过 / 待资料</text>
+<text x="1060" y="586" class="branch">通过 + 授权</text>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="732" class="heading">退回问题所属节点</text>
+<text x="60" y="770" class="body">点不动 / 跳错 / 状态异常 → 回制作；获准修复后复测。</text>
+<text x="60" y="800" class="body">业务规则变化 → 回需求 / G1；缺工具或证据 → 待资料。</text>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="940" y="732" class="heading">交付与停止点</text>
+<text x="940" y="770" class="body">交付：原型 + 操作证据 + G2，不等于产品 G5 验收。</text>
+<text x="940" y="800" class="body">原型任务到此停止；不自动进入正式产品开发。</text>
+<text x="40" y="876" class="note">“只方案 / 只方向 / 不编码”优先；“使用 figema”仅切换本次工具；Figma 只读连接不等于能创建原型。</text>
+<text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
+<text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+</svg></div></body></html>

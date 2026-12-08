@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03 技术架构 · 从选型依据到 G3</title>
+<style>body{margin:0;background:#f5f5f5;color:#2d3142;font-family:"Microsoft YaHei",system-ui,sans-serif}.diagram-container{overflow-x:auto}svg{display:block;min-width:1680px;width:1680px;max-width:none}svg text{fill:#2d3142;font-family:Geist,"Microsoft YaHei",system-ui,sans-serif}.title{font-size:36px;font-weight:600}.subtitle{font-size:23px}.heading{font-size:24px;font-weight:600}.body{font-size:20px}.skill{font-size:18px;font-family:"Geist Mono",Consolas,"Microsoft YaHei",monospace}.slot{font-size:16px;fill:#4f5d75}.note{font-size:18px;fill:#4f5d75}.branch{font-size:19px;font-weight:600}.gate{font-size:20px;text-anchor:middle;font-weight:600}@media print{.diagram-container{overflow-x:visible}svg{min-width:0;width:100%;max-width:100%}}</style></head>
+<body><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 984" role="img" aria-labelledby="architecture-title architecture-desc"><title id="architecture-title">03 技术架构 · 从选型依据到 G3</title><desc id="architecture-desc">product-architecture 的触发条件、上游技能调用顺序、工具与交接材料，以及检查不通过后的返工去向。</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker></defs>
+<rect x="0" y="0" width="1680" height="984" fill="#f5f5f5"/>
+
+<text x="40" y="60" class="title">03 技术架构 · 从选型依据到 G3</text>
+<text x="40" y="104" class="subtitle">$product-architecture  ·  触发：选语言 / 框架 / 数据库 / 接口 / 部署方案</text>
+<text x="40" y="144" class="body">输入：需求与设计基线、团队能力、平台限制、性能和安全约束；可提前参与需求可行性讨论。</text>
+<path d="M392 350 H456" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M808 350 H872" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1224 350 H1288" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1464 516 V528 Q1464 536 1456 536 H848 Q840 536 840 544 V552" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M700 608 H408 Q400 608 400 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M980 608 H1272 Q1280 608 1280 616 V692" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="224" class="heading">01  界定边界与候选</text>
+<text x="60" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="60" y="278" class="skill">senior-architect</text>
+<text x="60" y="350" class="slot">动作 / 工具</text>
+<text x="60" y="376" class="body">系统边界 → 约束 → 候选方案</text>
+<text x="60" y="398" class="body">核对现行官方资料；不默认微服务</text>
+<text x="60" y="430" class="slot">交给下一步</text>
+<text x="60" y="456" class="body">方案比较与 ADR 草案</text>
+<text x="60" y="478" class="body">关键假设、重选条件</text>
+<rect x="456" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="476" y="224" class="heading">02  细化契约与运行</text>
+<text x="476" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="476" y="278" class="skill">按技术 → senior-backend</text>
+<text x="476" y="300" class="skill">按技术 → senior-frontend</text>
+<text x="476" y="322" class="skill">风险 → senior-security</text>
+<text x="476" y="350" class="slot">动作 / 工具</text>
+<text x="476" y="376" class="body">接口 / 数据 / 权限 / 故障边界</text>
+<text x="476" y="398" class="body">部署恢复 → senior-devops</text>
+<text x="476" y="430" class="slot">交给下一步</text>
+<text x="476" y="456" class="body">契约、数据模型、威胁分析</text>
+<text x="476" y="478" class="body">恢复目标与可观测性安排</text>
+<rect x="872" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="892" y="224" class="heading">03  验证最大风险</text>
+<text x="892" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="892" y="278" class="skill">senior-architect</text>
+<text x="892" y="300" class="skill">图稿 → diagram-design</text>
+<text x="892" y="322" class="skill">写 PoC / 基准 → AOCI MCP</text>
+<text x="892" y="350" class="slot">动作 / 工具</text>
+<text x="892" y="376" class="body">已有工具 / SDK / 隔离测试环境</text>
+<text x="892" y="398" class="body">按需只读 GitHub / 云连接</text>
+<text x="892" y="430" class="slot">交给下一步</text>
+<text x="892" y="456" class="body">真实 PoC / 基准证据</text>
+<text x="892" y="478" class="body">环境、结果与未验证假设</text>
+<rect x="1288" y="184" width="352" height="332" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="1308" y="224" class="heading">04  做 G3 架构评审</text>
+<text x="1308" y="252" class="slot">调用的 Skill / MCP</text>
+<text x="1308" y="278" class="skill">product-review</text>
+<text x="1308" y="300" class="skill">senior-architect</text>
+<text x="1308" y="322" class="skill">senior-security / senior-devops</text>
+<text x="1308" y="350" class="slot">动作 / 工具</text>
+<text x="1308" y="376" class="body">需求覆盖、风险、成本、可实施性</text>
+<text x="1308" y="398" class="body">不以图画完或 PoC 启动当通过</text>
+<text x="1308" y="430" class="slot">交给下一步</text>
+<text x="1308" y="456" class="body">ADR、契约、风险与 G3</text>
+<text x="1308" y="478" class="body">可进入开发的范围</text>
+<polygon points="840,552 980,608 840,664 700,608" fill="#f9e7e1" stroke="#bf4520" stroke-width="2"/>
+<text x="840" y="602" class="gate">G3 可放行？</text>
+<text x="840" y="626" class="gate">关键风险可接受</text>
+<text x="444" y="586" class="branch">不通过 / 待资料</text>
+<text x="1060" y="586" class="branch">通过 + 授权</text>
+<rect x="40" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="60" y="732" class="heading">退回问题所属节点</text>
+<text x="60" y="770" class="body">证据不足 → 回 PoC；方案不成立 → 回选型与契约。</text>
+<text x="60" y="800" class="body">需求 / 交互假设改变 → 回 G1 / G2，只重开受影响部分。</text>
+<rect x="920" y="692" width="720" height="136" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="2"/>
+<text x="940" y="732" class="heading">交付与停止点</text>
+<text x="940" y="770" class="body">交付：ADR + 契约 / 数据设计 + 风险证据 + G3。</text>
+<text x="940" y="800" class="body">获准组合才交 product-development；否则到此停止。</text>
+<text x="40" y="876" class="note">SLI / SLO / 告警设计 → observability-designer；其原生后续技能按条件转交，不被阶段表截断。</text>
+<text x="40" y="918" class="note">共用规则：文档 humanizer-zh；图表 diagram-design；代码写入先经 AOCI；缺依赖先核验补齐。</text>
+<text x="40" y="952" class="note">实线＝条件满足后的调用与交接。按需技能不全量调用；MCP 需实际连接。只读 / 单步范围优先，不自动扩大授权。</text>
+</svg></div></body></html>
